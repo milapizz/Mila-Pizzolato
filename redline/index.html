@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Line – Corsi clienti</title>
+<style>
+  :root { --bg:#f6f6f4; --card:#fff; --ink:#1d1d1f; --mut:#6b6b70; --line:#e3e3e0; --red:#c62828; --ok:#2e7d32; --warn:#b26a00; --bad:#c62828; --fz:#1565c0; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:#fff; border-bottom:3px solid var(--red); padding:12px 16px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  header h1 { font-size:18px; margin:0 16px 0 0; }
+  nav button { border:0; background:none; padding:8px 12px; border-radius:6px; cursor:pointer; font:inherit; color:var(--mut); }
+  nav button.on { background:var(--red); color:#fff; }
+  main { max-width:1150px; margin:0 auto; padding:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:16px; }
+  h2 { font-size:17px; margin:0 0 12px; } h3 { font-size:15px; margin:16px 0 8px; }
+  table { width:100%; border-collapse:collapse; } th,td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12px; text-transform:uppercase; letter-spacing:.03em; color:var(--mut); font-weight:600; }
+  input,select,textarea { font:inherit; padding:6px 8px; border:1px solid #cfcfcb; border-radius:6px; background:#fff; }
+  input[type=checkbox] { width:18px; height:18px; }
+  button.b { font:inherit; padding:7px 12px; border:1px solid #cfcfcb; background:#fff; border-radius:6px; cursor:pointer; }
+  button.p { background:var(--red); border-color:var(--red); color:#fff; }
+  button.x { border:0; background:none; color:var(--mut); cursor:pointer; font-size:16px; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .mut { color:var(--mut); } .sm { font-size:13px; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:20px; font-size:12px; font-weight:600; white-space:nowrap; }
+  .t-ok { background:#e6f4e7; color:var(--ok); } .t-warn { background:#fff3e0; color:var(--warn); } .t-bad { background:#fdecea; color:var(--bad); } .t-none { background:#eee; color:#555; }
+  .t-fz { background:#e3f0fc; color:var(--fz); } .t-norm { background:#f1f1ef; color:#444; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin-bottom:16px; }
+  .kpi { background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px 14px; } .kpi b { font-size:26px; display:block; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:16px; } @media (max-width:800px){ .cols{ grid-template-columns:1fr; } }
+  .client-list button { display:block; width:100%; text-align:left; border:0; background:none; padding:8px; border-radius:6px; cursor:pointer; font:inherit; }
+  .client-list button.on, .client-list button:hover { background:#f3e9e9; }
+  .grid2 { display:grid; grid-template-columns:260px 1fr; gap:16px; } @media (max-width:800px){ .grid2{ grid-template-columns:1fr; } }
+  .empty { color:var(--mut); padding:12px 0; }
+  .note { background:#fffbe6; border:1px solid #f0e2a8; border-radius:8px; padding:10px 12px; font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Red Line · Corsi dei clienti</h1>
+  <nav id="nav">
+    <button data-v="panoramica">Panoramica</button>
+    <button data-v="clienti">Clienti</button>
+    <button data-v="registro">Corsi fatti</button>
+    <button data-v="catalogo">Catalogo corsi</button>
+    <button data-v="dati">Importa / esporta</button>
+  </nav>
+</header>
+<main id="app"></main>
+<script>
+'use strict';
+const KEY = 'redline-corsi-v1';
+const SOON_DAYS = 90;
+
+// Catalogo iniziale. "anni" = validità prima dell'aggiornamento (0 = non scade).
+// "agg" = id del corso di aggiornamento che rinnova questo corso. Tutto modificabile da "Catalogo corsi".
+const DEFAULT_CATALOG = [
+  ['gen', 'Lavoratori – formazione generale', 'Lavoratori', 4, 0, ''],
+  ['spec_b', 'Lavoratori – formazione specifica rischio basso', 'Lavoratori', 4, 5, 'agg_lav'],
+  ['spec_m', 'Lavoratori – formazione specifica rischio medio', 'Lavoratori', 8, 5, 'agg_lav'],
+  ['spec_a', 'Lavoratori – formazione specifica rischio alto', 'Lavoratori', 12, 5, 'agg_lav'],
+  ['agg_lav', 'Aggiornamento formazione lavoratori', 'Lavoratori', 6, 5, ''],
+  ['prep', 'Preposto', 'Preposti e dirigenti', 12, 2, 'agg_prep'],
+  ['agg_prep', 'Aggiornamento preposto', 'Preposti e dirigenti', 6, 2, ''],
+  ['dir', 'Dirigente', 'Preposti e dirigenti', 12, 5, 'agg_dir'],
+  ['agg_dir', 'Aggiornamento dirigente', 'Preposti e dirigenti', 6, 5, ''],
+  ['dl', 'Datore di lavoro', 'Datore di lavoro', 16, 5, 'agg_dl'],
+  ['agg_dl', 'Aggiornamento datore di lavoro', 'Datore di lavoro', 6, 5, ''],
+  ['dlspp', 'Datore di lavoro con compiti di RSPP', 'Datore di lavoro', null, 5, 'agg_dlspp'],
+  ['agg_dlspp', 'Aggiornamento datore di lavoro RSPP', 'Datore di lavoro', null, 5, ''],
+  ['rls', 'RLS – Rappresentante lavoratori sicurezza', 'RLS', 32, 1, 'agg_rls'],
+  ['agg_rls', 'Aggiornamento RLS', 'RLS', null, 1, ''],
+  ['ai1', 'Addetti antincendio livello 1', 'Emergenze', 4, 5, 'agg_ai1'],
+  ['agg_ai1', 'Aggiornamento antincendio livello 1', 'Emergenze', 2, 5, ''],
+  ['ai2', 'Addetti antincendio livello 2', 'Emergenze', 8, 5, 'agg_ai2'],
+  ['agg_ai2', 'Aggiornamento antincendio livello 2', 'Emergenze', 5, 5, ''],
+  ['ai3', 'Addetti antincendio livello 3', 'Emergenze', 16, 5, 'agg_ai3'],
+  ['agg_ai3', 'Aggiornamento antincendio livello 3', 'Emergenze', 8, 5, ''],
+  ['ps_a', 'Addetti primo soccorso gruppo A', 'Emergenze', 16, 3, 'agg_ps_a'],
+  ['agg_ps_a', 'Aggiornamento primo soccorso gruppo A', 'Emergenze', 6, 3, ''],
+  ['ps_bc', 'Addetti primo soccorso gruppo B-C', 'Emergenze', 12, 3, 'agg_ps_bc'],
+  ['agg_ps_bc', 'Aggiornamento primo soccorso gruppo B-C', 'Emergenze', 4, 3, ''],
+  ['carr', 'Carrelli elevatori', 'Attrezzature', 12, 5, 'agg_carr'],
+  ['agg_carr', 'Aggiornamento carrelli elevatori', 'Attrezzature', 4, 5, ''],
+  ['ple', 'Piattaforme di lavoro elevabili (PLE)', 'Attrezzature', null, 5, 'agg_ple'],
+  ['agg_ple', 'Aggiornamento PLE', 'Attrezzature', 4, 5, ''],
+  ['gru', 'Gru per autocarro', 'Attrezzature', null, 5, 'agg_gru'],
+  ['agg_gru', 'Aggiornamento gru per autocarro', 'Attrezzature', 4, 5, ''],
+  ['haccp', 'Igiene degli alimenti (HACCP)', 'Igiene alimenti', null, 0, ''],
+].map(([id, nome, cat, ore, anni, agg]) => ({ id, nome, cat, ore, anni, agg, fz: false }));
+
+let S = load();
+let view = 'panoramica', selClient = null, filtro = 'tutti';
+
+function load() {
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.catalog) return s; } catch {}
+  return { catalog: structuredClone(DEFAULT_CATALOG), clients: [], done: [] };
+}
+function save() { localStorage.setItem(KEY, JSON.stringify(S)); }
+const uid = () => Math.random().toString(36).slice(2, 10);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const course = (id) => S.catalog.find((c) => c.id === id);
+const client = (id) => S.clients.find((c) => c.id === id);
+const fmt = (d) => d ? new Date(d + 'T00:00:00').toLocaleDateString('it-IT') : '—';
+const today = () => new Date().toISOString().slice(0, 10);
+const isUpdate = (c) => S.catalog.some((o) => o.agg === c.id);
+const baseCourses = () => S.catalog.filter((c) => !isUpdate(c));
+function addYears(d, y) { const t = new Date(d + 'T00:00:00'); t.setFullYear(t.getFullYear() + y); return t.toISOString().slice(0, 10); }
+function daysTo(d) { return Math.round((new Date(d + 'T00:00:00') - new Date(today() + 'T00:00:00')) / 864e5); }
+
+// Stato di un corso richiesto per un cliente.
+function status(clientId, courseId) {
+  const c = course(courseId); if (!c) return null;
+  const ids = [c.id, c.agg].filter(Boolean);
+  const recs = S.done.filter((r) => r.client === clientId && ids.includes(r.course) && r.data).sort((a, b) => b.data.localeCompare(a.data));
+  const last = recs[0]?.data || null;
+  const fz = isFz(clientId, c);
+  if (!last) return { c, last, scad: null, st: 'mai', fz, next: c };
+  if (!c.anni) return { c, last, scad: null, st: 'ok', fz, next: null };
+  const scad = addYears(last, +c.anni), dd = daysTo(scad);
+  const next = (c.agg && course(c.agg)) || c;
+  return { c, last, scad, st: dd < 0 ? 'scaduto' : dd <= SOON_DAYS ? 'scadenza' : 'ok', fz: isFz(clientId, next), next };
+}
+function isFz(clientId, c) { const cl = client(clientId); return !!(cl && cl.fz && c && c.fz); }
+const LABEL = { ok: ['Valido', 't-ok'], scadenza: ['In scadenza', 't-warn'], scaduto: ['Scaduto', 't-bad'], mai: ['Mai fatto', 't-none'] };
+const tag = (st) => `<span class="tag ${LABEL[st][1]}">${LABEL[st][0]}</span>`;
+const fzTag = (fz) => fz ? '<span class="tag t-fz">Formazienda</span>' : '<span class="tag t-norm">Normale</span>';
+
+function missing() {
+  const out = [];
+  for (const cl of S.clients) for (const cid of cl.req || []) {
+    const s = status(cl.id, cid); if (s && s.st !== 'ok') out.push({ cl, ...s });
+  }
+  const ord = { scaduto: 0, mai: 1, scadenza: 2 };
+  return out.sort((a, b) => ord[a.st] - ord[b.st] || (a.scad || '').localeCompare(b.scad || '') || a.cl.nome.localeCompare(b.cl.nome));
+}
+
+// ---------- viste ----------
+function render() {
+  document.querySelectorAll('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.v === view));
+  const el = document.getElementById('app');
+  el.innerHTML = ({ panoramica, clienti, registro, catalogo, dati })[view]();
+}
+
+function panoramica() {
+  const m = missing();
+  const nFz = m.filter((x) => x.fz).length;
+  const rows = m.filter((x) => filtro === 'tutti' || (filtro === 'fz') === x.fz);
+  const byCourse = {};
+  rows.forEach((x) => { const k = x.next.nome; (byCourse[k] ||= []).push(x); });
+  if (!S.clients.length) return `<div class="card"><h2>Inizia da qui</h2><p>1. In <b>Catalogo corsi</b> controlla ore, scadenze e spunta i corsi che Formazienda finanzia.<br>2. In <b>Clienti</b> aggiungi le aziende, indica se aderiscono a Formazienda e quali corsi devono fare.<br>3. In <b>Corsi fatti</b> registra i corsi svolti (o importali da un file CSV).</p><p class="mut">I dati restano solo in questo browser: usa "Importa / esporta" per salvarne una copia.</p></div>`;
+  return `
+  <div class="kpis">
+    <div class="kpi"><span class="mut sm">Clienti</span><b>${S.clients.length}</b></div>
+    <div class="kpi"><span class="mut sm">Corsi da fare</span><b>${m.length}</b></div>
+    <div class="kpi"><span class="mut sm">Con Formazienda</span><b style="color:var(--fz)">${nFz}</b></div>
+    <div class="kpi"><span class="mut sm">Normali (a pagamento)</span><b>${m.length - nFz}</b></div>
+    <div class="kpi"><span class="mut sm">Già scaduti</span><b style="color:var(--bad)">${m.filter((x) => x.st === 'scaduto').length}</b></div>
+  </div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><h2>Cosa manca</h2>
+      <div class="row"><select id="filtro">
+        <option value="tutti" ${filtro === 'tutti' ? 'selected' : ''}>Tutti</option>
+        <option value="fz" ${filtro === 'fz' ? 'selected' : ''}>Solo Formazienda</option>
+        <option value="norm" ${filtro === 'norm' ? 'selected' : ''}>Solo normali</option></select>
+        <button class="b" data-act="csvMissing">Scarica CSV</button></div></div>
+    ${rows.length ? `<table><tr><th>Cliente</th><th>Corso da fare</th><th>Stato</th><th>Ultimo</th><th>Scadenza</th><th>Come</th></tr>
+      ${rows.map((x) => `<tr><td><a href="#" data-open="${x.cl.id}">${esc(x.cl.nome)}</a></td><td>${esc(x.next.nome)}</td><td>${tag(x.st)}</td><td>${fmt(x.last)}</td><td>${fmt(x.scad)}</td><td>${fzTag(x.fz)}</td></tr>`).join('')}</table>`
+      : '<p class="empty">Nessun corso mancante.</p>'}
+  </div>
+  <div class="card"><h2>Per corso (per organizzare le sessioni)</h2>
+    ${Object.keys(byCourse).sort().map((k) => { const l = byCourse[k]; const f = l.filter((x) => x.fz).length;
+      return `<h3>${esc(k)} <span class="mut sm">· ${l.length} clienti (${f} Formazienda, ${l.length - f} normali)</span></h3>
+      <div class="sm">${l.map((x) => `${esc(x.cl.nome)} ${fzTag(x.fz)}`).join(' &nbsp; ')}</div>`; }).join('') || '<p class="empty">—</p>'}
+  </div>`;
+}
+
+function clienti() {
+  const cl = selClient && client(selClient);
+  const list = [...S.clients].sort((a, b) => a.nome.localeCompare(b.nome));
+  return `<div class="grid2">
+    <div class="card client-list">
+      <div class="row" style="margin-bottom:8px"><input id="newClient" placeholder="Nuovo cliente" style="flex:1"><button class="b p" data-act="addClient">+</button></div>
+      ${list.map((c) => { const n = (c.req || []).filter((r) => status(c.id, r)?.st !== 'ok').length;
+        return `<button data-open="${c.id}" class="${c.id === selClient ? 'on' : ''}">${esc(c.nome)} <span class="mut sm">${n ? `· ${n} da fare` : '· in regola'}</span></button>`; }).join('') || '<p class="empty">Nessun cliente.</p>'}
+    </div>
+    <div>${cl ? clientDetail(cl) : '<div class="card empty">Scegli un cliente dall\'elenco o aggiungine uno.</div>'}</div>
+  </div>`;
+}
+
+function clientDetail(cl) {
+  const req = new Set(cl.req || []);
+  const st = [...req].map((id) => status(cl.id, id)).filter(Boolean);
+  const done = S.done.filter((r) => r.client === cl.id).sort((a, b) => b.data.localeCompare(a.data));
+  const cats = [...new Set(baseCourses().map((c) => c.cat))];
+  return `<div class="card">
+    <div class="row" style="justify-content:space-between"><h2>${esc(cl.nome)}</h2><button class="b" data-act="delClient" data-id="${cl.id}">Elimina cliente</button></div>
+    <div class="row">
+      <label>Nome <input data-cf="nome" value="${esc(cl.nome)}"></label>
+      <label>P. IVA <input data-cf="piva" value="${esc(cl.piva)}" size="13"></label>
+      <label>Referente <input data-cf="ref" value="${esc(cl.ref)}"></label>
+      <label class="row"><input type="checkbox" data-cf="fz" ${cl.fz ? 'checked' : ''}> Aderisce a Formazienda</label>
+    </div>
+    <label class="sm mut" style="display:block;margin-top:8px">Note<br><textarea data-cf="note" rows="2" style="width:100%">${esc(cl.note)}</textarea></label>
+  </div>
+  <div class="cols">
+  <div class="card"><h2>Situazione</h2>
+    ${st.length ? `<table><tr><th>Corso</th><th>Stato</th><th>Scadenza</th><th></th></tr>${st.map((s) =>
+      `<tr><td>${esc(s.c.nome)}<div class="mut sm">ultimo: ${fmt(s.last)}${s.st !== 'ok' ? ` · da fare: ${esc(s.next.nome)}` : ''}</div></td><td>${tag(s.st)}</td><td>${fmt(s.scad)}</td><td>${s.st !== 'ok' ? fzTag(s.fz) : ''}</td></tr>`).join('')}</table>`
+      : '<p class="empty">Spunta a destra i corsi che questo cliente deve fare.</p>'}
+  </div>
+  <div class="card"><h2>Corsi obbligatori per questo cliente</h2>
+    ${cats.map((cat) => `<h3>${esc(cat)}</h3>${baseCourses().filter((c) => c.cat === cat).map((c) =>
+      `<label class="row sm"><input type="checkbox" data-req="${c.id}" ${req.has(c.id) ? 'checked' : ''}> ${esc(c.nome)}</label>`).join('')}`).join('')}
+  </div></div>
+  <div class="card"><h2>Corsi fatti</h2>${addDoneForm(cl.id)}${doneTable(done, false)}</div>`;
+}
+
+function addDoneForm(clientId) {
+  return `<div class="row" style="margin-bottom:10px">
+    ${clientId ? `<input type="hidden" id="dClient" value="${clientId}">` : `<select id="dClient"><option value="">Cliente…</option>${[...S.clients].sort((a, b) => a.nome.localeCompare(b.nome)).map((c) => `<option value="${c.id}">${esc(c.nome)}</option>`).join('')}</select>`}
+    <select id="dCourse"><option value="">Corso…</option>${S.catalog.map((c) => `<option value="${c.id}">${esc(c.nome)}</option>`).join('')}</select>
+    <input type="date" id="dData" value="${today()}">
+    <input id="dPart" placeholder="Partecipanti (facoltativo)" style="flex:1;min-width:160px">
+    <label class="row sm"><input type="checkbox" id="dFz"> Finanziato Formazienda</label>
+    <button class="b p" data-act="addDone">Registra</button></div>`;
+}
+function doneTable(rows, showClient) {
+  if (!rows.length) return '<p class="empty">Nessun corso registrato.</p>';
+  return `<table><tr>${showClient ? '<th>Cliente</th>' : ''}<th>Data</th><th>Corso</th><th>Partecipanti</th><th>Pagato con</th><th></th></tr>
+    ${rows.map((r) => `<tr>${showClient ? `<td>${esc(client(r.client)?.nome)}</td>` : ''}<td>${fmt(r.data)}</td><td>${esc(course(r.course)?.nome || r.course)}</td><td class="sm">${esc(r.part)}</td><td>${fzTag(r.fz)}</td><td><button class="x" title="Elimina" data-act="delDone" data-id="${r.id}">✕</button></td></tr>`).join('')}</table>`;
+}
+
+function registro() {
+  const rows = [...S.done].sort((a, b) => b.data.localeCompare(a.data));
+  return `<div class="card"><h2>Registro corsi fatti</h2>${addDoneForm(null)}${doneTable(rows, true)}</div>`;
+}
+
+function catalogo() {
+  return `<div class="card"><h2>Catalogo corsi</h2>
+  <p class="note">Valori iniziali secondo D.Lgs. 81/08, Accordo Stato-Regioni 2025, DM 2/9/2021 (antincendio) e DM 388/2003 (primo soccorso): <b>verificateli</b> e completate le ore mancanti.
+  Spuntate <b>Formazienda</b> per i corsi che il fondo finanzia: un corso da fare è conteggiato "Formazienda" solo se il corso è spuntato <i>e</i> il cliente aderisce al fondo; altrimenti è "Normale".</p>
+  <table><tr><th>Corso</th><th>Area</th><th>Ore</th><th>Validità (anni, 0 = non scade)</th><th>Si rinnova con</th><th>Formazienda</th><th></th></tr>
+  ${S.catalog.map((c) => `<tr>
+    <td><input data-cc="nome" data-id="${c.id}" value="${esc(c.nome)}" style="width:100%"></td>
+    <td><input data-cc="cat" data-id="${c.id}" value="${esc(c.cat)}" size="14"></td>
+    <td><input data-cc="ore" data-id="${c.id}" type="number" min="0" value="${c.ore ?? ''}" style="width:60px"></td>
+    <td><input data-cc="anni" data-id="${c.id}" type="number" min="0" value="${c.anni ?? 0}" style="width:60px"></td>
+    <td><select data-cc="agg" data-id="${c.id}"><option value="">—</option>${S.catalog.filter((o) => o.id !== c.id).map((o) => `<option value="${o.id}" ${o.id === c.agg ? 'selected' : ''}>${esc(o.nome)}</option>`).join('')}</select></td>
+    <td><input type="checkbox" data-cc="fz" data-id="${c.id}" ${c.fz ? 'checked' : ''}></td>
+    <td><button class="x" data-act="delCourse" data-id="${c.id}" title="Elimina">✕</button></td></tr>`).join('')}
+  </table>
+  <div class="row" style="margin-top:10px"><input id="newCourse" placeholder="Nuovo corso" style="flex:1"><button class="b p" data-act="addCourse">Aggiungi corso</button></div></div>`;
+}
+
+function dati() {
+  return `<div class="card"><h2>Copia di sicurezza</h2>
+    <p class="mut sm">I dati stanno solo in questo browser. Scarica una copia ogni tanto, o per spostarli su un altro computer.</p>
+    <div class="row"><button class="b p" data-act="exportJson">Scarica copia (.json)</button>
+    <label class="b">Ripristina copia <input type="file" id="importJson" accept=".json" hidden></label></div></div>
+  <div class="card"><h2>Importa corsi fatti da CSV / Excel</h2>
+    <p class="sm">Salvate il foglio Excel come <b>CSV</b>. Colonne (con intestazione): <code>cliente;corso;data;partecipanti;formazienda</code>.
+    La data può essere <code>gg/mm/aaaa</code> o <code>aaaa-mm-gg</code>; "formazienda" è <code>si</code>/<code>no</code>.
+    I clienti che non esistono vengono creati; il corso deve avere lo stesso nome del catalogo (le righe non riconosciute vengono segnalate).</p>
+    <label class="b p">Scegli file CSV <input type="file" id="importCsv" accept=".csv,.txt" hidden></label>
+    <div id="csvMsg" class="sm" style="margin-top:8px"></div></div>
+  <div class="card"><h2>Ricomincia</h2><button class="b" data-act="reset">Cancella tutti i dati</button></div>`;
+}
+
+// ---------- azioni ----------
+const ACT = {
+  addClient() { const v = document.getElementById('newClient').value.trim(); if (!v) return;
+    const c = { id: uid(), nome: v, piva: '', ref: '', note: '', fz: false, req: [] }; S.clients.push(c); selClient = c.id; },
+  delClient(id) { if (!confirm('Eliminare il cliente e i suoi corsi registrati?')) return false;
+    S.clients = S.clients.filter((c) => c.id !== id); S.done = S.done.filter((r) => r.client !== id); selClient = null; },
+  addDone() { const g = (i) => document.getElementById(i);
+    const r = { id: uid(), client: g('dClient').value, course: g('dCourse').value, data: g('dData').value, part: g('dPart').value.trim(), fz: g('dFz').checked };
+    if (!r.client || !r.course || !r.data) { alert('Scegli cliente, corso e data.'); return false; } S.done.push(r); },
+  delDone(id) { S.done = S.done.filter((r) => r.id !== id); },
+  addCourse() { const v = document.getElementById('newCourse').value.trim(); if (!v) return;
+    S.catalog.push({ id: uid(), nome: v, cat: 'Altro', ore: null, anni: 0, agg: '', fz: false }); },
+  delCourse(id) { if (S.done.some((r) => r.course === id) && !confirm('Ci sono corsi registrati con questo corso. Eliminarlo comunque?')) return false;
+    S.catalog = S.catalog.filter((c) => c.id !== id); S.catalog.forEach((c) => { if (c.agg === id) c.agg = ''; }); S.clients.forEach((c) => { c.req = (c.req || []).filter((r) => r !== id); }); },
+  exportJson() { download(`redline-corsi-${today()}.json`, JSON.stringify(S, null, 1), 'application/json'); return false; },
+  csvMissing() { const rows = missing().filter((x) => filtro === 'tutti' || (filtro === 'fz') === x.fz);
+    const csv = [['Cliente', 'P.IVA', 'Corso da fare', 'Stato', 'Ultimo', 'Scadenza', 'Come']].concat(rows.map((x) =>
+      [x.cl.nome, x.cl.piva, x.next.nome, LABEL[x.st][0], fmt(x.last), fmt(x.scad), x.fz ? 'Formazienda' : 'Normale']));
+    download(`corsi-da-fare-${today()}.csv`, '﻿' + csv.map((r) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';')).join('\r\n'), 'text/csv'); return false; },
+  reset() { if (!confirm('Cancellare clienti, corsi fatti e catalogo?')) return false; S = { catalog: structuredClone(DEFAULT_CATALOG), clients: [], done: [] }; selClient = null; },
+};
+function download(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
+
+function parseCsv(text) {
+  text = text.replace(/^﻿/, '');
+  const sep = (text.split('\n')[0].match(/;/g) || []).length >= (text.split('\n')[0].match(/,/g) || []).length ? ';' : ',';
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++) { const ch = text[i];
+    if (q) { if (ch === '"' && text[i + 1] === '"') { cur += '"'; i++; } else if (ch === '"') q = false; else cur += ch; }
+    else if (ch === '"') q = true; else if (ch === sep) { row.push(cur); cur = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; }
+    else cur += ch; }
+  if (cur || row.length) { row.push(cur); rows.push(row); }
+  return rows.filter((r) => r.some((v) => v.trim()));
+}
+function parseDate(s) { s = s.trim(); let m;
+  if ((m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s))) return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+  if ((m = /^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})$/.exec(s))) { const y = m[3].length === 2 ? '20' + m[3] : m[3]; return `${y}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`; }
+  return null; }
+const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+function importCsv(text) {
+  const rows = parseCsv(text); if (!rows.length) return 'File vuoto.';
+  const h = rows[0].map(norm), col = (n) => h.findIndex((x) => x.startsWith(n));
+  const ic = col('cliente'), io = col('corso'), id = col('data'), ip = col('partecip'), iz = col('formazienda');
+  if (ic < 0 || io < 0 || id < 0) return 'Servono almeno le colonne cliente, corso e data.';
+  let ok = 0, newC = 0; const bad = [];
+  rows.slice(1).forEach((r, i) => {
+    const cn = (r[ic] || '').trim(), co = S.catalog.find((c) => norm(c.nome) === norm(r[io])), d = parseDate(r[id] || '');
+    if (!cn || !co || !d) { bad.push(`riga ${i + 2}: ${!cn ? 'cliente mancante' : !co ? `corso "${r[io]}" non nel catalogo` : `data "${r[id]}" non valida`}`); return; }
+    let cl = S.clients.find((c) => norm(c.nome) === norm(cn));
+    if (!cl) { cl = { id: uid(), nome: cn, piva: '', ref: '', note: '', fz: false, req: [] }; S.clients.push(cl); newC++; }
+    const base = S.catalog.find((c) => c.agg === co.id) || co;
+    if (!cl.req.includes(base.id) && !isUpdate(base)) cl.req.push(base.id);
+    S.done.push({ id: uid(), client: cl.id, course: co.id, data: d, part: ip >= 0 ? (r[ip] || '').trim() : '', fz: iz >= 0 && /^(s|y|1|x)/i.test((r[iz] || '').trim()) });
+    ok++; });
+  save();
+  return `Importate ${ok} righe, ${newC} clienti nuovi.` + (bad.length ? `<br><b>Non importate (${bad.length}):</b><br>${bad.map(esc).join('<br>')}` : '');
+}
+
+document.addEventListener('click', (e) => {
+  const nav = e.target.closest('#nav button'); if (nav) { view = nav.dataset.v; render(); return; }
+  const op = e.target.closest('[data-open]'); if (op) { e.preventDefault(); selClient = op.dataset.open; view = 'clienti'; render(); return; }
+  const a = e.target.closest('[data-act]'); if (a && ACT[a.dataset.act]) { if (ACT[a.dataset.act](a.dataset.id) !== false) { save(); render(); } }
+});
+document.addEventListener('change', (e) => {
+  const t = e.target;
+  if (t.id === 'filtro') { filtro = t.value; render(); return; }
+  if (t.dataset.cf) { const cl = client(selClient); cl[t.dataset.cf] = t.type === 'checkbox' ? t.checked : t.value.trim(); save(); render(); return; }
+  if (t.dataset.req) { const cl = client(selClient); const s = new Set(cl.req || []); t.checked ? s.add(t.dataset.req) : s.delete(t.dataset.req); cl.req = [...s]; save(); render(); return; }
+  if (t.dataset.cc) { const c = course(t.dataset.id), k = t.dataset.cc;
+    c[k] = t.type === 'checkbox' ? t.checked : (k === 'ore' || k === 'anni') ? (t.value === '' ? null : +t.value) : t.value; save(); return; }
+  if (t.id === 'importCsv' && t.files[0]) { t.files[0].text().then((x) => { const msg = importCsv(x); render(); document.getElementById('csvMsg').innerHTML = msg; }); return; }
+  if (t.id === 'importJson' && t.files[0]) { t.files[0].text().then((x) => { try { const s = JSON.parse(x); if (!s.catalog || !s.clients || !s.done) throw 0;
+    if (confirm('Sostituire i dati attuali con quelli della copia?')) { S = s; save(); render(); } } catch { alert('File non valido.'); } }); }
+});
+render();
+</script>
+</body>
+</html>

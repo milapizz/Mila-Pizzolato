@@ -40,3 +40,7 @@ In entrambi i casi *Altro → Scarica copia* salva tutto in un file.
 ## Statistiche vendite Zoho (`zoho/`)
 
 Pagina separata, pensata per essere pubblicata come artifact di Claude: legge Zoho CRM (e la posta inviata di Gmail) con i connettori di chi la apre e mostra la lista delle chiamate del giorno con scheda cliente e link a Zoho, più le statistiche su lead, esiti delle chiamate, demo, contratti e medie giornaliere di chiamate e mail. Non contiene dati: senza i connettori di Claude non mostra nulla. Prova con connettori simulati: `node tests/zoho.mjs`.
+
+## Corsi clienti Red Line (`redline/`)
+
+Programma per Red Line System: per ogni cliente mostra quali corsi di sicurezza ha fatto, quali sono scaduti, in scadenza (entro 90 giorni) o mai fatti, e separa quelli da fare con **Formazienda** da quelli **normali** (a pagamento). Un corso conta come Formazienda se è spuntato nel catalogo *e* il cliente aderisce al fondo. Catalogo corsi modificabile (ore, validità, aggiornamenti), import dei corsi fatti da CSV/Excel, esportazione della lista "cosa manca". I dati restano nel browser; *Importa / esporta* ne salva una copia. Basta aprire `redline/index.html`. Prova: `node tests/redline.mjs`.
