@@ -1,0 +1,11 @@
+Club Trap - 145 BPM - Do# minore - giro: C#m | A | E | B
+
+INTRO  battuta   1  (0:00.00)  8 battute
+HOOK   battuta   9  (0:13.24)  16 battute
+VERSE  battuta  25  (0:39.72)  16 battute
+PREHOOK battuta  41  (1:06.21)  4 battute
+HOOK   battuta  45  (1:12.83)  16 battute
+VERSE  battuta  61  (1:39.31)  16 battute
+PREHOOK battuta  77  (2:05.79)  4 battute
+HOOK   battuta  81  (2:12.41)  16 battute
+OUTRO  battuta  97  (2:38.90)  8 battute
