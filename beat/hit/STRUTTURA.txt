@@ -1,0 +1,9 @@
+Hit Trap - 140 BPM - Fa# minore - giro: F#m | D | A | C#
+
+INTRO  battuta   1  (0:00.00)  4 battute
+HOOK   battuta   5  (0:06.86)  8 battute
+VERSE  battuta  13  (0:20.57)  16 battute
+HOOK   battuta  29  (0:48.00)  8 battute
+VERSE  battuta  37  (1:01.71)  16 battute
+HOOK   battuta  53  (1:29.14)  8 battute
+OUTRO  battuta  61  (1:42.86)  4 battute
