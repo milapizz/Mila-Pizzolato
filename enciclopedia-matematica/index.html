@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Enciclopedia di matematica</title>
-<meta name="claude:search" content="Enciclopedia di matematica e geometria in italiano, dalle elementari alle superiori: operazioni in colonna, divisioni, espressioni, potenze, radici, frazioni, equazioni, trigonometria, analisi, e formulari di geometria piana e solida con aree, perimetri, volumi e formule inverse. Si legge come un quaderno a quadretti con esempi svolti passo per passo e figure disegnate, e si cerca con una casella di ricerca. Simile a un prontuario o formulario scolastico.">
+<meta name="claude:search" content="Enciclopedia di matematica e geometria in italiano, dalle elementari alle superiori: operazioni in colonna, divisioni, espressioni, potenze, radici, frazioni, equazioni, trigonometria, analisi, e formulari di geometria piana e solida con aree, perimetri, volumi e formule inverse. Ogni argomento ha esempi svolti e esercizi con la soluzione da aprire. Si legge come un quaderno a quadretti e si cerca con una casella di ricerca; è un prontuario o eserciziario scolastico.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -82,6 +82,15 @@ svg text{font-family:"Atkinson Hyperlegible",sans-serif}
 .sv2{fill:none;stroke:var(--blue);stroke-width:2;stroke-dasharray:6 4}
 .sl{fill:var(--ink);font-size:15px}
 .hidden{display:none}
+.ex{margin-top:26px;border-top:2px dashed var(--boxl);padding-top:6px}
+.ex h4{font:700 26px Kalam,cursive;color:var(--blue);margin:12px 0 4px}.g .ex h4{color:var(--red)}
+ol.exl{margin:0;padding-left:1.6em}ol.exl li{padding:8px 0;border-bottom:1px dashed var(--boxl)}ol.exl li::marker{font-weight:700}
+ol.exl p{margin:0 0 6px}
+details summary{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:8px;background:var(--box);border:1.5px solid var(--boxl);cursor:pointer;font-weight:700;list-style:none;font-size:15px}
+details summary::-webkit-details-marker{display:none}details summary::before{content:"▸ ";margin-right:6px}details[open] summary::before{content:"▾ "}
+details summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+details>div{background:var(--note);border:1.5px solid var(--notel);border-radius:10px;padding:10px 14px;margin-top:8px}
+.solall{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--boxl);background:var(--card);color:var(--ink);font:700 15px inherit;font-family:inherit;cursor:pointer}
 #none{display:none;text-align:center;font:700 28px Kalam,cursive;color:var(--soft);padding:40px 16px}
 footer{text-align:center;color:var(--soft);font-size:15px}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:320px}.bar .wrap{flex-wrap:wrap}.bar input{flex:1 1 100%}}
@@ -123,6 +132,7 @@ footer{text-align:center;color:var(--soft);font-size:15px}
 <div class="bar"><div class="wrap">
 <input id="q" type="search" placeholder="Cerca: frazioni, cono, mcm…" aria-label="Cerca nell'enciclopedia">
 <span id="count"></span>
+<button id="solall" class="solall" type="button" aria-pressed="false">Mostra soluzioni</button>
 <nav class="nav scroll" aria-label="Argomenti">
 <b>Matematica</b>
 <a href="#numeri">Numeri</a><a href="#addizione">Addizione</a><a href="#sottrazione">Sottrazione</a><a href="#moltiplicazione">Moltiplicazione</a><a href="#divisione">Divisione</a><a href="#divisibilita">mcm e MCD</a><a href="#potenze">Potenze</a><a href="#radici">Radici</a><a href="#espressioni">Espressioni</a><a href="#frazioni">Frazioni</a><a href="#decimali">Decimali</a><a href="#proporzioni">Proporzioni e %</a><a href="#relativi">Numeri relativi</a><a href="#letterale">Calcolo letterale</a><a href="#equazioni">Equazioni</a><a href="#secondo-grado">2° grado</a><a href="#cartesiano">Piano cartesiano</a><a href="#esp-log">Esponenziali e log</a><a href="#trigonometria">Trigonometria</a><a href="#statistica">Statistica</a><a href="#analisi">Analisi</a><a href="#misure">Misure</a>
@@ -167,6 +177,8 @@ footer{text-align:center;color:var(--soft);font-size:15px}
 <p>&gt; maggiore, &lt; minore, = uguale, ≠ diverso, ≥ maggiore o uguale, ≤ minore o uguale. Tra due numeri con lo stesso numero di cifre si confronta da sinistra, cifra per cifra.</p>
 </div>
 </div>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>Scrivi in cifre: tremilaquattrocentosei.</p><details><summary>Soluzione</summary><div><b>3 406</b> (3 migliaia, 4 centinaia, 0 decine, 6 unità).</div></details></li><li><p>Quanto vale la cifra 7 nel numero 27 315,8?</p><details><summary>Soluzione</summary><div>È nella posizione delle migliaia: vale <b>7 000</b>.</div></details></li><li><p>Scrivi in numeri romani 1987 e 2026. Che numero è XLIX?</p><details><summary>Soluzione</summary><div>1987 = M + CM + LXXX + VII = <b>MCMLXXXVII</b>; 2026 = <b>MMXXVI</b>; XLIX = 40 + 9 = <b>49</b>.</div></details></li><li><p>Ordina dal minore al maggiore: 2,5 · −1 · 0,75 · 3/2 · −3.</p><details><summary>Soluzione</summary><div>3/2 = 1,5, quindi <b>−3 &lt; −1 &lt; 0,75 &lt; 3/2 &lt; 2,5</b>.</div></details></li></ol></div><!--ex-->
 </article>
 
 <article id="addizione" data-k="somma addendi riporto colonna proprietà commutativa associativa">
@@ -199,6 +211,8 @@ footer{text-align:center;color:var(--soft);font-size:15px}
 <p>Si verifica con la sottrazione: somma − un addendo = l'altro addendo. 834 − 356 = 478.</p>
 </div>
 </div>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>Calcola in colonna 2 357 + 4 896.</p><details><summary>Soluzione</summary><div>7 + 6 = 13 (scrivo 3, riporto 1); 1 + 5 + 9 = 15 (5, riporto 1); 1 + 3 + 8 = 12 (2, riporto 1); 1 + 2 + 4 = 7. Risultato <b>7 253</b>.</div></details></li><li><p>Calcola 12,8 + 5,47 + 0,6.</p><details><summary>Soluzione</summary><div>Incolonno virgola sotto virgola: 12,80 + 5,47 + 0,60 = <b>18,87</b>.</div></details></li><li><p>Calcola a mente 46 + 27 + 54 + 73.</p><details><summary>Soluzione</summary><div>Associo le coppie: (46 + 54) + (27 + 73) = 100 + 100 = <b>200</b>.</div></details></li><li><p>In biblioteca ci sono 1 248 libri di narrativa, 765 di storia e 389 di scienze. Quanti libri in tutto?</p><details><summary>Soluzione</summary><div>1 248 + 765 + 389 = <b>2 402 libri</b>.</div></details></li></ol></div><!--ex-->
 </article>
 
 <article id="sottrazione" data-k="differenza minuendo sottraendo prestito colonna invariantiva">
@@ -233,6 +247,8 @@ footer{text-align:center;color:var(--soft);font-size:15px}
 <p>Differenza + sottraendo = minuendo: 457 + 285 = 742.</p>
 </div>
 </div>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>Calcola in colonna 8 402 − 3 765.</p><details><summary>Soluzione</summary><div>Con i prestiti: 12 − 5 = 7; 9 − 6 = 3 (lo 0 è diventato 9); 13 − 7 = 6; 7 − 3 = 4. Risultato <b>4 637</b>. Prova: 4 637 + 3 765 = 8 402.</div></details></li><li><p>Calcola 50 − 17,35.</p><details><summary>Soluzione</summary><div>50,00 − 17,35 = <b>32,65</b>.</div></details></li><li><p>Calcola a mente 1 000 − 386 con la proprietà invariantiva.</p><details><summary>Soluzione</summary><div>Tolgo 1 a entrambi: 999 − 385 = <b>614</b> (nessun prestito).</div></details></li><li><p>Marco ha 75 € e spende 28,40 € e 19,90 €. Quanto gli resta?</p><details><summary>Soluzione</summary><div>Spesa: 28,40 + 19,90 = 48,30 €. Resto: 75 − 48,30 = <b>26,70 €</b>.</div></details></li></ol></div><!--ex-->
 </article>
 
 <article id="moltiplicazione" data-k="prodotto fattori tabelline colonna due cifre decimali 10 100 1000 proprietà distributiva">
@@ -282,6 +298,8 @@ footer{text-align:center;color:var(--soft);font-size:15px}
 <p>Prodotto : un fattore = l'altro fattore. 9022 : 26 = 347.</p>
 </div>
 </div>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>Calcola 638 × 7.</p><details><summary>Soluzione</summary><div>7 × 8 = 56 (6, riporto 5); 7 × 3 + 5 = 26 (6, riporto 2); 7 × 6 + 2 = 44. Risultato <b>4 466</b>.</div></details></li><li><p>Calcola in colonna 254 × 36.</p><details><summary>Soluzione</summary><div>254 × 6 = 1 524; 254 × 3 = 762, scritto spostato di un posto (7 620). 1 524 + 7 620 = <b>9 144</b>.</div></details></li><li><p>Calcola 4,25 × 3,2.</p><details><summary>Soluzione</summary><div>425 × 32 = 13 600; cifre decimali 2 + 1 = 3 → 13,600 = <b>13,6</b>.</div></details></li><li><p>Un pacco contiene 24 bottiglie da 1,5 litri. Quanti litri ci sono in 15 pacchi?</p><details><summary>Soluzione</summary><div>Bottiglie: 24 × 15 = 360. Litri: 360 × 1,5 = <b>540 litri</b>.</div></details></li></ol></div><!--ex-->
 </article>
 
 <article id="divisione" data-k="quoziente dividendo divisore resto colonna due cifre decimali prova">
@@ -327,6 +345,8 @@ footer{text-align:center;color:var(--soft);font-size:15px}
 <div class="nb"><strong>Ricorda</strong>: 0 : n = 0; n : 1 = n; n : n = 1; n : 0 è impossibile; 0 : 0 è indeterminato.</div>
 </div>
 </div>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>Calcola 846 : 6.</p><details><summary>Soluzione</summary><div>8 : 6 = 1 resto 2; 24 : 6 = 4; 6 : 6 = 1. Risultato <b>141</b>.</div></details></li><li><p>Calcola 1 000 : 7 con il resto e fai la prova.</p><details><summary>Soluzione</summary><div><b>142 resto 6</b>. Prova: 142 × 7 + 6 = 994 + 6 = 1 000.</div></details></li><li><p>Calcola in colonna 2 976 : 48.</p><details><summary>Soluzione</summary><div>297 : 48 → 6 (6 × 48 = 288, resto 9); abbasso 6: 96 : 48 = 2. Risultato <b>62</b>.</div></details></li><li><p>Calcola 9 : 8 con i decimali e 7,2 : 0,08.</p><details><summary>Soluzione</summary><div>9 : 8 = 1 resto 1 → 10 : 8 = 1 resto 2 → 20 : 8 = 2 resto 4 → 40 : 8 = 5: <b>1,125</b>. 7,2 : 0,08 = 720 : 8 = <b>90</b> (ho moltiplicato entrambi per 100).</div></details></li></ol></div><!--ex-->
 </article>
 
 <article id="divisibilita" data-k="criteri divisibilità multipli divisori numeri primi composti scomposizione fattori mcm MCD massimo comune divisore minimo comune multiplo">
@@ -369,6 +389,8 @@ mcm(60, 84) = 2² · 3 · 5 · 7 = <b>420</b>.</p>
 <p>Due numeri con MCD = 1 si dicono <b>primi tra loro</b> (es. 8 e 15). Il mcm serve per sommare frazioni; il MCD per semplificarle e nei problemi del tipo “dividere in gruppi uguali il più grandi possibile”.</p>
 </div>
 </div>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>Per quali numeri tra 2, 3, 4, 5, 9, 10 è divisibile 2 340?</p><details><summary>Soluzione</summary><div>Finisce con 0 → 2, 5, 10. Ultime due cifre 40, multiplo di 4 → 4. Somma cifre 9 → 3 e 9. È divisibile per <b>tutti</b>.</div></details></li><li><p>Scomponi in fattori primi 360.</p><details><summary>Soluzione</summary><div>360 : 2 = 180 : 2 = 90 : 2 = 45 : 3 = 15 : 3 = 5 : 5 = 1. <b>360 = 2³ · 3² · 5</b>.</div></details></li><li><p>Calcola MCD e mcm di 48 e 180.</p><details><summary>Soluzione</summary><div>48 = 2⁴ · 3; 180 = 2² · 3² · 5. <b>MCD = 2² · 3 = 12</b>; <b>mcm = 2⁴ · 3² · 5 = 720</b>.</div></details></li><li><p>Due autobus partono insieme dal capolinea: uno ogni 12 minuti, l'altro ogni 18. Dopo quanto ripartono insieme?</p><details><summary>Soluzione</summary><div>Serve il mcm(12, 18) = 2² · 3² = <b>36 minuti</b>.</div></details></li><li><p>Con 84 rose e 60 tulipani voglio fare mazzi tutti uguali, i più grandi possibile, senza avanzi. Quanti mazzi e come?</p><details><summary>Soluzione</summary><div>MCD(84, 60) = 12: <b>12 mazzi</b>, ognuno con 84 : 12 = 7 rose e 60 : 12 = 5 tulipani.</div></details></li></ol></div><!--ex-->
 </article>
 
 <article id="potenze" data-k="potenza base esponente proprietà esponente zero negativo notazione scientifica ordine di grandezza quadrato cubo">
@@ -416,6 +438,8 @@ mcm(60, 84) = 2² · 3 · 5 · 7 = <b>420</b>.</p>
 <p>Quadrati: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225, 256, 289, 324, 361, 400.<br>Cubi: 1, 8, 27, 64, 125, 216, 343, 512, 729, 1000.<br>Potenze di 2: 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024.</p>
 </div>
 </div>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>Calcola 3⁴, (−2)⁵, 5⁰, 10⁶.</p><details><summary>Soluzione</summary><div>3⁴ = <b>81</b>; (−2)⁵ = <b>−32</b> (esponente dispari); 5⁰ = <b>1</b>; 10⁶ = <b>1 000 000</b>.</div></details></li><li><p>Semplifica con le proprietà: 2³ · 2⁵ : 2⁴ e (3²)³ : 3⁴.</p><details><summary>Soluzione</summary><div>2<sup>3+5−4</sup> = 2⁴ = <b>16</b>; 3⁶ : 3⁴ = 3² = <b>9</b>.</div></details></li><li><p>Calcola 4³ · 25³.</p><details><summary>Soluzione</summary><div>Stesso esponente: (4 · 25)³ = 100³ = <b>1 000 000</b>.</div></details></li><li><p>Scrivi in notazione scientifica 0,000045 e 7 200 000.</p><details><summary>Soluzione</summary><div><b>4,5 × 10⁻⁵</b> (virgola spostata di 5 posti a destra); <b>7,2 × 10⁶</b>.</div></details></li><li><p>Calcola 2⁻³ e (2/3)⁻².</p><details><summary>Soluzione</summary><div>2⁻³ = 1/2³ = <b>1/8</b>; (2/3)⁻² = (3/2)² = <b>9/4</b>.</div></details></li></ol></div><!--ex-->
 </article>
 
 <article id="radici" data-k="radice quadrata cubica radicali estrazione razionalizzazione irrazionali tavole">
@@ -457,6 +481,8 @@ mcm(60, 84) = 2² · 3 · 5 · 7 = <b>420</b>.</p>
 <p>Nel secondo caso si moltiplica per il “coniugato” e si usa (a − b)(a + b) = a² − b².</p>
 </div>
 </div>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>Calcola √196 e √2025.</p><details><summary>Soluzione</summary><div>14² = 196 → <b>14</b>; 45² = 2025 → <b>45</b>.</div></details></li><li><p>Calcola √3600 scomponendo in fattori.</p><details><summary>Soluzione</summary><div>3600 = 2⁴ · 3² · 5² → √ = 2² · 3 · 5 = <b>60</b>.</div></details></li><li><p>Semplifica √48 + √27.</p><details><summary>Soluzione</summary><div>√48 = √(16 · 3) = 4√3; √27 = √(9 · 3) = 3√3. Somma <b>7√3</b>.</div></details></li><li><p>Razionalizza 10/√5.</p><details><summary>Soluzione</summary><div>10/√5 · √5/√5 = 10√5/5 = <b>2√5</b>.</div></details></li><li><p>Estrai a mano √5184.</p><details><summary>Soluzione</summary><div>Gruppi 51|84. 7² = 49, resto 2; abbasso 84 → 284. Doppio di 7 = 14: (140 + x) · x ≤ 284 → x = 2 (142 · 2 = 284). Risultato <b>72</b>, resto 0.</div></details></li></ol></div><!--ex-->
 </article>
 
 <article id="espressioni" data-k="espressioni ordine operazioni parentesi tonde quadre graffe priorità">
@@ -496,6 +522,8 @@ mcm(60, 84) = 2² · 3 · 5 · 7 = <b>420</b>.</p>
 </div>
 </div>
 </div>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>18 − 3 × 4 + 10 : 2</p><details><summary>Soluzione</summary><div>Prima × e : → 18 − 12 + 5 = <b>11</b>.</div></details></li><li><p>[ (12 − 4) × 3 − 4 ] : 5</p><details><summary>Soluzione</summary><div>= [ 8 × 3 − 4 ] : 5 = [ 24 − 4 ] : 5 = 20 : 5 = <b>4</b>.</div></details></li><li><p>{ [ (5 + 3)² : 16 + 2 ] × 3 − 10 } : 4</p><details><summary>Soluzione</summary><div>= { [ 64 : 16 + 2 ] × 3 − 10 } : 4 = { [ 4 + 2 ] × 3 − 10 } : 4 = { 18 − 10 } : 4 = 8 : 4 = <b>2</b>.</div></details></li><li><p>2³ + 3² × 2 − (15 − 3²) : 3</p><details><summary>Soluzione</summary><div>= 8 + 9 × 2 − (15 − 9) : 3 = 8 + 18 − 6 : 3 = 8 + 18 − 2 = <b>24</b>.</div></details></li><li><p>(3/4 − 1/2) × 8/3 + 1/3</p><details><summary>Soluzione</summary><div>= (3/4 − 2/4) × 8/3 + 1/3 = 1/4 × 8/3 + 1/3 = 2/3 + 1/3 = <b>1</b>.</div></details></li></ol></div><!--ex-->
 </article>
 
 <article id="frazioni" data-k="frazioni numeratore denominatore proprie improprie apparenti equivalenti semplificare ridurre minimi termini confronto somma prodotto quoziente reciproco frazione di un numero">
@@ -549,6 +577,8 @@ mcm(60, 84) = 2² · 3 · 5 · 7 = <b>420</b>.</p>
 <p>Regola: al numeratore il numero senza virgola meno ciò che precede il periodo; al denominatore tanti <b>9</b> quante sono le cifre del periodo, seguiti da tanti <b>0</b> quante sono le cifre dell'antiperiodo.</p>
 </div>
 </div>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>Riduci ai minimi termini 84/126.</p><details><summary>Soluzione</summary><div>MCD(84, 126) = 42 → <b>2/3</b>.</div></details></li><li><p>Calcola 2/3 + 5/6 − 1/4.</p><details><summary>Soluzione</summary><div>mcm = 12: (8 + 10 − 3)/12 = 15/12 = <b>5/4</b>.</div></details></li><li><p>Calcola 9/10 × 25/12 e 4/5 : 8/15.</p><details><summary>Soluzione</summary><div>Semplifico in croce: 3/2 × 5/4 = <b>15/8</b>. Divisione: 4/5 × 15/8 = <b>3/2</b>.</div></details></li><li><p>Quale è maggiore tra 5/8 e 7/11?</p><details><summary>Soluzione</summary><div>In croce: 5 × 11 = 55, 7 × 8 = 56 → <b>7/11 è maggiore</b>.</div></details></li><li><p>Quanto sono i 3/5 di 250 €? E di che numero 36 sono i 2/7?</p><details><summary>Soluzione</summary><div>250 : 5 × 3 = <b>150 €</b>. 36 : 2 × 7 = <b>126</b>.</div></details></li><li><p>Trova la frazione generatrice di 1,2<span style='text-decoration:overline'>3</span>.</p><details><summary>Soluzione</summary><div>(123 − 12)/90 = 111/90 = <b>37/30</b>.</div></details></li><li><p>Anna mangia 1/4 di una torta e Luca 1/3. Che parte resta?</p><details><summary>Soluzione</summary><div>Mangiati: 1/4 + 1/3 = 7/12. Resta 1 − 7/12 = <b>5/12</b>.</div></details></li></ol></div><!--ex-->
 </article>
 
 <article id="decimali" data-k="numeri decimali arrotondamento approssimazione troncamento periodici limitati">
@@ -575,6 +605,8 @@ mcm(60, 84) = 2² · 3 · 5 · 7 = <b>420</b>.</p>
 <p>Il <b>troncamento</b> invece taglia le cifre senza guardare le successive: 3,149 troncato ai centesimi = 3,14.</p>
 </div>
 </div>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>Arrotonda 7,4853 ai decimi, ai centesimi e all'unità.</p><details><summary>Soluzione</summary><div>Decimi <b>7,5</b>; centesimi <b>7,49</b>; unità <b>7</b>.</div></details></li><li><p>Calcola 3,7 + 12,05 − 8,9.</p><details><summary>Soluzione</summary><div>15,75 − 8,90 = <b>6,85</b>.</div></details></li><li><p>Trasforma in numero decimale 7/8 e 5/12.</p><details><summary>Soluzione</summary><div>7 : 8 = <b>0,875</b> (limitato); 5 : 12 = 0,41666… = <b>0,41<span style='text-decoration:overline'>6</span></b> (periodico misto).</div></details></li><li><p>Senza fare la divisione: quali danno un decimale limitato tra 3/20, 7/15, 9/40?</p><details><summary>Soluzione</summary><div>20 = 2² · 5 e 40 = 2³ · 5 hanno solo 2 e 5: <b>3/20 e 9/40 limitati</b>. 15 = 3 · 5 → 7/15 periodico.</div></details></li></ol></div><!--ex-->
 </article>
 
 <article id="proporzioni" data-k="rapporto proporzione medi estremi termine incognito percentuale sconto aumento interesse grandezze direttamente inversamente proporzionali scala ripartizione">
@@ -616,6 +648,8 @@ mcm(60, 84) = 2² · 3 · 5 · 7 = <b>420</b>.</p>
 <p>3 kg costano 7,50 €, quanto costano 5 kg? 3 : 7,50 = 5 : x → x = 12,50 €. Se 4 operai impiegano 6 giorni, 3 operai (inversa) impiegano 4 · 6 : 3 = 8 giorni.</p>
 </div>
 </div>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>Trova x: x : 15 = 8 : 12.</p><details><summary>Soluzione</summary><div>x = 15 · 8 : 12 = <b>10</b>.</div></details></li><li><p>Trova il medio proporzionale: 6 : x = x : 24.</p><details><summary>Soluzione</summary><div>x² = 6 · 24 = 144 → <b>x = 12</b>.</div></details></li><li><p>Una giacca costa 120 € ed è scontata del 15%. Quanto si paga?</p><details><summary>Soluzione</summary><div>120 × 85 : 100 = <b>102 €</b> (sconto di 18 €).</div></details></li><li><p>Dopo uno sconto del 25% un paio di scarpe costa 63 €. Qual era il prezzo pieno?</p><details><summary>Soluzione</summary><div>63 € è il 75%: 63 : 75 × 100 = <b>84 €</b>.</div></details></li><li><p>Investo 5 000 € al 3% annuo per 2 anni (interesse semplice). Quanto ricevo?</p><details><summary>Soluzione</summary><div>I = 5 000 · 3 · 2 : 100 = 300 €. Montante <b>5 300 €</b>.</div></details></li><li><p>5 operai fanno un lavoro in 12 giorni. Quanto ci mettono 6 operai?</p><details><summary>Soluzione</summary><div>Proporzionalità inversa: 5 · 12 : 6 = <b>10 giorni</b>.</div></details></li><li><p>Su una carta in scala 1 : 50 000 due paesi distano 6 cm. Quanto distano davvero?</p><details><summary>Soluzione</summary><div>6 × 50 000 = 300 000 cm = <b>3 km</b>.</div></details></li></ol></div><!--ex-->
 </article>
 
 <article id="relativi" data-k="numeri relativi interi segno regola dei segni valore assoluto opposto retta orientata">
@@ -645,6 +679,8 @@ mcm(60, 84) = 2² · 3 · 5 · 7 = <b>420</b>.</p>
 <div class="eq"><div>−2 · (−3)² − (−8) : (+4) + (−1)³ =</div><div>= −2 · 9 − (−2) + (−1) = −18 + 2 − 1 = <b>−17</b></div></div>
 </div>
 </div>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>(−7) + (+12) − (−3)</p><details><summary>Soluzione</summary><div>= −7 + 12 + 3 = <b>+8</b>.</div></details></li><li><p>(−4) · (+6) : (−3)</p><details><summary>Soluzione</summary><div>= (−24) : (−3) = <b>+8</b>.</div></details></li><li><p>(−2)³ − (−3)²</p><details><summary>Soluzione</summary><div>= −8 − (+9) = <b>−17</b>.</div></details></li><li><p>−3 − [ 5 − (−2 + 7) ] + (−4) · 2</p><details><summary>Soluzione</summary><div>= −3 − [ 5 − 5 ] − 8 = −3 − 0 − 8 = <b>−11</b>.</div></details></li><li><p>Di notte ci sono −6 °C, a mezzogiorno +9 °C. Di quanto è salita la temperatura?</p><details><summary>Soluzione</summary><div>(+9) − (−6) = <b>15 °C</b>.</div></details></li></ol></div><!--ex-->
 </article>
 
 <article id="letterale" data-k="monomi polinomi grado prodotti notevoli quadrato binomio differenza di quadrati cubo scomposizione raccoglimento trinomio ruffini frazioni algebriche condizioni di esistenza">
@@ -693,6 +729,8 @@ mcm(60, 84) = 2² · 3 · 5 · 7 = <b>420</b>.</p>
 <div class="fm"><div><x-f><i>x² − 4</i><i>x² + 2x</i></x-f> = <x-f><i>(x − 2)(x + 2)</i><i>x(x + 2)</i></x-f> = <x-f><i>x − 2</i><i>x</i></x-f> &nbsp; C.E. x ≠ 0, x ≠ −2</div></div>
 </div>
 </div>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>3a²b − 5a²b + 7a²b</p><details><summary>Soluzione</summary><div>Monomi simili: (3 − 5 + 7)a²b = <b>5a²b</b>.</div></details></li><li><p>(−2x³y) · (4xy²)</p><details><summary>Soluzione</summary><div>= <b>−8x⁴y³</b>.</div></details></li><li><p>Sviluppa (x + 4)², (2a − 3)², (3x − 5)(3x + 5).</p><details><summary>Soluzione</summary><div><b>x² + 8x + 16</b>; <b>4a² − 12a + 9</b>; <b>9x² − 25</b>.</div></details></li><li><p>Scomponi 5x² − 20 e x² + 7x + 12.</p><details><summary>Soluzione</summary><div>5(x² − 4) = <b>5(x − 2)(x + 2)</b>. Due numeri con somma 7 e prodotto 12: 3 e 4 → <b>(x + 3)(x + 4)</b>.</div></details></li><li><p>Scomponi x³ − 8.</p><details><summary>Soluzione</summary><div>Differenza di cubi: <b>(x − 2)(x² + 2x + 4)</b>.</div></details></li><li><p>Semplifica (x² − 9)/(x² + 3x).</p><details><summary>Soluzione</summary><div>= (x − 3)(x + 3) / [x(x + 3)] = <b>(x − 3)/x</b>, con C.E. x ≠ 0 e x ≠ −3.</div></details></li></ol></div><!--ex-->
 </article>
 
 <article id="equazioni" data-k="equazioni primo grado principi di equivalenza disequazioni sistemi sostituzione riduzione confronto cramer determinante identità impossibile">
@@ -736,6 +774,8 @@ mcm(60, 84) = 2² · 3 · 5 · 7 = <b>420</b>.</p>
 <p>Esempio: la somma di due numeri consecutivi è 37. x + (x + 1) = 37 → x = 18: i numeri sono 18 e 19.</p>
 </div>
 </div>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>5x − 7 = 2x + 8</p><details><summary>Soluzione</summary><div>5x − 2x = 8 + 7 → 3x = 15 → <b>x = 5</b>.</div></details></li><li><p>2(x + 3) − 4 = 3(x − 1)</p><details><summary>Soluzione</summary><div>2x + 6 − 4 = 3x − 3 → 2x − 3x = −3 − 2 → −x = −5 → <b>x = 5</b>.</div></details></li><li><p>x/2 + x/3 = 10</p><details><summary>Soluzione</summary><div>Moltiplico per 6: 3x + 2x = 60 → <b>x = 12</b>.</div></details></li><li><p>Risolvi la disequazione 3 − 2x ≥ 9.</p><details><summary>Soluzione</summary><div>−2x ≥ 6 → divido per −2 e inverto il verso: <b>x ≤ −3</b>.</div></details></li><li><p>Risolvi il sistema: 2x + y = 7 e x − y = −1.</p><details><summary>Soluzione</summary><div>Sommo membro a membro: 3x = 6 → x = 2; y = 7 − 4 = 3. <b>(2; 3)</b>.</div></details></li><li><p>Risolvi con Cramer: 3x + 2y = 12 e x − 4y = −10.</p><details><summary>Soluzione</summary><div>D = 3·(−4) − 2·1 = −14; D<sub>x</sub> = 12·(−4) − 2·(−10) = −28; D<sub>y</sub> = 3·(−10) − 12·1 = −42. <b>x = 2, y = 3</b>.</div></details></li><li><p>Luca ha il triplo degli anni di Sara; insieme ne hanno 48. Quanti anni hanno?</p><details><summary>Soluzione</summary><div>x + 3x = 48 → x = 12. <b>Sara 12, Luca 36</b>.</div></details></li></ol></div><!--ex-->
 </article>
 
 <article id="secondo-grado" data-k="equazioni secondo grado delta discriminante formula risolutiva pure spurie parabola vertice disequazioni secondo grado somma prodotto radici biquadratiche">
@@ -774,6 +814,8 @@ mcm(60, 84) = 2² · 3 · 5 · 7 = <b>420</b>.</p>
 <p>Esempio: x² − 5x + 6 &lt; 0 → <b>2 &lt; x &lt; 3</b>.</p>
 </div>
 </div>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>x² − 7x + 10 = 0</p><details><summary>Soluzione</summary><div>Δ = 49 − 40 = 9; x = (7 ± 3)/2 → <b>x₁ = 5, x₂ = 2</b>.</div></details></li><li><p>2x² + 3x − 2 = 0</p><details><summary>Soluzione</summary><div>Δ = 9 + 16 = 25; x = (−3 ± 5)/4 → <b>x₁ = 1/2, x₂ = −2</b>.</div></details></li><li><p>x² − 6x + 9 = 0 e x² + x + 1 = 0</p><details><summary>Soluzione</summary><div>Δ = 0 → <b>x = 3</b> doppia. Δ = 1 − 4 = −3 &lt; 0 → <b>nessuna soluzione reale</b>.</div></details></li><li><p>3x² − 27 = 0 e 4x² + 8x = 0</p><details><summary>Soluzione</summary><div>Pura: x² = 9 → <b>x = ±3</b>. Spuria: 4x(x + 2) = 0 → <b>x = 0, x = −2</b>.</div></details></li><li><p>Risolvi x² − 4x − 5 &gt; 0.</p><details><summary>Soluzione</summary><div>Soluzioni dell'equazione: −1 e 5; a &gt; 0 e verso &gt; → valori esterni: <b>x &lt; −1 ∨ x &gt; 5</b>.</div></details></li><li><p>Trova vertice e intersezioni con gli assi di y = x² − 4x + 3.</p><details><summary>Soluzione</summary><div>x<sub>V</sub> = 4/2 = 2, y<sub>V</sub> = 4 − 8 + 3 = −1 → <b>V(2; −1)</b>. Asse x: x² − 4x + 3 = 0 → <b>(1; 0) e (3; 0)</b>. Asse y: <b>(0; 3)</b>.</div></details></li><li><p>Un rettangolo ha area 60 cm² e la base supera l'altezza di 4 cm. Trova i lati.</p><details><summary>Soluzione</summary><div>x(x + 4) = 60 → x² + 4x − 60 = 0 → Δ = 256 → x = (−4 ± 16)/2 → 6 (−10 non accettabile). <b>Altezza 6 cm, base 10 cm</b>.</div></details></li></ol></div><!--ex-->
 </article>
 
 <article id="cartesiano" data-k="piano cartesiano coordinate distanza punto medio retta coefficiente angolare pendenza parallele perpendicolari circonferenza ellisse iperbole coniche geometria analitica funzioni">
@@ -812,6 +854,8 @@ mcm(60, 84) = 2² · 3 · 5 · 7 = <b>420</b>.</p>
 <p>Funzione <b>pari</b>: f(−x) = f(x), grafico simmetrico rispetto all'asse y. <b>Dispari</b>: f(−x) = −f(x), simmetrico rispetto all'origine. <b>Crescente</b> se a x maggiori corrispondono y maggiori.</p>
 </div>
 </div>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>A(−2; 1) e B(4; 9): trova distanza e punto medio.</p><details><summary>Soluzione</summary><div>AB = √(6² + 8²) = <b>10</b>; M((−2 + 4)/2; (1 + 9)/2) = <b>M(1; 5)</b>.</div></details></li><li><p>Trova la retta per A(1; 2) e B(3; 8).</p><details><summary>Soluzione</summary><div>m = (8 − 2)/(3 − 1) = 3; y − 2 = 3(x − 1) → <b>y = 3x − 1</b>.</div></details></li><li><p>Per P(1; −1) trova la parallela e la perpendicolare a y = 2x + 5.</p><details><summary>Soluzione</summary><div>Parallela m = 2: <b>y = 2x − 3</b>. Perpendicolare m = −1/2: y + 1 = −½(x − 1) → <b>y = −½x − ½</b>.</div></details></li><li><p>Distanza di P(2; 3) dalla retta 3x + 4y − 8 = 0.</p><details><summary>Soluzione</summary><div>|6 + 12 − 8| / √(9 + 16) = 10/5 = <b>2</b>.</div></details></li><li><p>Centro e raggio di x² + y² − 4x + 6y − 12 = 0.</p><details><summary>Soluzione</summary><div>Centro (2; −3); r = √(4 + 9 + 12) = <b>5</b>.</div></details></li><li><p>Dominio di f(x) = √(x − 2) / (x − 5).</p><details><summary>Soluzione</summary><div>Radicando ≥ 0 e denominatore ≠ 0: <b>x ≥ 2 e x ≠ 5</b>.</div></details></li></ol></div><!--ex-->
 </article>
 
 <article id="esp-log" data-k="esponenziale logaritmo proprietà cambiamento di base equazioni esponenziali logaritmiche numero e nepero">
@@ -844,6 +888,8 @@ mcm(60, 84) = 2² · 3 · 5 · 7 = <b>420</b>.</p>
 <p>log₂(x − 1) = 3 → C.E. x &gt; 1 → x − 1 = 2³ → x = 9.</p>
 </div>
 </div>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>Calcola log₂ 32, log₃ (1/9), log 1000, ln e⁴.</p><details><summary>Soluzione</summary><div><b>5</b> (2⁵ = 32); <b>−2</b> (3⁻² = 1/9); <b>3</b>; <b>4</b>.</div></details></li><li><p>Risolvi 3<sup>x+1</sup> = 81 e 5<sup>x</sup> = 1/25.</p><details><summary>Soluzione</summary><div>81 = 3⁴ → x + 1 = 4 → <b>x = 3</b>. 1/25 = 5⁻² → <b>x = −2</b>.</div></details></li><li><p>Calcola log₂ 8 + log₂ 4 − log₂ 16.</p><details><summary>Soluzione</summary><div>3 + 2 − 4 = <b>1</b> (oppure log₂(8 · 4 / 16) = log₂ 2).</div></details></li><li><p>Risolvi log₃(x + 2) = 2.</p><details><summary>Soluzione</summary><div>C.E. x &gt; −2. x + 2 = 3² = 9 → <b>x = 7</b>.</div></details></li><li><p>Risolvi log x + log(x − 3) = 1.</p><details><summary>Soluzione</summary><div>C.E. x &gt; 3. log[x(x − 3)] = log 10 → x² − 3x − 10 = 0 → x = 5 o x = −2; accetto solo <b>x = 5</b>.</div></details></li><li><p>Risolvi 2<sup>x</sup> = 10.</p><details><summary>Soluzione</summary><div>x = log₂ 10 = ln 10 / ln 2 ≈ <b>3,32</b>.</div></details></li></ol></div><!--ex-->
 </article>
 
 <article id="trigonometria" data-k="goniometria trigonometria seno coseno tangente radianti gradi circonferenza goniometrica valori notevoli formule addizione duplicazione teorema dei seni coseno carnot triangolo rettangolo">
@@ -897,6 +943,8 @@ mcm(60, 84) = 2² · 3 · 5 · 7 = <b>420</b>.</p>
 <p>sen x = 1/2 → x = 30° + k·360° ∨ x = 150° + k·360°.<br>cos x = c → x = ±arccos c + k·360°. tg x = c → x = arctg c + k·180°.</p>
 </div>
 </div>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>Trasforma 150° in radianti e 3π/4 in gradi.</p><details><summary>Soluzione</summary><div>150 · π/180 = <b>5π/6</b>; 3π/4 · 180/π = <b>135°</b>.</div></details></li><li><p>Se sen α = 3/5 con α acuto, quanto valgono cos α e tg α?</p><details><summary>Soluzione</summary><div>cos α = √(1 − 9/25) = <b>4/5</b>; tg α = (3/5)/(4/5) = <b>3/4</b>.</div></details></li><li><p>In un triangolo rettangolo l'ipotenusa è 12 cm e un angolo è 30°. Trova i cateti.</p><details><summary>Soluzione</summary><div>Opposto: 12 · sen 30° = <b>6 cm</b>; adiacente: 12 · cos 30° = 6√3 ≈ <b>10,39 cm</b>.</div></details></li><li><p>Una scala lunga 5 m forma con il pavimento un angolo di 60°. A che altezza arriva?</p><details><summary>Soluzione</summary><div>5 · sen 60° = 5√3/2 ≈ <b>4,33 m</b>.</div></details></li><li><p>Triangolo con b = 5, c = 8 e angolo compreso α = 60°: trova a e l'area.</p><details><summary>Soluzione</summary><div>Carnot: a² = 25 + 64 − 2 · 5 · 8 · ½ = 49 → <b>a = 7</b>. Area = ½ · 5 · 8 · sen 60° = 10√3 ≈ <b>17,32</b>.</div></details></li><li><p>Risolvi sen x = √2/2 per 0° ≤ x &lt; 360°.</p><details><summary>Soluzione</summary><div><b>x = 45° e x = 135°</b>.</div></details></li><li><p>Calcola sen 75° con le formule di addizione.</p><details><summary>Soluzione</summary><div>sen(45° + 30°) = √2/2 · √3/2 + √2/2 · ½ = <b>(√6 + √2)/4</b> ≈ 0,966.</div></details></li></ol></div><!--ex-->
 </article>
 
 <article id="statistica" data-k="statistica media mediana moda frequenza assoluta relativa percentuale varianza deviazione standard probabilità eventi calcolo combinatorio permutazioni disposizioni combinazioni fattoriale grafici aerogramma istogramma">
@@ -937,6 +985,8 @@ Due teste lanciando due monete: 1/2 · 1/2 = 1/4.</p>
 <p>Podio di 3 atleti su 8: D = 8·7·6 = 336. Scegliere 3 libri su 8: C = 336 : 6 = 56.</p>
 </div>
 </div>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>Voti: 6, 7, 5, 8, 7, 9, 7, 6. Trova media, mediana, moda e campo di variazione.</p><details><summary>Soluzione</summary><div>Ordinati: 5, 6, 6, 7, 7, 7, 8, 9. Media 55 : 8 = <b>6,875</b>; mediana (7 + 7)/2 = <b>7</b>; moda <b>7</b>; campo 9 − 5 = <b>4</b>.</div></details></li><li><p>Calcola varianza e deviazione standard di 2, 4, 6, 8.</p><details><summary>Soluzione</summary><div>Media 5; scarti² 9, 1, 1, 9 → σ² = 20/4 = <b>5</b>; σ = √5 ≈ <b>2,24</b>.</div></details></li><li><p>Lanci un dado. Probabilità di un numero maggiore di 4? E di non fare 6?</p><details><summary>Soluzione</summary><div>{5, 6}: 2/6 = <b>1/3</b>. Non 6: 1 − 1/6 = <b>5/6</b>.</div></details></li><li><p>Un sacchetto ha 5 palline rosse, 3 blu e 2 verdi. P(blu)? P(due rosse di fila) con e senza reimmissione?</p><details><summary>Soluzione</summary><div>P(blu) = 3/10 = <b>30%</b>. Con reimmissione: ½ · ½ = <b>1/4</b>. Senza: 5/10 · 4/9 = <b>2/9</b>.</div></details></li><li><p>Quanti anagrammi ha AMORE? In quanti modi scelgo 2 rappresentanti su 20? Quanti codici di 4 cifre esistono?</p><details><summary>Soluzione</summary><div>5! = <b>120</b>; C<sub>20,2</sub> = 20 · 19 / 2 = <b>190</b>; 10⁴ = <b>10 000</b>.</div></details></li><li><p>In un aerogramma, quanti gradi ha il settore del 25%?</p><details><summary>Soluzione</summary><div>25 × 3,6° = <b>90°</b>.</div></details></li></ol></div><!--ex-->
 </article>
 
 <article id="analisi" data-k="analisi limiti continuità asintoti derivate regole derivazione tangente massimi minimi flessi studio di funzione integrali primitive area teorema fondamentale">
@@ -990,6 +1040,8 @@ Due teste lanciando due monete: 1/2 · 1/2 = 1/4.</p>
 <p>L'integrale definito di una funzione positiva è l'<b>area</b> tra il grafico e l'asse x da a a b. ∫₀² x²dx = 8/3.</p>
 </div>
 </div>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>lim<sub>x→∞</sub> (3x² − x)/(5x² + 2)</p><details><summary>Soluzione</summary><div>Stesso grado: rapporto dei coefficienti di x² → <b>3/5</b>.</div></details></li><li><p>lim<sub>x→2</sub> (x² − 4)/(x − 2)</p><details><summary>Soluzione</summary><div>Forma 0/0: (x − 2)(x + 2)/(x − 2) = x + 2 → <b>4</b>.</div></details></li><li><p>Deriva 4x³ − 5x² + 7, x² · sen x, (3x + 1)⁴, ln(x² + 1).</p><details><summary>Soluzione</summary><div><b>12x² − 10x</b>; <b>2x sen x + x² cos x</b>; <b>12(3x + 1)³</b>; <b>2x/(x² + 1)</b>.</div></details></li><li><p>Trova massimi e minimi di f(x) = x³ − 3x.</p><details><summary>Soluzione</summary><div>f′ = 3x² − 3 = 0 → x = ±1. f′ &gt; 0 per x &lt; −1 e x &gt; 1. <b>Massimo (−1; 2)</b>, <b>minimo (1; −2)</b>.</div></details></li><li><p>Retta tangente a y = x² nel punto di ascissa 3.</p><details><summary>Soluzione</summary><div>f(3) = 9, f′(3) = 6: y − 9 = 6(x − 3) → <b>y = 6x − 9</b>.</div></details></li><li><p>Calcola ∫(6x² − 4x + 1) dx e ∫₁³ 2x dx.</p><details><summary>Soluzione</summary><div><b>2x³ − 2x² + x + C</b>; [x²]₁³ = 9 − 1 = <b>8</b>.</div></details></li><li><p>Asintoti di f(x) = (2x + 1)/(x − 3).</p><details><summary>Soluzione</summary><div>Verticale <b>x = 3</b>; orizzontale <b>y = 2</b>.</div></details></li></ol></div><!--ex-->
 </article>
 
 <article id="misure" data-k="misure unità sistema internazionale equivalenze lunghezza metro superficie area volume capacità litro massa peso chilogrammo tempo ore minuti secondi ettaro">
@@ -1017,6 +1069,8 @@ Due teste lanciando due monete: 1/2 · 1/2 = 1/4.</p>
 <div class="fm"><div>Ricavo = spesa + guadagno</div><div>Costo totale = costo unitario × quantità</div><div>Peso lordo = peso netto + tara</div></div>
 </div>
 </div>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>Trasforma: 3,4 km in m; 560 cm in m; 45 mm in cm.</p><details><summary>Soluzione</summary><div><b>3 400 m</b>; <b>5,6 m</b>; <b>4,5 cm</b>.</div></details></li><li><p>Trasforma: 2,5 m² in cm²; 3 400 m² in ettari.</p><details><summary>Soluzione</summary><div>× 10 000: <b>25 000 cm²</b>; : 10 000: <b>0,34 ha</b>.</div></details></li><li><p>Una piscina misura 25 × 12 × 2 m. Quanti litri d'acqua contiene?</p><details><summary>Soluzione</summary><div>V = 600 m³ = 600 000 dm³ = <b>600 000 litri</b>.</div></details></li><li><p>Trasforma 2,75 h e 150 min in ore e minuti.</p><details><summary>Soluzione</summary><div>0,75 × 60 = 45 → <b>2 h 45 min</b>; 150 = 120 + 30 → <b>2 h 30 min</b>.</div></details></li><li><p>Un'auto va a 90 km/h per 2 h 20 min. Quanta strada fa? Quanto vale la velocità in m/s?</p><details><summary>Soluzione</summary><div>2 h 20 min = 7/3 h; 90 × 7/3 = <b>210 km</b>. 90 : 3,6 = <b>25 m/s</b>.</div></details></li></ol></div><!--ex-->
 </article>
 </div>
 
@@ -1047,6 +1101,8 @@ Due teste lanciando due monete: 1/2 · 1/2 = 1/4.</p>
 <p>Due figure sono <b>congruenti</b> (≅) se si possono sovrapporre esattamente con un movimento rigido; <b>equivalenti</b> se hanno la stessa area; <b>simili</b> se hanno la stessa forma (angoli uguali, lati proporzionali).</p>
 </div>
 </div>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>Quante rette passano per 4 punti, a tre a tre non allineati?</p><details><summary>Soluzione</summary><div>Una per ogni coppia di punti: 4 · 3 / 2 = <b>6 rette</b>.</div></details></li><li><p>AB = 18 cm e M è il punto medio. Quanto misura AM?</p><details><summary>Soluzione</summary><div><b>9 cm</b>.</div></details></li><li><p>AB e BC sono adiacenti, AC = 25 cm e AB supera BC di 7 cm. Trova AB e BC.</p><details><summary>Soluzione</summary><div>BC = (25 − 7) : 2 = <b>9 cm</b>; AB = 9 + 7 = <b>16 cm</b>.</div></details></li><li><p>Vero o falso: nello spazio, due rette che non si incontrano sono sempre parallele.</p><details><summary>Soluzione</summary><div><b>Falso</b>: possono essere sghembe (non complanari).</div></details></li></ol></div><!--ex-->
 </article>
 
 <article id="angoli" data-k="angoli acuto retto ottuso piatto giro concavo convesso complementari supplementari esplementari opposti al vertice bisettrice gradi primi secondi trasversale alterni corrispondenti coniugati goniometro">
@@ -1070,6 +1126,8 @@ Due teste lanciando due monete: 1/2 · 1/2 = 1/4.</p>
 <p><b>Alterni interni</b> (3 e 8, 2 e 5) congruenti. <b>Alterni esterni</b> congruenti. <b>Corrispondenti</b> (1 e 8, 4 e 5…) congruenti. <b>Coniugati interni</b> (3 e 5, 2 e 8) supplementari. Vale anche al contrario: se gli alterni interni sono congruenti, le rette sono parallele.</p>
 </div>
 </div>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>Trova il complementare di 38°, il supplementare di 112°, l'esplementare di 245°.</p><details><summary>Soluzione</summary><div><b>52°</b>; <b>68°</b>; <b>115°</b>.</div></details></li><li><p>Calcola 47°35′ + 28°40′ e 90° − 37°48′.</p><details><summary>Soluzione</summary><div>75°75′ = <b>76°15′</b>. 89°60′ − 37°48′ = <b>52°12′</b>.</div></details></li><li><p>Due angoli supplementari sono uno il quadruplo dell'altro. Quanto misurano?</p><details><summary>Soluzione</summary><div>x + 4x = 180° → <b>36° e 144°</b>.</div></details></li><li><p>Due parallele tagliate da una trasversale formano un angolo di 65°. Quanto misurano gli altri?</p><details><summary>Soluzione</summary><div>Quattro angoli di <b>65°</b> e quattro di <b>115°</b> (supplementari).</div></details></li></ol></div><!--ex-->
 </article>
 
 <article id="poligoni" data-k="poligoni lati vertici angoli interni esterni somma diagonali convesso concavo perimetro equiscomponibili">
@@ -1092,6 +1150,8 @@ Due teste lanciando due monete: 1/2 · 1/2 = 1/4.</p>
 <p>Figure <b>equiscomponibili</b> (composte dagli stessi pezzi) sono equivalenti: è il principio con cui si ricavano le formule delle aree.</p>
 </div>
 </div>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>Somma degli angoli interni di un ettagono. Diagonali di un esagono e di un decagono.</p><details><summary>Soluzione</summary><div>5 · 180° = <b>900°</b>; 6 · 3 / 2 = <b>9</b>; 10 · 7 / 2 = <b>35</b>.</div></details></li><li><p>Un poligono ha la somma degli angoli interni di 1 260°. Quanti lati ha?</p><details><summary>Soluzione</summary><div>(n − 2) · 180 = 1 260 → n − 2 = 7 → <b>n = 9</b> (ennagono).</div></details></li><li><p>Un quadrilatero ha tre angoli di 75°, 110° e 95°. Quanto misura il quarto?</p><details><summary>Soluzione</summary><div>360° − 280° = <b>80°</b>.</div></details></li><li><p>Quale poligono ha 20 diagonali?</p><details><summary>Soluzione</summary><div>n(n − 3)/2 = 20 → n(n − 3) = 40 → <b>n = 8</b>, ottagono.</div></details></li></ol></div><!--ex-->
 </article>
 
 <article id="triangoli" data-k="triangoli equilatero isoscele scaleno acutangolo rettangolo ottusangolo area perimetro altezza mediana bisettrice baricentro incentro circocentro ortocentro criteri congruenza similitudine erone disuguaglianza triangolare raggio inscritto circoscritto">
@@ -1134,6 +1194,8 @@ A lato maggiore si oppone angolo maggiore.</p>
 <p>Esempio: lati 13, 14, 15. p = 21, A = √(21 · 8 · 7 · 6) = √7056 = 84; r = 84 : 21 = 4.</p>
 </div>
 </div>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>Un triangolo ha due angoli di 48° e 67°. Quanto misura il terzo? Che triangolo è?</p><details><summary>Soluzione</summary><div>180° − 115° = <b>65°</b>: tutti acuti, è <b>acutangolo</b> (e scaleno).</div></details></li><li><p>Esiste un triangolo con lati 5, 7 e 13 cm? E con 6, 8, 10?</p><details><summary>Soluzione</summary><div>5 + 7 = 12 &lt; 13: <b>no</b>. 6, 8, 10: <b>sì</b> (ogni lato è minore della somma degli altri).</div></details></li><li><p>Area di un triangolo con base 14 cm e altezza 9 cm. Se un altro ha area 84 cm² e base 12 cm, quanto è alto?</p><details><summary>Soluzione</summary><div>14 · 9 : 2 = <b>63 cm²</b>; h = 2 · 84 : 12 = <b>14 cm</b>.</div></details></li><li><p>Con Erone, area del triangolo di lati 13, 14, 15.</p><details><summary>Soluzione</summary><div>p = 21; A = √(21 · 8 · 7 · 6) = √7 056 = <b>84</b>.</div></details></li><li><p>Triangolo equilatero di lato 10 cm: altezza e area.</p><details><summary>Soluzione</summary><div>h = 5√3 ≈ <b>8,66 cm</b>; A = 25√3 ≈ <b>43,3 cm²</b>.</div></details></li><li><p>Triangolo di lati 6, 8, 10: raggi delle circonferenze inscritta e circoscritta.</p><details><summary>Soluzione</summary><div>È rettangolo: A = 24, p = 12 → <b>r = 2</b>; R = ipotenusa/2 = <b>5</b>.</div></details></li></ol></div><!--ex-->
 </article>
 
 <article id="pitagora" data-k="teorema di pitagora ipotenusa cateti terne pitagoriche diagonale quadrato rettangolo 30 60 90 45 triangolo semi equilatero">
@@ -1162,6 +1224,8 @@ A lato maggiore si oppone angolo maggiore.</p>
 <b>Angoli 30°, 60°, 90°</b> (metà triangolo equilatero): il cateto opposto a 30° è metà dell'ipotenusa: c<sub>min</sub> = i/2; l'altro cateto c<sub>mag</sub> = (i/2)·√3.</p>
 </div>
 </div>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>Cateti 9 e 12 cm: ipotenusa?</p><details><summary>Soluzione</summary><div>√(81 + 144) = √225 = <b>15 cm</b>.</div></details></li><li><p>Ipotenusa 26 e un cateto 10: l'altro cateto?</p><details><summary>Soluzione</summary><div>√(676 − 100) = √576 = <b>24</b>.</div></details></li><li><p>Una scala di 6,5 m ha il piede a 2,5 m dal muro. A che altezza arriva?</p><details><summary>Soluzione</summary><div>√(42,25 − 6,25) = √36 = <b>6 m</b>.</div></details></li><li><p>Rombo con diagonali 24 e 10 cm: lato e perimetro.</p><details><summary>Soluzione</summary><div>l = √(12² + 5²) = <b>13 cm</b>; 2p = <b>52 cm</b>.</div></details></li><li><p>Il triangolo 7, 24, 25 è rettangolo? E 6, 7, 9?</p><details><summary>Soluzione</summary><div>49 + 576 = 625 = 25²: <b>sì</b>. 36 + 49 = 85 &gt; 81: <b>no</b>, è acutangolo.</div></details></li></ol></div><!--ex-->
 </article>
 
 <article id="euclide" data-k="teoremi di euclide primo secondo proiezioni talete fascio rette parallele similitudine rapporto aree perimetri">
@@ -1186,6 +1250,8 @@ A lato maggiore si oppone angolo maggiore.</p>
 <p>Il <b>teorema della bisettrice</b>: la bisettrice di un angolo divide il lato opposto in parti proporzionali agli altri due lati.</p>
 </div>
 </div>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>Ipotenusa 25 cm, proiezione di un cateto 9 cm: quanto misura il cateto?</p><details><summary>Soluzione</summary><div>1° Euclide: c = √(25 · 9) = <b>15 cm</b>.</div></details></li><li><p>Le proiezioni dei cateti sono 4 e 9 cm: trova l'altezza relativa all'ipotenusa.</p><details><summary>Soluzione</summary><div>2° Euclide: h = √(4 · 9) = <b>6 cm</b>.</div></details></li><li><p>Cateti 15 e 20 cm: trova ipotenusa, altezza e proiezioni.</p><details><summary>Soluzione</summary><div>i = 25; h = 15 · 20 : 25 = <b>12</b>; p₁ = 15² : 25 = <b>9</b>; p₂ = 20² : 25 = <b>16</b>.</div></details></li><li><p>Un palo di 2 m fa un'ombra di 1,5 m; nello stesso momento un albero fa un'ombra di 9 m. Quanto è alto l'albero?</p><details><summary>Soluzione</summary><div>Triangoli simili: 2 : 1,5 = x : 9 → <b>x = 12 m</b>.</div></details></li><li><p>Due triangoli simili hanno rapporto 3. Il piccolo ha area 12 cm² e perimetro 20 cm. E il grande?</p><details><summary>Soluzione</summary><div>Area × 3² = <b>108 cm²</b>; perimetro × 3 = <b>60 cm</b>.</div></details></li></ol></div><!--ex-->
 </article>
 
 <article id="quadrilateri" data-k="quadrilateri quadrato rettangolo parallelogramma rombo trapezio isoscele rettangolo scaleno deltoide aquilone area perimetro diagonale formule inverse">
@@ -1214,6 +1280,8 @@ A lato maggiore si oppone angolo maggiore.</p>
 </div>
 <h4>Esempio svolto: trapezio isoscele</h4>
 <p>B = 16 cm, b = 10 cm, lato obliquo 5 cm. Proiezione = (16 − 10) : 2 = 3 cm. h = √(5² − 3²) = 4 cm. A = (16 + 10) · 4 : 2 = <b>52 cm²</b>. 2p = 16 + 10 + 5 + 5 = <b>36 cm</b>.</p>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>Quadrato di perimetro 36 cm: lato, area, diagonale.</p><details><summary>Soluzione</summary><div>l = <b>9 cm</b>; A = <b>81 cm²</b>; d = 9√2 ≈ <b>12,73 cm</b>.</div></details></li><li><p>Rettangolo con base 15 cm e area 120 cm²: altezza, perimetro, diagonale.</p><details><summary>Soluzione</summary><div>h = 120 : 15 = <b>8 cm</b>; 2p = <b>46 cm</b>; d = √(225 + 64) = <b>17 cm</b>.</div></details></li><li><p>Rombo con diagonali 16 e 12 cm: area, lato, perimetro, altezza.</p><details><summary>Soluzione</summary><div>A = <b>96 cm²</b>; l = √(64 + 36) = <b>10 cm</b>; 2p = <b>40 cm</b>; h = 96 : 10 = <b>9,6 cm</b>.</div></details></li><li><p>Parallelogramma con base 18 cm e altezza 7 cm; l'altro lato è 9 cm. Area e altezza relativa al lato di 9.</p><details><summary>Soluzione</summary><div>A = <b>126 cm²</b>; h = 126 : 9 = <b>14 cm</b>.</div></details></li><li><p>Trapezio isoscele con basi 22 e 10 cm e altezza 8 cm: lato obliquo, perimetro, area.</p><details><summary>Soluzione</summary><div>Proiezione (22 − 10) : 2 = 6; l = √(64 + 36) = <b>10 cm</b>; 2p = <b>52 cm</b>; A = 32 · 8 : 2 = <b>128 cm²</b>.</div></details></li><li><p>Trapezio rettangolo con basi 18 e 12 cm e altezza 8 cm: perimetro e area.</p><details><summary>Soluzione</summary><div>Lato obliquo √(8² + 6²) = 10; 2p = 18 + 12 + 8 + 10 = <b>48 cm</b>; A = 30 · 8 : 2 = <b>120 cm²</b>.</div></details></li><li><p>Un rettangolo ha perimetro 56 cm e la base è il triplo dell'altezza. Trova l'area.</p><details><summary>Soluzione</summary><div>2(3h + h) = 56 → h = 7, b = 21; A = <b>147 cm²</b>.</div></details></li></ol></div><!--ex-->
 </article>
 
 <article id="regolari" data-k="poligoni regolari apotema numero fisso area perimetro esagono pentagono ottagono inscritto circoscritto angolo interno">
@@ -1247,6 +1315,8 @@ A lato maggiore si oppone angolo maggiore.</p>
 <p>Formule inverse: l = a : f; l = √(A : φ).</p>
 </div>
 </div>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>Esagono regolare di lato 6 cm: perimetro, apotema, area.</p><details><summary>Soluzione</summary><div>2p = <b>36 cm</b>; a = 6 · 0,866 ≈ <b>5,20 cm</b>; A = p · a = 18 · 5,196 ≈ <b>93,53 cm²</b> (oppure 6² · 2,598).</div></details></li><li><p>Area del pentagono regolare di lato 8 cm.</p><details><summary>Soluzione</summary><div>8² · 1,720 = <b>110,08 cm²</b>.</div></details></li><li><p>Un ottagono regolare ha area 482,8 cm². Quanto misura il lato?</p><details><summary>Soluzione</summary><div>l = √(482,8 : 4,828) = √100 = <b>10 cm</b>.</div></details></li><li><p>Angolo interno e angolo al centro del dodecagono regolare.</p><details><summary>Soluzione</summary><div>10 · 180° : 12 = <b>150°</b>; 360° : 12 = <b>30°</b>.</div></details></li></ol></div><!--ex-->
 </article>
 
 <article id="cerchio" data-k="circonferenza cerchio raggio diametro pi greco lunghezza area arco settore corona circolare segmento circolare corda angolo al centro alla circonferenza tangente secante come trovare il raggio">
@@ -1280,6 +1350,8 @@ A lato maggiore si oppone angolo maggiore.</p>
 <p>r = 5 cm: C = 10π ≈ 31,4 cm; A = 25π ≈ 78,5 cm². Settore di 72°: A = 25π · 72/360 = 5π ≈ 15,7 cm².</p>
 </div>
 </div>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>Cerchio di raggio 7 cm: circonferenza e area.</p><details><summary>Soluzione</summary><div>C = 14π ≈ <b>43,96 cm</b>; A = 49π ≈ <b>153,86 cm²</b>.</div></details></li><li><p>La circonferenza misura 31,4 cm. Trova raggio e area.</p><details><summary>Soluzione</summary><div>r = 31,4 : 6,28 = <b>5 cm</b>; A = 25π ≈ <b>78,5 cm²</b>.</div></details></li><li><p>L'area di un cerchio è 113,04 cm². Quanto misura il raggio?</p><details><summary>Soluzione</summary><div>r² = 113,04 : 3,14 = 36 → <b>r = 6 cm</b>.</div></details></li><li><p>Raggio 9 cm, angolo al centro 60°: lunghezza dell'arco e area del settore.</p><details><summary>Soluzione</summary><div>l = 18π · 60/360 = 3π ≈ <b>9,42 cm</b>; A = 81π · 60/360 = 13,5π ≈ <b>42,39 cm²</b>.</div></details></li><li><p>Corona circolare con R = 10 cm e r = 6 cm: area.</p><details><summary>Soluzione</summary><div>π(100 − 36) = 64π ≈ <b>200,96 cm²</b>.</div></details></li><li><p>Una corda lunga 16 cm in un cerchio di raggio 10 cm: distanza dal centro.</p><details><summary>Soluzione</summary><div>Metà corda 8: d = √(100 − 64) = <b>6 cm</b>.</div></details></li><li><p>Una ruota ha diametro 60 cm. Quanti giri fa in 1 km?</p><details><summary>Soluzione</summary><div>C = 60π ≈ 188,4 cm; 100 000 : 188,4 ≈ <b>531 giri</b> (530,8).</div></details></li></ol></div><!--ex-->
 </article>
 
 <article id="trasformazioni" data-k="trasformazioni geometriche isometrie traslazione rotazione simmetria assiale centrale omotetia similitudine vettore coordinate assi di simmetria">
@@ -1307,6 +1379,8 @@ A lato maggiore si oppone angolo maggiore.</p>
 </tbody></table>
 </div>
 </div>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>P(3; −2): trova il simmetrico rispetto all'asse x, all'asse y e all'origine.</p><details><summary>Soluzione</summary><div><b>(3; 2)</b>; <b>(−3; −2)</b>; <b>(−3; 2)</b>.</div></details></li><li><p>Trasla A(1; 1) del vettore (−4; 5). Ruota B(4; 1) di 90° in senso antiorario attorno a O.</p><details><summary>Soluzione</summary><div>A′ = <b>(−3; 6)</b>; B′ = <b>(−1; 4)</b>.</div></details></li><li><p>Quanti assi di simmetria hanno: esagono regolare, rettangolo, triangolo isoscele, parallelogramma qualsiasi?</p><details><summary>Soluzione</summary><div><b>6</b>; <b>2</b>; <b>1</b>; <b>0</b> (ha solo un centro di simmetria).</div></details></li><li><p>Un triangolo di area 5 cm² subisce un'omotetia di rapporto 3. Che area ha l'immagine?</p><details><summary>Soluzione</summary><div>5 · 3² = <b>45 cm²</b>.</div></details></li></ol></div><!--ex-->
 </article>
 
 <article id="solidi" data-k="solidi geometria solida poliedri superficie laterale totale volume sviluppo eulero facce vertici spigoli diagonale">
@@ -1322,6 +1396,8 @@ A lato maggiore si oppone angolo maggiore.</p>
 <div class="nb"><strong>Due regole che valgono quasi ovunque</strong>: i solidi “dritti” (prisma, cilindro) hanno V = A<sub>base</sub> · h; i solidi “a punta” (piramide, cono) hanno V = A<sub>base</sub> · h / 3.</div>
 </div>
 </div>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>Un poliedro ha 7 facce e 10 vertici. Quanti spigoli ha?</p><details><summary>Soluzione</summary><div>Eulero: S = F + V − 2 = <b>15</b> (è un prisma pentagonale).</div></details></li><li><p>Facce, vertici e spigoli di un prisma esagonale e di una piramide quadrata.</p><details><summary>Soluzione</summary><div>Prisma: <b>8 F, 12 V, 18 S</b>. Piramide: <b>5 F, 5 V, 8 S</b>.</div></details></li><li><p>Quali solidi hanno V = A<sub>base</sub> · h e quali V = A<sub>base</sub> · h / 3?</p><details><summary>Soluzione</summary><div>Prisma, parallelepipedo, cubo, cilindro: <b>A<sub>b</sub> · h</b>. Piramide e cono: <b>A<sub>b</sub> · h / 3</b>.</div></details></li></ol></div><!--ex-->
 </article>
 
 <article id="poliedri" data-k="poliedri cubo parallelepipedo prisma piramide tronco di piramide apotema superficie laterale totale volume diagonale poliedri regolari platonici tetraedro ottaedro dodecaedro icosaedro">
@@ -1360,6 +1436,8 @@ A lato maggiore si oppone angolo maggiore.</p>
 </tbody></table>
 </div>
 </div>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>Cubo di spigolo 5 cm: S<sub>l</sub>, S<sub>t</sub>, V, diagonale.</p><details><summary>Soluzione</summary><div><b>100 cm²</b>; <b>150 cm²</b>; <b>125 cm³</b>; 5√3 ≈ <b>8,66 cm</b>.</div></details></li><li><p>Un cubo ha volume 343 cm³: spigolo e superficie totale.</p><details><summary>Soluzione</summary><div>l = ∛343 = <b>7 cm</b>; S<sub>t</sub> = 6 · 49 = <b>294 cm²</b>.</div></details></li><li><p>Parallelepipedo 8 × 6 cm di base e altezza 10 cm: S<sub>l</sub>, S<sub>t</sub>, V, diagonale.</p><details><summary>Soluzione</summary><div>S<sub>l</sub> = 28 · 10 = <b>280 cm²</b>; S<sub>t</sub> = 280 + 96 = <b>376 cm²</b>; V = <b>480 cm³</b>; d = √200 ≈ <b>14,14 cm</b>.</div></details></li><li><p>Prisma retto con base triangolo rettangolo di cateti 6 e 8 cm, alto 15 cm: S<sub>t</sub> e V.</p><details><summary>Soluzione</summary><div>Ipotenusa 10, 2p = 24, A<sub>b</sub> = 24. S<sub>l</sub> = 360; S<sub>t</sub> = 360 + 48 = <b>408 cm²</b>; V = 24 · 15 = <b>360 cm³</b>.</div></details></li><li><p>Piramide quadrata: spigolo di base 10 cm, altezza 12 cm. Apotema, S<sub>t</sub>, V.</p><details><summary>Soluzione</summary><div>a = √(144 + 25) = <b>13 cm</b>; S<sub>l</sub> = 40 · 13 : 2 = 260; S<sub>t</sub> = <b>360 cm²</b>; V = 100 · 12 : 3 = <b>400 cm³</b>.</div></details></li><li><p>Tronco di piramide quadrata con lati di base 12 e 6 cm e altezza 4 cm: apotema, S<sub>t</sub>, V.</p><details><summary>Soluzione</summary><div>a = √(16 + 9) = <b>5 cm</b>; S<sub>l</sub> = (48 + 24) · 5 : 2 = 180; S<sub>t</sub> = 180 + 144 + 36 = <b>360 cm²</b>; V = 4/3 · (144 + 36 + 72) = <b>336 cm³</b>.</div></details></li></ol></div><!--ex-->
 </article>
 
 <article id="rotondi" data-k="solidi rotondi rotazione cilindro cono tronco di cono sfera calotta fuso spicchio apotema generatrice superficie volume raggio">
@@ -1382,6 +1460,8 @@ A lato maggiore si oppone angolo maggiore.</p>
 <h4>Esempio svolto: cono</h4>
 <p>r = 3 cm, h = 4 cm. a = √(16 + 9) = 5 cm. S<sub>l</sub> = π · 3 · 5 = 15π ≈ 47,1 cm². S<sub>t</sub> = 15π + 9π = 24π ≈ 75,4 cm². V = π · 9 · 4 : 3 = 12π ≈ <b>37,7 cm³</b>.</p>
 <p>Nei calcoli con π si può lasciare il risultato in funzione di π (24π) e moltiplicare per 3,14 solo alla fine.</p>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>Cilindro con r = 4 cm e h = 10 cm: S<sub>l</sub>, S<sub>t</sub>, V.</p><details><summary>Soluzione</summary><div>S<sub>l</sub> = 80π ≈ <b>251,2 cm²</b>; S<sub>t</sub> = 112π ≈ <b>351,68 cm²</b>; V = 160π ≈ <b>502,4 cm³</b>.</div></details></li><li><p>Un cilindro ha volume 785 cm³ e raggio 5 cm. Quanto è alto?</p><details><summary>Soluzione</summary><div>h = 785 : (25 · 3,14) = <b>10 cm</b>.</div></details></li><li><p>Cono con r = 6 cm e h = 8 cm: apotema, S<sub>t</sub>, V.</p><details><summary>Soluzione</summary><div>a = <b>10 cm</b>; S<sub>t</sub> = π · 6 · 16 = 96π ≈ <b>301,44 cm²</b>; V = π · 36 · 8 : 3 = 96π ≈ <b>301,44 cm³</b>.</div></details></li><li><p>Sfera di volume 904,32 cm³: raggio e superficie.</p><details><summary>Soluzione</summary><div>r³ = 904,32 · 3 : (4 · 3,14) = 216 → <b>r = 6 cm</b>; S = 144π ≈ <b>452,16 cm²</b>.</div></details></li><li><p>Tronco di cono con R = 6, r = 3, h = 4 cm: apotema, S<sub>l</sub>, V.</p><details><summary>Soluzione</summary><div>a = √(16 + 9) = <b>5 cm</b>; S<sub>l</sub> = π · 9 · 5 = 45π ≈ <b>141,3 cm²</b>; V = 4π/3 · (36 + 9 + 18) = 84π ≈ <b>263,76 cm³</b>.</div></details></li><li><p>Un rettangolo 5 × 12 cm ruota attorno al lato di 12 cm. Che solido si ottiene e che volume ha?</p><details><summary>Soluzione</summary><div>Un <b>cilindro</b> con r = 5 e h = 12: V = 300π ≈ <b>942 cm³</b>.</div></details></li></ol></div><!--ex-->
 </article>
 
 <article id="peso" data-k="peso specifico densità massa volume peso solidi problemi acqua ferro legno">
@@ -1404,6 +1484,8 @@ A lato maggiore si oppone angolo maggiore.</p>
 <p>Un oggetto galleggia nell'acqua se il suo peso specifico è minore di 1.</p>
 </div>
 </div>
+
+<div class="ex"><h4>Esercizi</h4><ol class="exl"><li><p>Quanto pesa un cubo di legno (ps 0,5) con spigolo 20 cm?</p><details><summary>Soluzione</summary><div>V = 8 000 cm³; P = 8 000 · 0,5 = 4 000 g = <b>4 kg</b>.</div></details></li><li><p>Un blocco di ferro (ps 7,8) pesa 1,56 kg. Che volume ha?</p><details><summary>Soluzione</summary><div>V = 1 560 : 7,8 = <b>200 cm³</b>.</div></details></li><li><p>Un oggetto pesa 540 g e ha volume 200 cm³. Che materiale può essere?</p><details><summary>Soluzione</summary><div>ps = 540 : 200 = <b>2,7</b>: alluminio (o marmo).</div></details></li><li><p>Quanto pesa una sferetta d'oro (ps 19,3) di raggio 1 cm?</p><details><summary>Soluzione</summary><div>V = 4/3 π ≈ 4,19 cm³; P ≈ 4,19 · 19,3 ≈ <b>80,8 g</b>.</div></details></li></ol></div><!--ex-->
 </article>
 
 </div>
@@ -1432,6 +1514,8 @@ const run=()=>{
 };
 q.addEventListener('input',run);
 q.addEventListener('keydown',e=>{if(e.key==='Escape'){q.value='';run()}});
+const sb=document.getElementById('solall');
+sb.addEventListener('click',()=>{const on=sb.getAttribute('aria-pressed')!=='true';document.querySelectorAll('.ex details').forEach(d=>d.open=on);sb.setAttribute('aria-pressed',on);sb.textContent=on?'Nascondi soluzioni':'Mostra soluzioni'});
 document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>{if(q.value){q.value='';run()}}));
 }
 </script>
