@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Impagina i tre libri di Noemi: HTML -> PDF A5 (Chromium/Playwright) + versione stampa A4 (2 pagine A5 affiancate)."""
+"""Impagina i libri di Noemi: HTML -> PDF A5 (Chromium/Playwright) + versione stampa A4 (2 pagine A5 affiancate)."""
 import html
 import json
 import os
@@ -16,6 +16,9 @@ OUT = ROOT / "pdf"
 BUILD = Path(os.environ.get("BUILD_DIR", "/tmp/claude-0/s/625385056945/scratchpad/build"))
 BUILD.mkdir(parents=True, exist_ok=True)
 OUT.mkdir(exist_ok=True)
+KDP = ROOT / "kdp"
+
+AUTORE = "Mila Pizzolato"
 
 BOOKS = [
     dict(n=1, file="libro1.txt", title="...e se fosse ADHD?", cover_lines=["...e se fosse", "ADHD?"],
@@ -154,6 +157,7 @@ em {{ font-style: italic; }}
 .frontespizio .serie {{ font-family: 'Fredoka'; font-weight: 600; letter-spacing: .18em; font-size: 9pt; color: {acc}; text-transform: uppercase; }}
 .frontespizio h1 {{ font-family: 'Fredoka'; font-weight: 700; font-size: 30pt; line-height: 1.1; margin: 8mm 0 4mm; color: #3B2A4A; }}
 .frontespizio .sub {{ font-family: 'Fredoka'; font-weight: 400; font-size: 13pt; color: #6B5B7B; }}
+.frontespizio .aut {{ margin-top: 10mm; font-family: 'Fredoka'; font-weight: 600; font-size: 14pt; color: #3B2A4A; }}
 .frontespizio .eta {{ margin-top: 16mm; font-family: 'Fredoka'; font-size: 10pt; color: #fff; background: {acc}; padding: 2mm 6mm; border-radius: 20mm; }}
 .dedica {{ height: 174mm; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'Patrick Hand'; font-size: 15pt; line-height: 1.5; color: #5A4A6A; page-break-after: always; }}
 .indice {{ page-break-after: always; }}
@@ -182,7 +186,7 @@ h2 {{ font-family: 'Fredoka'; font-weight: 700; font-size: 21pt; line-height: 1.
 .grandi .intro {{ font-style: italic; color: #6B5B7B; margin-bottom: 5mm; }}
 .grandi h3 {{ font-family: 'Fredoka'; font-weight: 600; font-size: 12pt; color: #3B2A4A; margin: 4.5mm 0 1.2mm; }}
 </style></head><body>
-<div class="frontespizio"><div class="serie">Le storie di Noemi · {b['n']}</div><h1>{html.escape(b['title'])}</h1><div class="sub">{html.escape(b['subtitle'])}</div><div class="eta">{b['age']}</div></div>
+<div class="frontespizio"><div class="serie">Le storie di Noemi · {b['n']}</div><h1>{html.escape(b['title'])}</h1><div class="sub">{html.escape(b['subtitle'])}</div><div class="aut">{html.escape(AUTORE)}</div><div class="eta">{b['age']}</div></div>
 <div class="dedica"><div>{b['dedica']}</div></div>
 <div class="indice"><h2>Indice</h2><ol>{toc}<li><span class="n">★</span><span class="t">Per i grandi</span><span class="d"></span><span class="p">{page_nums[-1] if page_nums else ''}</span></li></ol></div>
 {chaps}
@@ -190,33 +194,49 @@ h2 {{ font-family: 'Fredoka'; font-weight: 700; font-size: 21pt; line-height: 1.
 </body></html>"""
 
 
-def cover_html(b, back=False):
+# Amazon KDP: abbondanza 0,125" e riquadro codice a barre 2" x 1,2" a 0,25" dal dorso e dal bordo basso
+BLEED = 3.175
+BARCODE_W, BARCODE_H, BARCODE_GAP = 50.8, 30.48, 6.35
+# spessore per pagina (mm) secondo il tipo di carta scelto su KDP: interni a colori premium
+SPESSORE_PAGINA = 0.0596
+
+
+def cover_html(b, back=False, bl=0.0, br=0.0, bt=0.0):
+    """Copertina (o quarta) A5; bl/br/bt aggiungono abbondanza a sinistra, destra, sopra e sotto."""
+    W, H = 148 + bl + br, 210 + 2 * bt
+    head = f"""<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><style>{font_faces()}
+@page {{ size: {W}mm {H}mm; margin: 0; }} html,body {{ margin:0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
+.in {{ position:absolute; left:{bl}mm; top:{bt}mm; width:148mm; height:210mm; }}"""
     if not back:
         img = ROOT / "immagini" / ("l%d_copertina.jpg" % b["n"])
         lines = "".join('<div>%s</div>' % html.escape(l) for l in b["cover_lines"])
-        return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{font_faces()}
-@page {{ size: 148mm 210mm; margin: 0; }} html,body {{ margin:0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
-.c {{ width:148mm; height:210mm; position:relative; overflow:hidden; background: url('file://{img}') center/cover no-repeat; }}
-.top {{ position:absolute; top:0; left:0; right:0; height:75mm; background: linear-gradient(rgba(255,255,255,.55), rgba(255,255,255,0)); }}
+        return head + f"""
+.c {{ width:{W}mm; height:{H}mm; position:relative; overflow:hidden; background: url('file://{img}') center/cover no-repeat; }}
+.top {{ position:absolute; top:0; left:0; right:0; height:{75 + bt}mm; background: linear-gradient(rgba(255,255,255,.55), rgba(255,255,255,0)); }}
 .serie {{ position:absolute; top:9mm; left:0; right:0; text-align:center; }}
 .serie span {{ font-family:'Fredoka'; font-weight:600; font-size:8.5pt; letter-spacing:.2em; color:#fff; background:#3B2A4A; padding:1.6mm 4.5mm; border-radius:10mm; }}
 .t {{ position:absolute; top:18mm; left:0; right:0; text-align:center; font-family:'Fredoka'; font-weight:700; font-size:{b.get('tsize', 46)}pt; line-height:1.0;
       color:{b['palette'][3]}; -webkit-text-stroke: 3mm #3B2A4A; paint-order: stroke fill; letter-spacing:.01em; }}
+.aut {{ margin-top:5mm; }}
+.aut span {{ font-family:'Fredoka'; font-weight:600; font-size:13pt; letter-spacing:.04em; color:#3B2A4A; -webkit-text-stroke:0; background:rgba(255,255,255,.9); padding:1.8mm 6mm; border-radius:10mm; }}
 .sub {{ position:absolute; bottom:9mm; left:0; right:0; text-align:center; }}
 .sub span {{ font-family:'Fredoka'; font-weight:500; font-size:11pt; color:#3B2A4A; background:rgba(255,255,255,.88); padding:2mm 5mm; border-radius:10mm; }}
-</style></head><body><div class="c"><div class="top"></div><div class="serie"><span>LE STORIE DI NOEMI · {b['n']}</span></div>
-<div class="t">{lines}</div><div class="sub"><span>{html.escape(b['subtitle'])}</span></div></div></body></html>"""
+</style></head><body><div class="c"><div class="top"></div><div class="in"><div class="serie"><span>LE STORIE DI NOEMI · {b['n']}</span></div>
+<div class="t">{lines}<div class="aut"><span>{html.escape(AUTORE)}</span></div></div><div class="sub"><span>{html.escape(b['subtitle'])}</span></div></div></div></body></html>"""
     bg1, bg2, acc, _ = b["palette"]
-    return f"""<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><style>{font_faces()}
-@page {{ size: 148mm 210mm; margin: 0; }} html,body {{ margin:0; -webkit-print-color-adjust: exact; }}
-.b {{ width:148mm; height:210mm; background: linear-gradient({bg2}, {bg1}); padding: 30mm 18mm; box-sizing: border-box; display:flex; flex-direction:column; justify-content:space-between; }}
-.card {{ background: rgba(255,255,255,.88); border-radius: 6mm; padding: 9mm 9mm; font-family: 'Lexend'; font-weight: 340; font-size: 11pt; line-height: 1.6; color:#2E2438; }}
-.card h3 {{ font-family:'Fredoka'; font-weight:700; font-size: 17pt; margin: 0 0 4mm; color:#3B2A4A; }}
+    dots = ''.join('<span class="%s">%d</span>' % ('on' if i == b['n'] else '', i) for i in range(1, len(BOOKS) + 1))
+    return head + f"""
+.b {{ width:{W}mm; height:{H}mm; position:relative; background: linear-gradient({bg2}, {bg1}); }}
+.lay {{ position:absolute; inset:0; padding: 26mm 18mm 46mm; box-sizing: border-box; display:flex; flex-direction:column; justify-content:space-between; }}
+.card {{ background: rgba(255,255,255,.88); border-radius: 6mm; padding: 9mm 9mm; font-family: 'Lexend'; font-weight: 340; font-size: 10.6pt; line-height: 1.58; color:#2E2438; }}
+.card h3 {{ font-family:'Fredoka'; font-weight:700; font-size: 17pt; margin: 0 0 1mm; color:#3B2A4A; }}
+.card .aut {{ font-family:'Fredoka'; font-weight:500; font-size: 11pt; color:{acc}; margin: 0 0 4mm; }}
 .serie {{ font-family:'Fredoka'; font-weight:600; color:#3B2A4A; text-align:center; font-size: 10pt; letter-spacing:.15em; }}
 .serie span {{ display:inline-block; margin: 0 2mm; padding: 1.5mm 4mm; border-radius: 10mm; background: rgba(255,255,255,.6); }}
 .serie span.on {{ background:#3B2A4A; color:#fff; }}
-</style></head><body><div class="b"><div class="card"><h3>{html.escape(b['title'])}</h3>{html.escape(b['back'])}</div>
-<div class="serie">LE STORIE DI NOEMI<br><br>{''.join('<span class="%s">%d</span>' % ('on' if i == b['n'] else '', i) for i in range(1, len(BOOKS) + 1))}</div></div></body></html>"""
+.barcode {{ position:absolute; right:{BARCODE_GAP}mm; bottom:{BARCODE_GAP}mm; width:{BARCODE_W}mm; height:{BARCODE_H}mm; background:#fff; }}
+</style></head><body><div class="b"><div class="in"><div class="lay"><div class="card"><h3>{html.escape(b['title'])}</h3><div class="aut">{html.escape(AUTORE)}</div>{html.escape(b['back'])}</div>
+<div class="serie">LE STORIE DI NOEMI<br><br>{dots}</div></div><div class="barcode"></div></div></div></body></html>"""
 
 
 RENDER_JS = r"""
@@ -276,6 +296,44 @@ def two_up(src, dst):
         writer.write(f)
 
 
+MM = 72 / 25.4
+
+
+def kdp(b, files, n_int):
+    """File per Amazon KDP (A5 148x210): interni senza copertine e copertina unica retro+dorso+fronte con abbondanza."""
+    tag = "libro%d" % b["n"]
+    pagine = n_int + (n_int % 2)
+    dorso = round(pagine * SPESSORE_PAGINA, 2)
+    bg1, bg2, _, _ = b["palette"]
+    parts = {}
+    for k, html_txt in (("kf", cover_html(b, br=BLEED, bt=BLEED)),
+                        ("kb", cover_html(b, back=True, bl=BLEED, bt=BLEED)),
+                        ("ks", f"""<!DOCTYPE html><html><head><style>@page {{ size: {dorso}mm {210 + 2 * BLEED}mm; margin:0; }}
+html,body {{ margin:0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
+div {{ width:{dorso}mm; height:{210 + 2 * BLEED}mm; background: linear-gradient({bg2}, {bg1}); }}</style></head><body><div></div></body></html>""")):
+        (BUILD / f"{tag}_{k}.html").write_text(html_txt, encoding="utf-8")
+        parts[k] = BUILD / f"{tag}_{k}.pdf"
+    render([dict(html=str(BUILD / f"{tag}_{k}.html"), pdf=str(parts[k])) for k in parts])
+    W, H = (2 * (148 + BLEED) + dorso) * MM, (210 + 2 * BLEED) * MM
+    page = PageObject.create_blank_page(width=W, height=H)
+    for k, x in (("kb", 0), ("ks", 148 + BLEED), ("kf", 148 + BLEED + dorso)):
+        page.merge_transformed_page(PdfReader(str(parts[k])).pages[0], Transformation().translate(x * MM, 0))
+    KDP.mkdir(exist_ok=True)
+    w = PdfWriter()
+    w.add_page(page)
+    w.add_metadata({"/Title": b["title"], "/Author": AUTORE})
+    with open(KDP / (b["out"] + " - copertina KDP.pdf"), "wb") as f:
+        w.write(f)
+    w = PdfWriter()
+    for pg in PdfReader(str(files["int.pdf"])).pages:
+        w.add_page(pg)
+    w.add_metadata({"/Title": b["title"], "/Author": AUTORE})
+    w.compress_identical_objects()
+    with open(KDP / (b["out"] + " - interni KDP.pdf"), "wb") as f:
+        w.write(f)
+    return pagine, dorso, W / MM, H / MM
+
+
 def build(b):
     chapters = parse((ROOT / "testi" / b["file"]).read_text(encoding="utf-8"))
     tag = "libro%d" % b["n"]
@@ -300,7 +358,7 @@ def build(b):
         w.add_blank_page()
     for p in PdfReader(str(files["back.pdf"])).pages:
         w.add_page(p)
-    w.add_metadata({"/Title": b["title"], "/Subject": "Le storie di Noemi · %d" % b["n"]})
+    w.add_metadata({"/Title": b["title"], "/Author": AUTORE, "/Subject": "Le storie di Noemi · %d" % b["n"]})
     w.compress_identical_objects()
     a5 = OUT / (b["out"] + " (A5 libro).pdf")
     with open(a5, "wb") as f:
@@ -309,11 +367,13 @@ def build(b):
     two_up(a5, a4)
     total = len(PdfReader(str(a5)).pages)
     print(f"{b['title']}: {total} pagine A5, {len(chapters)} capitoli, capitoli a pag. {nums}")
+    pagine, dorso, cw, ch = kdp(b, files, n_int)
+    print(f"  KDP: {pagine} pagine interne, dorso {dorso} mm, copertina {cw:.2f} x {ch:.2f} mm")
     return files["cov.pdf"]
 
 
 if __name__ == "__main__":
-    which = [int(a) for a in sys.argv[1:]] or [1, 2, 3]
+    which = [int(a) for a in sys.argv[1:]] or [b["n"] for b in BOOKS]
     for b in BOOKS:
         if b["n"] in which:
             build(b)
