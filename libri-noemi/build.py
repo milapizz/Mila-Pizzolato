@@ -124,12 +124,15 @@ def body_html(body):
 
 
 def font_faces():
+    # istanze statiche dei font variabili: Chromium incorpora i font variabili come Type 3, che KDP può rifiutare
     f = ROOT / "fonts"
-    return f"""
-@font-face {{ font-family: 'Fredoka'; src: url('file://{f}/Fredoka.ttf'); font-weight: 300 700; }}
-@font-face {{ font-family: 'Lexend'; src: url('file://{f}/Lexend.ttf'); font-weight: 100 900; }}
-@font-face {{ font-family: 'Patrick Hand'; src: url('file://{f}/PatrickHand.ttf'); }}
-"""
+    faces = [f"@font-face {{ font-family: 'Patrick Hand'; src: url('file://{f}/PatrickHand.ttf'); }}",
+             # ★ e ✦ da DejaVu Sans (ridotto a questi due simboli), così non si usano font di sistema
+             f"@font-face {{ font-family: 'Simboli'; src: url('file://{f}/Simboli.ttf'); }}"]
+    for fam, ws in (("Lexend", (330, 340, 600, 700)), ("Fredoka", (300, 400, 500, 600, 700))):
+        for w in ws:
+            faces.append(f"@font-face {{ font-family: '{fam}'; src: url('file://{f}/static/{fam}-{w}.ttf'); font-weight: {w}; }}")
+    return "\n" + "\n".join(faces) + "\n"
 
 
 def interior_html(b, chapters, page_nums=None):
@@ -149,42 +152,42 @@ def interior_html(b, chapters, page_nums=None):
 @page {{ size: 148mm 210mm; margin: 17mm 16mm 19mm 16mm; }}
 * {{ box-sizing: border-box; }}
 html {{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
-body {{ margin: 0; font-family: 'Lexend', sans-serif; font-weight: 330; font-size: {b['font']}pt; line-height: {b['lh']};
+body {{ margin: 0; font-synthesis: none; font-family: 'Lexend', 'Simboli', sans-serif; font-weight: 330; font-size: {b['font']}pt; line-height: {b['lh']};
        color: #2E2438; hyphens: auto; -webkit-hyphens: auto; }}
 p {{ margin: 0 0 .55em; text-align: left; orphans: 2; widows: 2; }}
 em {{ font-style: italic; }}
 .frontespizio {{ height: 174mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; page-break-after: always; }}
-.frontespizio .serie {{ font-family: 'Fredoka'; font-weight: 600; letter-spacing: .18em; font-size: 9pt; color: {acc}; text-transform: uppercase; }}
-.frontespizio h1 {{ font-family: 'Fredoka'; font-weight: 700; font-size: 30pt; line-height: 1.1; margin: 8mm 0 4mm; color: #3B2A4A; }}
-.frontespizio .sub {{ font-family: 'Fredoka'; font-weight: 400; font-size: 13pt; color: #6B5B7B; }}
-.frontespizio .aut {{ margin-top: 10mm; font-family: 'Fredoka'; font-weight: 600; font-size: 14pt; color: #3B2A4A; }}
-.frontespizio .eta {{ margin-top: 16mm; font-family: 'Fredoka'; font-size: 10pt; color: #fff; background: {acc}; padding: 2mm 6mm; border-radius: 20mm; }}
-.dedica {{ height: 174mm; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'Patrick Hand'; font-size: 15pt; line-height: 1.5; color: #5A4A6A; page-break-after: always; }}
+.frontespizio .serie {{ font-family: 'Fredoka', 'Simboli'; font-weight: 600; letter-spacing: .18em; font-size: 9pt; color: {acc}; text-transform: uppercase; }}
+.frontespizio h1 {{ font-family: 'Fredoka', 'Simboli'; font-weight: 700; font-size: 30pt; line-height: 1.1; margin: 8mm 0 4mm; color: #3B2A4A; }}
+.frontespizio .sub {{ font-family: 'Fredoka', 'Simboli'; font-weight: 400; font-size: 13pt; color: #6B5B7B; }}
+.frontespizio .aut {{ margin-top: 10mm; font-family: 'Fredoka', 'Simboli'; font-weight: 600; font-size: 14pt; color: #3B2A4A; }}
+.frontespizio .eta {{ margin-top: 16mm; font-family: 'Fredoka', 'Simboli'; font-size: 10pt; color: #fff; background: {acc}; padding: 2mm 6mm; border-radius: 20mm; }}
+.dedica {{ height: 174mm; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'Patrick Hand', 'Simboli'; font-size: 15pt; line-height: 1.5; color: #5A4A6A; page-break-after: always; }}
 .indice {{ page-break-after: always; }}
-.indice h2 {{ font-family: 'Fredoka'; font-weight: 700; font-size: 22pt; color: {acc}; margin: 6mm 0 8mm; }}
+.indice h2 {{ font-family: 'Fredoka', 'Simboli'; font-weight: 700; font-size: 22pt; color: {acc}; margin: 6mm 0 8mm; }}
 .indice ol {{ list-style: none; padding: 0; margin: 0; }}
 .indice li {{ display: flex; align-items: baseline; margin-bottom: 4.2mm; font-size: 11pt; }}
-.indice .n {{ font-family: 'Fredoka'; font-weight: 700; color: #fff; background: {acc}; width: 7mm; height: 7mm; border-radius: 50%;
+.indice .n {{ font-family: 'Fredoka', 'Simboli'; font-weight: 700; color: #fff; background: {acc}; width: 7mm; height: 7mm; border-radius: 50%;
               display: inline-flex; align-items: center; justify-content: center; font-size: 9pt; margin-right: 3mm; flex: none; }}
-.indice .t {{ font-family: 'Fredoka'; font-weight: 500; }}
+.indice .t {{ font-family: 'Fredoka', 'Simboli'; font-weight: 500; }}
 .indice .d {{ flex: 1; border-bottom: 1.5px dotted #C8BED3; margin: 0 2mm; transform: translateY(-1mm); }}
-.indice .p {{ font-family: 'Fredoka'; font-weight: 600; color: #6B5B7B; }}
+.indice .p {{ font-family: 'Fredoka', 'Simboli'; font-weight: 600; color: #6B5B7B; }}
 .cap-sez {{ page-break-before: always; }}
 .vign {{ margin: 0 0 4mm; }}
 .vign img {{ display: block; width: 100%; height: 62mm; object-fit: cover; border-radius: 4mm; box-shadow: 0 1.5mm 4mm rgba(59,42,74,.18); }}
-.num {{ font-family: 'Fredoka'; font-weight: 600; font-size: 10pt; letter-spacing: .2em; text-transform: uppercase; color: {acc}; text-align: center; }}
-h2 {{ font-family: 'Fredoka'; font-weight: 700; font-size: 21pt; line-height: 1.15; text-align: center; color: #3B2A4A; margin: 1.5mm 0 7mm; }}
-.primo .cap {{ float: left; font-family: 'Fredoka'; font-weight: 700; font-size: 3.3em; line-height: .82; margin: .06em .08em 0 0; color: {acc}; }}
+.num {{ font-family: 'Fredoka', 'Simboli'; font-weight: 600; font-size: 10pt; letter-spacing: .2em; text-transform: uppercase; color: {acc}; text-align: center; }}
+h2 {{ font-family: 'Fredoka', 'Simboli'; font-weight: 700; font-size: 21pt; line-height: 1.15; text-align: center; color: #3B2A4A; margin: 1.5mm 0 7mm; }}
+.primo .cap {{ float: left; font-family: 'Fredoka', 'Simboli'; font-weight: 700; font-size: 3.3em; line-height: .82; margin: .06em .08em 0 0; color: {acc}; }}
 .stacco {{ text-align: center; color: {acc}; letter-spacing: .6em; margin: 1.1em 0 1.1em; font-size: 9pt; page-break-after: avoid; }}
-.nota {{ font-family: 'Patrick Hand'; font-size: 1.16em; line-height: 1.45; color: #3B2A4A; background: #FFF8DC;
+.nota {{ font-family: 'Patrick Hand', 'Simboli'; font-size: 1.16em; line-height: 1.45; color: #3B2A4A; background: #FFF8DC;
          background-image: repeating-linear-gradient(transparent, transparent calc(1.45em - 1px), #E9DDB0 calc(1.45em - 1px), #E9DDB0 1.45em);
          border-left: 4px solid {acc}; border-radius: 2mm; padding: 2.5mm 4mm 2mm 5mm; margin: .9em 0 1em; transform: rotate(-.4deg); page-break-inside: avoid; }}
 .nota p {{ margin: 0 0 .15em; }}
-.continua {{ text-align: right; font-family: 'Fredoka'; font-weight: 500; color: {acc}; margin-top: 1.5em; font-size: 1.1em; }}
+.continua {{ text-align: right; font-family: 'Fredoka', 'Simboli'; font-weight: 500; color: {acc}; margin-top: 1.5em; font-size: 1.1em; }}
 .grandi {{ page-break-before: always; font-size: 10pt; line-height: 1.55; }}
 .grandi h2 {{ text-align: left; color: {acc}; font-size: 19pt; margin-bottom: 2mm; }}
 .grandi .intro {{ font-style: italic; color: #6B5B7B; margin-bottom: 5mm; }}
-.grandi h3 {{ font-family: 'Fredoka'; font-weight: 600; font-size: 12pt; color: #3B2A4A; margin: 4.5mm 0 1.2mm; }}
+.grandi h3 {{ font-family: 'Fredoka', 'Simboli'; font-weight: 600; font-size: 12pt; color: #3B2A4A; margin: 4.5mm 0 1.2mm; }}
 </style></head><body>
 <div class="frontespizio"><div class="serie">Le storie di Noemi · {b['n']}</div><h1>{html.escape(b['title'])}</h1><div class="sub">{html.escape(b['subtitle'])}</div><div class="aut">{html.escape(AUTORE)}</div><div class="eta">{b['age']}</div></div>
 <div class="dedica"><div>{b['dedica']}</div></div>
@@ -214,13 +217,13 @@ def cover_html(b, back=False, bl=0.0, br=0.0, bt=0.0):
 .c {{ width:{W}mm; height:{H}mm; position:relative; overflow:hidden; background: url('file://{img}') center/cover no-repeat; }}
 .top {{ position:absolute; top:0; left:0; right:0; height:{75 + bt}mm; background: linear-gradient(rgba(255,255,255,.55), rgba(255,255,255,0)); }}
 .serie {{ position:absolute; top:9mm; left:0; right:0; text-align:center; }}
-.serie span {{ font-family:'Fredoka'; font-weight:600; font-size:8.5pt; letter-spacing:.2em; color:#fff; background:#3B2A4A; padding:1.6mm 4.5mm; border-radius:10mm; }}
-.t {{ position:absolute; top:18mm; left:0; right:0; text-align:center; font-family:'Fredoka'; font-weight:700; font-size:{b.get('tsize', 46)}pt; line-height:1.0;
+.serie span {{ font-family:'Fredoka', 'Simboli'; font-weight:600; font-size:8.5pt; letter-spacing:.2em; color:#fff; background:#3B2A4A; padding:1.6mm 4.5mm; border-radius:10mm; }}
+.t {{ position:absolute; top:18mm; left:0; right:0; text-align:center; font-family:'Fredoka', 'Simboli'; font-weight:700; font-size:{b.get('tsize', 46)}pt; line-height:1.0;
       color:{b['palette'][3]}; -webkit-text-stroke: 3mm #3B2A4A; paint-order: stroke fill; letter-spacing:.01em; }}
 .autf {{ position:absolute; bottom:18.5mm; left:0; right:0; text-align:center; }}
-.autf span {{ font-family:'Fredoka'; font-weight:500; font-size:8.5pt; letter-spacing:.06em; color:#3B2A4A; background:rgba(255,255,255,.75); padding:.8mm 3.2mm; border-radius:10mm; }}
+.autf span {{ font-family:'Fredoka', 'Simboli'; font-weight:500; font-size:8.5pt; letter-spacing:.06em; color:#3B2A4A; background:rgba(255,255,255,.75); padding:.8mm 3.2mm; border-radius:10mm; }}
 .sub {{ position:absolute; bottom:9mm; left:0; right:0; text-align:center; }}
-.sub span {{ font-family:'Fredoka'; font-weight:500; font-size:11pt; color:#3B2A4A; background:rgba(255,255,255,.88); padding:2mm 5mm; border-radius:10mm; }}
+.sub span {{ font-family:'Fredoka', 'Simboli'; font-weight:500; font-size:11pt; color:#3B2A4A; background:rgba(255,255,255,.88); padding:2mm 5mm; border-radius:10mm; }}
 </style></head><body><div class="c"><div class="top"></div><div class="in"><div class="serie"><span>LE STORIE DI NOEMI · {b['n']}</span></div>
 <div class="t">{lines}</div><div class="autf"><span>{html.escape(AUTORE)}</span></div><div class="sub"><span>{html.escape(b['subtitle'])}</span></div></div></div></body></html>"""
     bg1, bg2, acc, _ = b["palette"]
@@ -228,10 +231,10 @@ def cover_html(b, back=False, bl=0.0, br=0.0, bt=0.0):
     return head + f"""
 .b {{ width:{W}mm; height:{H}mm; position:relative; background: linear-gradient({bg2}, {bg1}); }}
 .lay {{ position:absolute; inset:0; padding: 26mm 18mm 46mm; box-sizing: border-box; display:flex; flex-direction:column; justify-content:space-between; }}
-.card {{ background: rgba(255,255,255,.88); border-radius: 6mm; padding: 9mm 9mm; font-family: 'Lexend'; font-weight: 340; font-size: 10.6pt; line-height: 1.58; color:#2E2438; }}
-.card h3 {{ font-family:'Fredoka'; font-weight:700; font-size: 17pt; margin: 0 0 4mm; color:#3B2A4A; }}
-.autore {{ position:absolute; left:10mm; bottom:{BARCODE_GAP + 2}mm; font-family:'Fredoka'; font-weight:500; font-size:9.5pt; letter-spacing:.05em; color:#3B2A4A; }}
-.serie {{ font-family:'Fredoka'; font-weight:600; color:#3B2A4A; text-align:center; font-size: 10pt; letter-spacing:.15em; }}
+.card {{ background: rgba(255,255,255,.88); border-radius: 6mm; padding: 9mm 9mm; font-family: 'Lexend', 'Simboli'; font-weight: 340; font-size: 10.6pt; line-height: 1.58; color:#2E2438; }}
+.card h3 {{ font-family:'Fredoka', 'Simboli'; font-weight:700; font-size: 17pt; margin: 0 0 4mm; color:#3B2A4A; }}
+.autore {{ position:absolute; left:10mm; bottom:{BARCODE_GAP + 2}mm; font-family:'Fredoka', 'Simboli'; font-weight:500; font-size:9.5pt; letter-spacing:.05em; color:#3B2A4A; }}
+.serie {{ font-family:'Fredoka', 'Simboli'; font-weight:600; color:#3B2A4A; text-align:center; font-size: 10pt; letter-spacing:.15em; }}
 .serie span {{ display:inline-block; margin: 0 2mm; padding: 1.5mm 4mm; border-radius: 10mm; background: rgba(255,255,255,.6); }}
 .serie span.on {{ background:#3B2A4A; color:#fff; }}
 .barcode {{ position:absolute; right:{BARCODE_GAP}mm; bottom:{BARCODE_GAP}mm; width:{BARCODE_W}mm; height:{BARCODE_H}mm; background:#fff; }}
@@ -252,7 +255,7 @@ const { chromium } = require('playwright');
     if (j.footer) {
       opts.displayHeaderFooter = true;
       opts.headerTemplate = '<span></span>';
-      opts.footerTemplate = '<div style="width:100%;text-align:center;font-family:Helvetica,Arial;font-size:8px;color:#8A7C99;"><span class="pageNumber"></span></div>';
+      opts.footerTemplate = '<div style="width:100%;text-align:center;font-family:Helvetica,Arial;font-size:8px;color:#8A7C99;padding-bottom:4mm;"><span class="pageNumber"></span></div>';
     }
     await page.pdf(opts);
   }

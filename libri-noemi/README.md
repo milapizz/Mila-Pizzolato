@@ -14,7 +14,7 @@ Cinque libri per bambini e ragazzi (dalla prima elementare al diploma) sull'ADHD
 - `immagini/` – illustrazioni e copertine (stile cartone animato 3D, generate con Canva)
 - `build.py` – rigenera i PDF: `NODE_PATH=$(npm root -g) python3 build.py` (serve Chromium/Playwright e `pypdf`)
 
-Caratteri: Lexend (alta leggibilità), Fredoka e Patrick Hand – licenza SIL Open Font License.
+Caratteri: Lexend (alta leggibilità), Fredoka e Patrick Hand – licenza SIL Open Font License. In `fonts/static/` ci sono istanze statiche di Lexend e Fredoka (i font variabili finirebbero nel PDF come Type 3); `fonts/Simboli.ttf` contiene solo ★ e ✦ presi da DejaVu Sans (licenza libera DejaVu).
 
 ## Pubblicare su Amazon KDP
 
