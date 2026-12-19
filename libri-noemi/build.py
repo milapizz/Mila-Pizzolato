@@ -217,10 +217,12 @@ def cover_html(b, back=False, bl=0.0, br=0.0, bt=0.0):
 .serie span {{ font-family:'Fredoka'; font-weight:600; font-size:8.5pt; letter-spacing:.2em; color:#fff; background:#3B2A4A; padding:1.6mm 4.5mm; border-radius:10mm; }}
 .t {{ position:absolute; top:18mm; left:0; right:0; text-align:center; font-family:'Fredoka'; font-weight:700; font-size:{b.get('tsize', 46)}pt; line-height:1.0;
       color:{b['palette'][3]}; -webkit-text-stroke: 3mm #3B2A4A; paint-order: stroke fill; letter-spacing:.01em; }}
+.autf {{ position:absolute; bottom:18.5mm; left:0; right:0; text-align:center; }}
+.autf span {{ font-family:'Fredoka'; font-weight:500; font-size:8.5pt; letter-spacing:.06em; color:#3B2A4A; background:rgba(255,255,255,.75); padding:.8mm 3.2mm; border-radius:10mm; }}
 .sub {{ position:absolute; bottom:9mm; left:0; right:0; text-align:center; }}
 .sub span {{ font-family:'Fredoka'; font-weight:500; font-size:11pt; color:#3B2A4A; background:rgba(255,255,255,.88); padding:2mm 5mm; border-radius:10mm; }}
 </style></head><body><div class="c"><div class="top"></div><div class="in"><div class="serie"><span>LE STORIE DI NOEMI · {b['n']}</span></div>
-<div class="t">{lines}</div><div class="sub"><span>{html.escape(b['subtitle'])}</span></div></div></div></body></html>"""
+<div class="t">{lines}</div><div class="autf"><span>{html.escape(AUTORE)}</span></div><div class="sub"><span>{html.escape(b['subtitle'])}</span></div></div></div></body></html>"""
     bg1, bg2, acc, _ = b["palette"]
     dots = ''.join('<span class="%s">%d</span>' % ('on' if i == b['n'] else '', i) for i in range(1, len(BOOKS) + 1))
     return head + f"""
