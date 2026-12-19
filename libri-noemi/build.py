@@ -63,6 +63,19 @@ BOOKS = [
              ("Il consiglio orientativo e gli open day", "Il consiglio orientativo non è vincolante: la scelta spetta allo studente e alla famiglia. Agli open day vale la pena chiedere del referente per l'inclusione, di come viene applicato il PDP, di sportelli e corsi di recupero, della possibilità di cambiare indirizzo nel biennio, e di parlare con studenti con un profilo simile. Un percorso professionale è un'ottima strada quando nasce da un interesse, non quando serve solo a evitare una materia."),
              ("Le lacune si recuperano", "Le lacune accumulate negli anni (spesso in matematica) non dicono nulla sulle capacità di ragionamento. Si recuperano un passo alla volta, con metodi concreti e multisensoriali, tutor che conoscono l'ADHD, corsi estivi di raccordo e strumenti compensativi previsti dal PDP (formulari, calcolatrice, tempi aggiuntivi, verifiche programmate)."),
          ]),
+    dict(n=5, file="libro5.txt", title="Non sono diversa, sono neurodivergente!", cover_lines=["Non sono diversa,", "sono", "neurodivergente!"], tsize=34,
+         subtitle="Noemi e i cinque anni delle superiori", age="Dai 13 anni", palette=("#14B8A6", "#FFB86B", "#0F8F84", "#FFE14D"),
+         accent="#0F8F84", font=11.2, lh=1.65, out="5 - Non sono diversa, sono neurodivergente",
+         dedica="A chi corre con lo zaino pieno di sassi<br>e pensa di essere più lento.<br><br>Non sei più lento.<br>Stai diventando più forte.",
+         back="Noemi ha scelto la scuola dei suoi sogni: Meccatronica. Ma il primo anno è un muro. Quattro in matematica, pomeriggi in cui la testa non sta ferma, e una domanda che non la lascia dormire: e se avessi sbagliato tutto? Con la terapia rivista dalla dottoressa Greta, due amiche fantastiche, una prof che trasforma i muri in scale e una famiglia che non la lascia mai sola, Noemi affronta cinque anni di fatica, debiti estivi, gare di robotica e pomeriggi a scuola. Fino al diploma. E fino alla scoperta più importante: non è mai stata diversa. È neurodivergente. Il suo cervello funziona in un altro modo. Ma funziona.",
+         grandi=[
+             ("Il primo anno è il più difficile", "Il passaggio alle superiori porta giornate più lunghe, più materie, ritmi più veloci e professori nuovi che ancora non conoscono il ragazzo. Per uno studente con ADHD è normale che i primi mesi siano faticosi: non è di per sé il segno di una scelta sbagliata. Conviene darsi un tempo, osservare con il ragazzo cosa funziona e cosa no, e parlarne presto con il coordinatore di classe. Se dopo un periodo ragionevole l'indirizzo non è quello giusto, nel biennio sono previsti passaggi tra percorsi diversi."),
+             ("Il PDP alle superiori", "Ogni nuova scuola predispone il proprio Piano Didattico Personalizzato, di norma entro il primo trimestre, e lo aggiorna ogni anno. Alle superiori è prezioso che lo studente partecipi alla stesura: conosce meglio di chiunque i propri bisogni. Misure tipiche per l'ADHD sono le verifiche e le interrogazioni programmate, l'uso di formulari e calcolatrice, tempi aggiuntivi o prove ridotte nella quantità ma non negli obiettivi, e la valutazione del ragionamento oltre che del risultato. Se un docente non applica il piano, è utile parlarne con lui e con il coordinatore o il referente per l'inclusione."),
+             ("La terapia farmacologica cresce con il ragazzo", "Quando cambiano età, peso, orari e impegni, lo specialista può rivedere la terapia: è una parte normale del percorso, sempre decisa dal medico insieme alla famiglia, con i controlli periodici previsti. Il farmaco aiuta attenzione e autoregolazione, ma non insegna i contenuti e non sostituisce il metodo di studio: funziona meglio dentro un progetto che comprende scuola, famiglia e, quando serve, un supporto psicologico o educativo."),
+             ("Recuperare si può", "Sportelli didattici, corsi di recupero, tutoraggio tra pari, attività pomeridiane e laboratori sono risorse preziose, spesso poco usate. La sospensione del giudizio (il cosiddetto debito) non è una bocciatura: è un'occasione per colmare una lacuna con un obiettivo preciso e una scadenza. Ai ragazzi con ADHD aiutano gli obiettivi piccoli e visibili, il calendario con i progressi segnati, lo studio in compagnia e, soprattutto, il vedere la materia applicata a qualcosa che li appassiona."),
+             ("Neurodiversità e neurodivergenza", "Il termine neurodiversità indica la naturale varietà dei cervelli umani. Si dice neurodivergente una persona il cui funzionamento si discosta da quello della maggioranza, come nell'ADHD, nell'autismo, nei disturbi specifici dell'apprendimento o nella plusdotazione. Non è una diagnosi ma un modo di guardare: riconosce le difficoltà reali e il bisogno di supporti, senza ridurre la persona a un difetto. Le parole con cui un ragazzo sente descrivere il proprio cervello diventano, col tempo, le parole con cui descrive sé stesso."),
+             ("Dopo il diploma", "Le università italiane hanno servizi dedicati agli studenti con disabilità e con DSA, e molti atenei accolgono anche studenti con ADHD, con strumenti e misure concordate. Vale la pena contattarli prima dell'iscrizione, portando la documentazione aggiornata. Anche gli ITS Academy, percorsi post-diploma molto pratici e legati alle aziende, possono essere un'ottima strada per chi impara facendo."),
+         ]),
 ]
 
 
@@ -187,7 +200,7 @@ def cover_html(b, back=False):
 .top {{ position:absolute; top:0; left:0; right:0; height:75mm; background: linear-gradient(rgba(255,255,255,.55), rgba(255,255,255,0)); }}
 .serie {{ position:absolute; top:9mm; left:0; right:0; text-align:center; }}
 .serie span {{ font-family:'Fredoka'; font-weight:600; font-size:8.5pt; letter-spacing:.2em; color:#fff; background:#3B2A4A; padding:1.6mm 4.5mm; border-radius:10mm; }}
-.t {{ position:absolute; top:18mm; left:0; right:0; text-align:center; font-family:'Fredoka'; font-weight:700; font-size:46pt; line-height:1.0;
+.t {{ position:absolute; top:18mm; left:0; right:0; text-align:center; font-family:'Fredoka'; font-weight:700; font-size:{b.get('tsize', 46)}pt; line-height:1.0;
       color:{b['palette'][3]}; -webkit-text-stroke: 3mm #3B2A4A; paint-order: stroke fill; letter-spacing:.01em; }}
 .sub {{ position:absolute; bottom:9mm; left:0; right:0; text-align:center; }}
 .sub span {{ font-family:'Fredoka'; font-weight:500; font-size:11pt; color:#3B2A4A; background:rgba(255,255,255,.88); padding:2mm 5mm; border-radius:10mm; }}
@@ -203,7 +216,7 @@ def cover_html(b, back=False):
 .serie span {{ display:inline-block; margin: 0 2mm; padding: 1.5mm 4mm; border-radius: 10mm; background: rgba(255,255,255,.6); }}
 .serie span.on {{ background:#3B2A4A; color:#fff; }}
 </style></head><body><div class="b"><div class="card"><h3>{html.escape(b['title'])}</h3>{html.escape(b['back'])}</div>
-<div class="serie">LE STORIE DI NOEMI<br><br>{''.join('<span class="%s">%d</span>' % ('on' if i == b['n'] else '', i) for i in (1, 2, 3, 4))}</div></div></body></html>"""
+<div class="serie">LE STORIE DI NOEMI<br><br>{''.join('<span class="%s">%d</span>' % ('on' if i == b['n'] else '', i) for i in range(1, len(BOOKS) + 1))}</div></div></body></html>"""
 
 
 RENDER_JS = r"""
