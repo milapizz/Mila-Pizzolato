@@ -197,8 +197,8 @@ h2 {{ font-family: 'Fredoka'; font-weight: 700; font-size: 21pt; line-height: 1.
 # Amazon KDP: abbondanza 0,125" e riquadro codice a barre 2" x 1,2" a 0,25" dal dorso e dal bordo basso
 BLEED = 3.175
 BARCODE_W, BARCODE_H, BARCODE_GAP = 50.8, 30.48, 6.35
-# spessore per pagina (mm) secondo il tipo di carta scelto su KDP: interni a colori premium
-SPESSORE_PAGINA = 0.0596
+# spessore per pagina (mm) secondo il tipo di interni scelto su KDP (0,002347" e 0,002252" per pagina)
+CARTE = {"colori premium": 0.0596, "colori standard": 0.0572}
 
 
 def cover_html(b, back=False, bl=0.0, br=0.0, bt=0.0):
@@ -217,26 +217,24 @@ def cover_html(b, back=False, bl=0.0, br=0.0, bt=0.0):
 .serie span {{ font-family:'Fredoka'; font-weight:600; font-size:8.5pt; letter-spacing:.2em; color:#fff; background:#3B2A4A; padding:1.6mm 4.5mm; border-radius:10mm; }}
 .t {{ position:absolute; top:18mm; left:0; right:0; text-align:center; font-family:'Fredoka'; font-weight:700; font-size:{b.get('tsize', 46)}pt; line-height:1.0;
       color:{b['palette'][3]}; -webkit-text-stroke: 3mm #3B2A4A; paint-order: stroke fill; letter-spacing:.01em; }}
-.aut {{ margin-top:5mm; }}
-.aut span {{ font-family:'Fredoka'; font-weight:600; font-size:13pt; letter-spacing:.04em; color:#3B2A4A; -webkit-text-stroke:0; background:rgba(255,255,255,.9); padding:1.8mm 6mm; border-radius:10mm; }}
 .sub {{ position:absolute; bottom:9mm; left:0; right:0; text-align:center; }}
 .sub span {{ font-family:'Fredoka'; font-weight:500; font-size:11pt; color:#3B2A4A; background:rgba(255,255,255,.88); padding:2mm 5mm; border-radius:10mm; }}
 </style></head><body><div class="c"><div class="top"></div><div class="in"><div class="serie"><span>LE STORIE DI NOEMI · {b['n']}</span></div>
-<div class="t">{lines}<div class="aut"><span>{html.escape(AUTORE)}</span></div></div><div class="sub"><span>{html.escape(b['subtitle'])}</span></div></div></div></body></html>"""
+<div class="t">{lines}</div><div class="sub"><span>{html.escape(b['subtitle'])}</span></div></div></div></body></html>"""
     bg1, bg2, acc, _ = b["palette"]
     dots = ''.join('<span class="%s">%d</span>' % ('on' if i == b['n'] else '', i) for i in range(1, len(BOOKS) + 1))
     return head + f"""
 .b {{ width:{W}mm; height:{H}mm; position:relative; background: linear-gradient({bg2}, {bg1}); }}
 .lay {{ position:absolute; inset:0; padding: 26mm 18mm 46mm; box-sizing: border-box; display:flex; flex-direction:column; justify-content:space-between; }}
 .card {{ background: rgba(255,255,255,.88); border-radius: 6mm; padding: 9mm 9mm; font-family: 'Lexend'; font-weight: 340; font-size: 10.6pt; line-height: 1.58; color:#2E2438; }}
-.card h3 {{ font-family:'Fredoka'; font-weight:700; font-size: 17pt; margin: 0 0 1mm; color:#3B2A4A; }}
-.card .aut {{ font-family:'Fredoka'; font-weight:500; font-size: 11pt; color:{acc}; margin: 0 0 4mm; }}
+.card h3 {{ font-family:'Fredoka'; font-weight:700; font-size: 17pt; margin: 0 0 4mm; color:#3B2A4A; }}
+.autore {{ position:absolute; left:10mm; bottom:{BARCODE_GAP + 2}mm; font-family:'Fredoka'; font-weight:500; font-size:9.5pt; letter-spacing:.05em; color:#3B2A4A; }}
 .serie {{ font-family:'Fredoka'; font-weight:600; color:#3B2A4A; text-align:center; font-size: 10pt; letter-spacing:.15em; }}
 .serie span {{ display:inline-block; margin: 0 2mm; padding: 1.5mm 4mm; border-radius: 10mm; background: rgba(255,255,255,.6); }}
 .serie span.on {{ background:#3B2A4A; color:#fff; }}
 .barcode {{ position:absolute; right:{BARCODE_GAP}mm; bottom:{BARCODE_GAP}mm; width:{BARCODE_W}mm; height:{BARCODE_H}mm; background:#fff; }}
-</style></head><body><div class="b"><div class="in"><div class="lay"><div class="card"><h3>{html.escape(b['title'])}</h3><div class="aut">{html.escape(AUTORE)}</div>{html.escape(b['back'])}</div>
-<div class="serie">LE STORIE DI NOEMI<br><br>{dots}</div></div><div class="barcode"></div></div></div></body></html>"""
+</style></head><body><div class="b"><div class="in"><div class="lay"><div class="card"><h3>{html.escape(b['title'])}</h3>{html.escape(b['back'])}</div>
+<div class="serie">LE STORIE DI NOEMI<br><br>{dots}</div></div><div class="autore">{html.escape(AUTORE)}</div><div class="barcode"></div></div></div></body></html>"""
 
 
 RENDER_JS = r"""
@@ -300,30 +298,37 @@ MM = 72 / 25.4
 
 
 def kdp(b, files, n_int):
-    """File per Amazon KDP (A5 148x210): interni senza copertine e copertina unica retro+dorso+fronte con abbondanza."""
+    """File per Amazon KDP (A5 148x210): interni senza copertine e, per ogni tipo di carta,
+    una copertina unica retro+dorso+fronte con abbondanza."""
     tag = "libro%d" % b["n"]
     pagine = n_int + (n_int % 2)
-    dorso = round(pagine * SPESSORE_PAGINA, 2)
     bg1, bg2, _, _ = b["palette"]
-    parts = {}
-    for k, html_txt in (("kf", cover_html(b, br=BLEED, bt=BLEED)),
-                        ("kb", cover_html(b, back=True, bl=BLEED, bt=BLEED)),
-                        ("ks", f"""<!DOCTYPE html><html><head><style>@page {{ size: {dorso}mm {210 + 2 * BLEED}mm; margin:0; }}
-html,body {{ margin:0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
-div {{ width:{dorso}mm; height:{210 + 2 * BLEED}mm; background: linear-gradient({bg2}, {bg1}); }}</style></head><body><div></div></body></html>""")):
-        (BUILD / f"{tag}_{k}.html").write_text(html_txt, encoding="utf-8")
-        parts[k] = BUILD / f"{tag}_{k}.pdf"
-    render([dict(html=str(BUILD / f"{tag}_{k}.html"), pdf=str(parts[k])) for k in parts])
-    W, H = (2 * (148 + BLEED) + dorso) * MM, (210 + 2 * BLEED) * MM
-    page = PageObject.create_blank_page(width=W, height=H)
-    for k, x in (("kb", 0), ("ks", 148 + BLEED), ("kf", 148 + BLEED + dorso)):
-        page.merge_transformed_page(PdfReader(str(parts[k])).pages[0], Transformation().translate(x * MM, 0))
     KDP.mkdir(exist_ok=True)
-    w = PdfWriter()
-    w.add_page(page)
-    w.add_metadata({"/Title": b["title"], "/Author": AUTORE})
-    with open(KDP / (b["out"] + " - copertina KDP.pdf"), "wb") as f:
-        w.write(f)
+    fronte, retro = BUILD / f"{tag}_kf.pdf", BUILD / f"{tag}_kb.pdf"
+    (BUILD / f"{tag}_kf.html").write_text(cover_html(b, br=BLEED, bt=BLEED), encoding="utf-8")
+    (BUILD / f"{tag}_kb.html").write_text(cover_html(b, back=True, bl=BLEED, bt=BLEED), encoding="utf-8")
+    jobs = [dict(html=str(BUILD / f"{tag}_kf.html"), pdf=str(fronte)), dict(html=str(BUILD / f"{tag}_kb.html"), pdf=str(retro))]
+    dorsi = {}
+    for i, (carta, spessore) in enumerate(CARTE.items()):
+        dorso = round(pagine * spessore, 2)
+        dorsi[carta] = (dorso, BUILD / f"{tag}_ks{i}.pdf")
+        (BUILD / f"{tag}_ks{i}.html").write_text(f"""<!DOCTYPE html><html><head><style>@page {{ size: {dorso}mm {210 + 2 * BLEED}mm; margin:0; }}
+html,body {{ margin:0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
+div {{ width:{dorso}mm; height:{210 + 2 * BLEED}mm; background: linear-gradient({bg2}, {bg1}); }}</style></head><body><div></div></body></html>""", encoding="utf-8")
+        jobs.append(dict(html=str(BUILD / f"{tag}_ks{i}.html"), pdf=str(dorsi[carta][1])))
+    render(jobs)
+    righe = []
+    for carta, (dorso, spine_pdf) in dorsi.items():
+        W, H = (2 * (148 + BLEED) + dorso) * MM, (210 + 2 * BLEED) * MM
+        page = PageObject.create_blank_page(width=W, height=H)
+        for pdf, x in ((retro, 0), (spine_pdf, 148 + BLEED), (fronte, 148 + BLEED + dorso)):
+            page.merge_transformed_page(PdfReader(str(pdf)).pages[0], Transformation().translate(x * MM, 0))
+        w = PdfWriter()
+        w.add_page(page)
+        w.add_metadata({"/Title": b["title"], "/Author": AUTORE})
+        with open(KDP / (b["out"] + f" - copertina KDP ({carta}).pdf"), "wb") as f:
+            w.write(f)
+        righe.append(f"{carta}: dorso {dorso} mm, copertina {W / MM:.2f} x {H / MM:.2f} mm")
     w = PdfWriter()
     for pg in PdfReader(str(files["int.pdf"])).pages:
         w.add_page(pg)
@@ -331,7 +336,7 @@ div {{ width:{dorso}mm; height:{210 + 2 * BLEED}mm; background: linear-gradient(
     w.compress_identical_objects()
     with open(KDP / (b["out"] + " - interni KDP.pdf"), "wb") as f:
         w.write(f)
-    return pagine, dorso, W / MM, H / MM
+    return pagine, righe
 
 
 def build(b):
@@ -367,8 +372,8 @@ def build(b):
     two_up(a5, a4)
     total = len(PdfReader(str(a5)).pages)
     print(f"{b['title']}: {total} pagine A5, {len(chapters)} capitoli, capitoli a pag. {nums}")
-    pagine, dorso, cw, ch = kdp(b, files, n_int)
-    print(f"  KDP: {pagine} pagine interne, dorso {dorso} mm, copertina {cw:.2f} x {ch:.2f} mm")
+    pagine, righe = kdp(b, files, n_int)
+    print(f"  KDP: {pagine} pagine interne; " + "; ".join(righe))
     return files["cov.pdf"]
 
 
