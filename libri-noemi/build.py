@@ -1,0 +1,294 @@
+#!/usr/bin/env python3
+"""Impagina i tre libri di Noemi: HTML -> PDF A5 (Chromium/Playwright) + versione stampa A4 (2 pagine A5 affiancate)."""
+import html
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+from pypdf import PdfReader, PdfWriter, Transformation, PageObject
+
+
+ROOT = Path(__file__).parent
+OUT = ROOT / "pdf"
+BUILD = Path(os.environ.get("BUILD_DIR", "/tmp/claude-0/s/625385056945/scratchpad/build"))
+BUILD.mkdir(parents=True, exist_ok=True)
+OUT.mkdir(exist_ok=True)
+
+BOOKS = [
+    dict(n=1, file="libro1.txt", title="...e se fosse ADHD?", cover_lines=["...e se fosse", "ADHD?"],
+         subtitle="Noemi, la bambina luna park", age="Dai 6 anni", palette=("#8FD3F4", "#FFE58F", "#FF7A59", "#FFC93C"),
+         accent="#FF7A59", font=12.6, lh=1.72, out="1 - e se fosse ADHD",
+         dedica="A tutti i bambini a cui hanno detto<br>«può, ma non si applica».<br><br>Voi potete. E vi applicate.<br>Solo che nessuno lo vede ancora.",
+         back="Noemi ha sei anni e tre quarti e nella sua testa c'è un luna park con tutte le giostre accese. Non riesce a stare seduta, le parole le escono prima della mano alzata e i dettati finiscono con «il gatto dorme azzurro». A scuola dicono che «può, ma non si applica». A casa la paragonano alla cugina Beatrice. Ma un'amica, una nonna e una maestra con i capelli viola cominciano a vedere quello che nessuno ha visto. E se non fosse colpa di Noemi?",
+         grandi=[
+             ("Non è pigrizia, non è maleducazione", "Molti bambini con ADHD (disturbo da deficit di attenzione e iperattività) arrivano alla diagnosi dopo anni di «può ma non si applica». Distrazione, difficoltà a stare fermi, impulsività e disorganizzazione non sono una scelta: dipendono da un modo diverso di funzionare delle funzioni esecutive, cioè la parte del cervello che regola attenzione, freni e organizzazione."),
+             ("I segnali da osservare", "Fatica costante e superiore all'età a mantenere l'attenzione, a stare seduti, ad aspettare il turno; compiti che durano ore; oggetti persi di continuo; tante note nonostante la buona volontà. Contano la persistenza nel tempo (almeno sei mesi) e la presenza in più contesti: a casa, a scuola, con gli amici."),
+             ("A chi rivolgersi", "Il primo passo è parlarne con il pediatra, che può indirizzare a un servizio di Neuropsichiatria dell'Infanzia e dell'Adolescenza (NPIA) per una valutazione. La diagnosi la fa solo uno specialista, con test, osservazioni e questionari per famiglia e scuola."),
+             ("Che cosa aiuta da subito", "Evitare i paragoni con fratelli, cugini e compagni. Dare un'istruzione alla volta, guardando il bambino negli occhi. Lodare anche i piccoli successi. Rendere il tempo visibile (timer, orologi). E ricordare che dietro una bambina «troppo» c'è quasi sempre una bambina che ci sta provando con tutte le sue forze."),
+         ]),
+    dict(n=2, file="libro2.txt", title="Ho l'ADHD, e adesso?", cover_lines=["Ho l'ADHD,", "e adesso?"],
+         subtitle="Noemi e il razzo con i freni da monopattino", age="Dagli 8 anni", palette=("#7FD1C7", "#C9F2C7", "#2E9C8F", "#FFE14D"),
+         accent="#2E9C8F", font=11.8, lh=1.68, out="2 - Ho l'ADHD, e adesso",
+         dedica="Alle mamme e ai papà che hanno avuto il coraggio<br>di cancellare tutto quello che pensavano di sapere<br>e di ricominciare a conoscere i loro figli da zero.",
+         back="In terza elementare Noemi incontra una dottoressa con le scarpe gialle e scopre che le quattro lettere scritte nel suo quaderno segreto hanno un significato: il suo cervello è un razzo potentissimo con i freni di un monopattino. Ma la diagnosi non è una bacchetta magica: arrivano il PDP, i cinque in storia nonostante lo studio, i «buchi nel formaggio», la guerra dei compiti. E una mamma e un papà che devono imparare a conoscere la loro figlia da capo. Fino alla domanda più importante: e adesso?",
+         grandi=[
+             ("La diagnosi è un punto di partenza", "Sapere che un figlio ha l'ADHD porta spesso emozioni contrastanti: sollievo, paura, senso di colpa. È importante ripetersi (e ripetere al bambino) che non è colpa di nessuno: l'ADHD è una condizione del neurosviluppo, non il risultato di un'educazione sbagliata."),
+             ("A scuola: il PDP", "Per gli alunni con ADHD la scuola può predisporre un Piano Didattico Personalizzato (PDP), condiviso con la famiglia, con strumenti compensativi e misure dispensative: posto vicino all'insegnante, consegne brevi e scritte, tempi aggiuntivi o verifiche ridotte, mappe, pause di movimento, interrogazioni programmate. Giusto non vuol dire uguale."),
+             ("Gli strumenti non fanno magie", "Anche con il PDP le difficoltà possono restare: è normale. Le lacune accumulate prima della diagnosi si recuperano un passo alla volta, con metodi attivi e multisensoriali. Un brutto voto racconta com'è andata quel giorno, non quanto vale vostro figlio."),
+             ("Il parent training", "Molti servizi propongono percorsi di parent training: incontri per genitori in cui si impara come funziona l'ADHD e come comunicare in modo efficace (un'istruzione alla volta, routine visibili, rinforzi positivi, gestione delle esplosioni emotive). Cercare dieci minuti al giorno di tempo piacevole insieme, senza correggere, cambia la relazione più di mille rimproveri."),
+         ]),
+    dict(n=3, file="libro3.txt", title="Ho l'ADHD! E allora?", cover_lines=["Ho l'ADHD!", "E allora?"],
+         subtitle="Noemi e le cose belle che gli altri non vedono", age="Dagli 11 anni", palette=("#FF9A8B", "#FFD3A5", "#9B5DE5", "#FFFFFF"),
+         accent="#9B5DE5", font=11.2, lh=1.65, out="3 - Ho l'ADHD! E allora",
+         dedica="A chi ha un luna park in testa.<br>E a chi ha imparato ad amarlo.",
+         back="Noemi ha dodici anni e mezzo, fa la seconda media e ha deciso di fare un'inchiesta: quali sono le cose belle che si perdono le persone senza ADHD? Tra un pullman rotto in montagna, un fumetto disegnato in sei ore di fila, un ragazzino da difendere e un amico che la capisce con uno sguardo, la lista si allunga. Ma arrivano anche le giornate no, un consiglio orientativo che le chiude le porte e una scelta importante: provare un farmaco. Non per diventare un'altra. Per poter scegliere.",
+         grandi=[
+             ("Le risorse, non solo le difficoltà", "Ragazze e ragazzi con ADHD sentono parlare soprattutto di ciò che non riescono a fare. Aiutarli a riconoscere i propri punti di forza (creatività, energia, empatia, umorismo, coraggio, capacità di iperfocalizzarsi su ciò che li appassiona) è fondamentale per l'autostima, soprattutto alle medie."),
+             ("Il confronto con i pari", "Alle medie il confronto con i compagni si fa più forte. Conoscere altri ragazzi con ADHD, potersi raccontare con le proprie parole e avere adulti che non sminuiscono le ambizioni aiuta ad accettarsi. Nell'orientamento, la domanda giusta non è «quale scuola è abbastanza facile?» ma «quali strumenti servono per farcela nella scuola che desidera?»."),
+             ("Sul farmaco: informazioni importanti", "In Italia il metilfenidato è prescritto, all'interno di un percorso di cura che comprende anche interventi psicoeducativi e scolastici, dai centri specialistici di riferimento di Neuropsichiatria dell'Infanzia e dell'Adolescenza, con controlli regolari (peso, altezza, pressione, frequenza cardiaca, sonno, appetito). Non è una cura definitiva: agisce finché è in circolo e aiuta a gestire i sintomi. Non è obbligatorio e la decisione si prende insieme, coinvolgendo il ragazzo."),
+             ("Questo libro non sostituisce il medico", "La storia di Noemi semplifica alcune informazioni per renderle comprensibili ai ragazzi. Effetti, dosi, tempi ed eventuali pause vanno sempre valutati con il neuropsichiatra infantile che segue vostro figlio. Per dubbi e paure (anche quelle nate da ciò che si legge online) la persona giusta a cui chiedere è lo specialista."),
+         ]),
+]
+
+
+def inline(t):
+    t = html.escape(t, quote=False)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"\*(.+?)\*", r"<em>\1</em>", t)
+    return t
+
+
+def parse(text):
+    chapters = []
+    for block in re.split(r"^## ", text, flags=re.M)[1:]:
+        head, _, body = block.partition("\n")
+        m = re.match(r"(.+?)\s*\{ill=(\w+)\}", head.strip())
+        chapters.append(dict(title=m.group(1).strip(), ill=m.group(2), body=body.strip()))
+    return chapters
+
+
+def body_html(body):
+    out, first = [], True
+    for para in re.split(r"\n\s*\n", body):
+        para = para.strip()
+        if not para:
+            continue
+        if para == "***":
+            out.append('<div class="stacco">✦ ✦ ✦</div>')
+            continue
+        lines = para.split("\n")
+        if all(l.startswith(">") for l in lines):
+            out.append('<div class="nota">' + "".join("<p>%s</p>" % inline(l[1:].strip()) for l in lines) + "</div>")
+            continue
+        if para.startswith("*") and para.endswith("*") and len(lines) == 1 and para.count("*") == 2 and len(para) < 40:
+            out.append('<p class="continua">%s</p>' % inline(para))
+            continue
+        text = "<br>".join(inline(l) for l in lines)
+        if first and not text.startswith(("—", "<")):
+            out.append('<p class="primo"><span class="cap">%s</span>%s</p>' % (text[0], text[1:]))
+        else:
+            out.append("<p>%s</p>" % text)
+        first = False
+    return "\n".join(out)
+
+
+def font_faces():
+    f = ROOT / "fonts"
+    return f"""
+@font-face {{ font-family: 'Fredoka'; src: url('file://{f}/Fredoka.ttf'); font-weight: 300 700; }}
+@font-face {{ font-family: 'Lexend'; src: url('file://{f}/Lexend.ttf'); font-weight: 100 900; }}
+@font-face {{ font-family: 'Patrick Hand'; src: url('file://{f}/PatrickHand.ttf'); }}
+"""
+
+
+def interior_html(b, chapters, page_nums=None):
+    acc = b["accent"]
+    toc = "".join(
+        '<li><span class="n">%d</span><span class="t">%s</span><span class="d"></span><span class="p">%s</span></li>'
+        % (i + 1, inline(c["title"]), page_nums[i] if page_nums else "")
+        for i, c in enumerate(chapters))
+    chaps = ""
+    for i, c in enumerate(chapters):
+        img = ROOT / "immagini" / ("l%d_cap%02d.jpg" % (b["n"], i + 1))
+        chaps += ('<section class="cap-sez"><div class="vign"><img src="file://%s"></div><div class="num">Capitolo %d</div>'
+                  '<h2>%s</h2>%s</section>') % (img, i + 1, inline(c["title"]), body_html(c["body"]))
+    grandi = "".join("<h3>%s</h3><p>%s</p>" % (inline(t), inline(p)) for t, p in b["grandi"])
+    return f"""<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><style>
+{font_faces()}
+@page {{ size: 148mm 210mm; margin: 17mm 16mm 19mm 16mm; }}
+* {{ box-sizing: border-box; }}
+html {{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
+body {{ margin: 0; font-family: 'Lexend', sans-serif; font-weight: 330; font-size: {b['font']}pt; line-height: {b['lh']};
+       color: #2E2438; hyphens: auto; -webkit-hyphens: auto; }}
+p {{ margin: 0 0 .55em; text-align: left; orphans: 2; widows: 2; }}
+em {{ font-style: italic; }}
+.frontespizio {{ height: 174mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; page-break-after: always; }}
+.frontespizio .serie {{ font-family: 'Fredoka'; font-weight: 600; letter-spacing: .18em; font-size: 9pt; color: {acc}; text-transform: uppercase; }}
+.frontespizio h1 {{ font-family: 'Fredoka'; font-weight: 700; font-size: 30pt; line-height: 1.1; margin: 8mm 0 4mm; color: #3B2A4A; }}
+.frontespizio .sub {{ font-family: 'Fredoka'; font-weight: 400; font-size: 13pt; color: #6B5B7B; }}
+.frontespizio .eta {{ margin-top: 16mm; font-family: 'Fredoka'; font-size: 10pt; color: #fff; background: {acc}; padding: 2mm 6mm; border-radius: 20mm; }}
+.dedica {{ height: 174mm; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'Patrick Hand'; font-size: 15pt; line-height: 1.5; color: #5A4A6A; page-break-after: always; }}
+.indice {{ page-break-after: always; }}
+.indice h2 {{ font-family: 'Fredoka'; font-weight: 700; font-size: 22pt; color: {acc}; margin: 6mm 0 8mm; }}
+.indice ol {{ list-style: none; padding: 0; margin: 0; }}
+.indice li {{ display: flex; align-items: baseline; margin-bottom: 4.2mm; font-size: 11pt; }}
+.indice .n {{ font-family: 'Fredoka'; font-weight: 700; color: #fff; background: {acc}; width: 7mm; height: 7mm; border-radius: 50%;
+              display: inline-flex; align-items: center; justify-content: center; font-size: 9pt; margin-right: 3mm; flex: none; }}
+.indice .t {{ font-family: 'Fredoka'; font-weight: 500; }}
+.indice .d {{ flex: 1; border-bottom: 1.5px dotted #C8BED3; margin: 0 2mm; transform: translateY(-1mm); }}
+.indice .p {{ font-family: 'Fredoka'; font-weight: 600; color: #6B5B7B; }}
+.cap-sez {{ page-break-before: always; }}
+.vign {{ margin: 0 0 4mm; }}
+.vign img {{ display: block; width: 100%; height: 62mm; object-fit: cover; border-radius: 4mm; box-shadow: 0 1.5mm 4mm rgba(59,42,74,.18); }}
+.num {{ font-family: 'Fredoka'; font-weight: 600; font-size: 10pt; letter-spacing: .2em; text-transform: uppercase; color: {acc}; text-align: center; }}
+h2 {{ font-family: 'Fredoka'; font-weight: 700; font-size: 21pt; line-height: 1.15; text-align: center; color: #3B2A4A; margin: 1.5mm 0 7mm; }}
+.primo .cap {{ float: left; font-family: 'Fredoka'; font-weight: 700; font-size: 3.3em; line-height: .82; margin: .06em .08em 0 0; color: {acc}; }}
+.stacco {{ text-align: center; color: {acc}; letter-spacing: .6em; margin: 1.1em 0 1.1em; font-size: 9pt; page-break-after: avoid; }}
+.nota {{ font-family: 'Patrick Hand'; font-size: 1.16em; line-height: 1.45; color: #3B2A4A; background: #FFF8DC;
+         background-image: repeating-linear-gradient(transparent, transparent calc(1.45em - 1px), #E9DDB0 calc(1.45em - 1px), #E9DDB0 1.45em);
+         border-left: 4px solid {acc}; border-radius: 2mm; padding: 2.5mm 4mm 2mm 5mm; margin: .9em 0 1em; transform: rotate(-.4deg); page-break-inside: avoid; }}
+.nota p {{ margin: 0 0 .15em; }}
+.continua {{ text-align: right; font-family: 'Fredoka'; font-weight: 500; color: {acc}; margin-top: 1.5em; font-size: 1.1em; }}
+.grandi {{ page-break-before: always; font-size: 10pt; line-height: 1.55; }}
+.grandi h2 {{ text-align: left; color: {acc}; font-size: 19pt; margin-bottom: 2mm; }}
+.grandi .intro {{ font-style: italic; color: #6B5B7B; margin-bottom: 5mm; }}
+.grandi h3 {{ font-family: 'Fredoka'; font-weight: 600; font-size: 12pt; color: #3B2A4A; margin: 4.5mm 0 1.2mm; }}
+</style></head><body>
+<div class="frontespizio"><div class="serie">Le storie di Noemi · {b['n']}</div><h1>{html.escape(b['title'])}</h1><div class="sub">{html.escape(b['subtitle'])}</div><div class="eta">{b['age']}</div></div>
+<div class="dedica"><div>{b['dedica']}</div></div>
+<div class="indice"><h2>Indice</h2><ol>{toc}<li><span class="n">★</span><span class="t">Per i grandi</span><span class="d"></span><span class="p">{page_nums[-1] if page_nums else ''}</span></li></ol></div>
+{chaps}
+<section class="grandi"><h2>Per i grandi</h2><p class="intro">Qualche parola per genitori, insegnanti ed educatori che leggono questa storia insieme ai ragazzi.</p>{grandi}</section>
+</body></html>"""
+
+
+def cover_html(b, back=False):
+    if not back:
+        img = ROOT / "immagini" / ("l%d_copertina.jpg" % b["n"])
+        lines = "".join('<div>%s</div>' % html.escape(l) for l in b["cover_lines"])
+        return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{font_faces()}
+@page {{ size: 148mm 210mm; margin: 0; }} html,body {{ margin:0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
+.c {{ width:148mm; height:210mm; position:relative; overflow:hidden; background: url('file://{img}') center/cover no-repeat; }}
+.top {{ position:absolute; top:0; left:0; right:0; height:75mm; background: linear-gradient(rgba(255,255,255,.55), rgba(255,255,255,0)); }}
+.serie {{ position:absolute; top:9mm; left:0; right:0; text-align:center; }}
+.serie span {{ font-family:'Fredoka'; font-weight:600; font-size:8.5pt; letter-spacing:.2em; color:#fff; background:#3B2A4A; padding:1.6mm 4.5mm; border-radius:10mm; }}
+.t {{ position:absolute; top:18mm; left:0; right:0; text-align:center; font-family:'Fredoka'; font-weight:700; font-size:46pt; line-height:1.0;
+      color:{b['palette'][3]}; -webkit-text-stroke: 3mm #3B2A4A; paint-order: stroke fill; letter-spacing:.01em; }}
+.sub {{ position:absolute; bottom:9mm; left:0; right:0; text-align:center; }}
+.sub span {{ font-family:'Fredoka'; font-weight:500; font-size:11pt; color:#3B2A4A; background:rgba(255,255,255,.88); padding:2mm 5mm; border-radius:10mm; }}
+</style></head><body><div class="c"><div class="top"></div><div class="serie"><span>LE STORIE DI NOEMI · {b['n']}</span></div>
+<div class="t">{lines}</div><div class="sub"><span>{html.escape(b['subtitle'])}</span></div></div></body></html>"""
+    bg1, bg2, acc, _ = b["palette"]
+    return f"""<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><style>{font_faces()}
+@page {{ size: 148mm 210mm; margin: 0; }} html,body {{ margin:0; -webkit-print-color-adjust: exact; }}
+.b {{ width:148mm; height:210mm; background: linear-gradient({bg2}, {bg1}); padding: 30mm 18mm; box-sizing: border-box; display:flex; flex-direction:column; justify-content:space-between; }}
+.card {{ background: rgba(255,255,255,.88); border-radius: 6mm; padding: 9mm 9mm; font-family: 'Lexend'; font-weight: 340; font-size: 11pt; line-height: 1.6; color:#2E2438; }}
+.card h3 {{ font-family:'Fredoka'; font-weight:700; font-size: 17pt; margin: 0 0 4mm; color:#3B2A4A; }}
+.serie {{ font-family:'Fredoka'; font-weight:600; color:#3B2A4A; text-align:center; font-size: 10pt; letter-spacing:.15em; }}
+.serie span {{ display:inline-block; margin: 0 2mm; padding: 1.5mm 4mm; border-radius: 10mm; background: rgba(255,255,255,.6); }}
+.serie span.on {{ background:#3B2A4A; color:#fff; }}
+</style></head><body><div class="b"><div class="card"><h3>{html.escape(b['title'])}</h3>{html.escape(b['back'])}</div>
+<div class="serie">LE STORIE DI NOEMI<br><br>{''.join('<span class="%s">%d</span>' % ('on' if i == b['n'] else '', i) for i in (1, 2, 3))}</div></div></body></html>"""
+
+
+RENDER_JS = r"""
+const { chromium } = require('playwright');
+(async () => {
+  const jobs = JSON.parse(process.argv[2]);
+  const browser = await chromium.launch();
+  const page = await browser.newPage();
+  for (const j of jobs) {
+    await page.goto('file://' + j.html, { waitUntil: 'load' });
+    await page.evaluate(() => document.fonts.ready);
+    const opts = { path: j.pdf, preferCSSPageSize: true, printBackground: true };
+    if (j.footer) {
+      opts.displayHeaderFooter = true;
+      opts.headerTemplate = '<span></span>';
+      opts.footerTemplate = '<div style="width:100%;text-align:center;font-family:Helvetica,Arial;font-size:8px;color:#8A7C99;"><span class="pageNumber"></span></div>';
+    }
+    await page.pdf(opts);
+  }
+  await browser.close();
+})();
+"""
+
+
+def render(jobs):
+    js = BUILD / "render.js"
+    js.write_text(RENDER_JS)
+    subprocess.run(["node", str(js), json.dumps(jobs)], check=True)
+
+
+def find_pages(pdf, chapters):
+    reader = PdfReader(str(pdf))
+    texts = [p.extract_text() or "" for p in reader.pages]
+    nums = []
+    for i, _ in enumerate(chapters):
+        pat = re.compile(r"CAPITOLO%d(?!\d)" % (i + 1))
+        nums.append(next(k + 1 for k, t in enumerate(texts) if k > 2 and pat.search(re.sub(r"\s", "", t).upper())))
+    nums.append(next(k + 1 for k, t in enumerate(texts) if "Per i grandi" in t and k > 2 and "Qualche parola" in t))
+    return nums, len(reader.pages)
+
+
+def two_up(src, dst):
+    """A4 orizzontale con due pagine A5 affiancate, in ordine di lettura."""
+    reader = PdfReader(str(src))
+    w5, h5 = float(reader.pages[0].mediabox.width), float(reader.pages[0].mediabox.height)
+    writer = PdfWriter()
+    pages = list(reader.pages)
+    for i in range(0, len(pages), 2):
+        a4w, a4h = 841.89, 595.28
+        ox, oy = (a4w - 2 * w5) / 2, (a4h - h5) / 2
+        sheet = PageObject.create_blank_page(width=a4w, height=a4h)
+        for k, pg in enumerate(pages[i:i + 2]):
+            sheet.merge_transformed_page(pg, Transformation().translate(tx=ox + k * w5, ty=oy))
+        writer.add_page(sheet)
+    writer.compress_identical_objects()
+    with open(dst, "wb") as f:
+        writer.write(f)
+
+
+def build(b):
+    chapters = parse((ROOT / "testi" / b["file"]).read_text(encoding="utf-8"))
+    tag = "libro%d" % b["n"]
+    files = {k: BUILD / f"{tag}_{k}" for k in ("int.html", "int.pdf", "cov.html", "cov.pdf", "back.html", "back.pdf")}
+    files["int.html"].write_text(interior_html(b, chapters), encoding="utf-8")
+    render([dict(html=str(files["int.html"]), pdf=str(files["int.pdf"]), footer=True)])
+    nums, _ = find_pages(files["int.pdf"], chapters)
+    # le pagine interne iniziano dopo la copertina: il numero stampato è quello interno
+    files["int.html"].write_text(interior_html(b, chapters, nums), encoding="utf-8")
+    files["cov.html"].write_text(cover_html(b), encoding="utf-8")
+    files["back.html"].write_text(cover_html(b, back=True), encoding="utf-8")
+    render([dict(html=str(files["int.html"]), pdf=str(files["int.pdf"]), footer=True),
+            dict(html=str(files["cov.html"]), pdf=str(files["cov.pdf"])),
+            dict(html=str(files["back.html"]), pdf=str(files["back.pdf"]))])
+    nums2, n_int = find_pages(files["int.pdf"], chapters)
+    assert nums2 == nums, (nums, nums2)
+    w = PdfWriter()
+    for part in ("cov.pdf", "int.pdf"):
+        for p in PdfReader(str(files[part])).pages:
+            w.add_page(p)
+    if (n_int + 2) % 2:  # pagina bianca prima della quarta di copertina, così il totale è pari
+        w.add_blank_page()
+    for p in PdfReader(str(files["back.pdf"])).pages:
+        w.add_page(p)
+    w.add_metadata({"/Title": b["title"], "/Subject": "Le storie di Noemi · %d" % b["n"]})
+    w.compress_identical_objects()
+    a5 = OUT / (b["out"] + " (A5 libro).pdf")
+    with open(a5, "wb") as f:
+        w.write(f)
+    a4 = OUT / (b["out"] + " (stampa A4, 2 pagine per foglio).pdf")
+    two_up(a5, a4)
+    total = len(PdfReader(str(a5)).pages)
+    print(f"{b['title']}: {total} pagine A5, {len(chapters)} capitoli, capitoli a pag. {nums}")
+    return files["cov.pdf"]
+
+
+if __name__ == "__main__":
+    which = [int(a) for a in sys.argv[1:]] or [1, 2, 3]
+    for b in BOOKS:
+        if b["n"] in which:
+            build(b)
