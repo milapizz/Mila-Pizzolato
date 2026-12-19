@@ -51,6 +51,18 @@ BOOKS = [
              ("Sul farmaco: informazioni importanti", "In Italia il metilfenidato è prescritto, all'interno di un percorso di cura che comprende anche interventi psicoeducativi e scolastici, dai centri specialistici di riferimento di Neuropsichiatria dell'Infanzia e dell'Adolescenza, con controlli regolari (peso, altezza, pressione, frequenza cardiaca, sonno, appetito). Non è una cura definitiva: agisce finché è in circolo e aiuta a gestire i sintomi. Non è obbligatorio e la decisione si prende insieme, coinvolgendo il ragazzo."),
              ("Questo libro non sostituisce il medico", "La storia di Noemi semplifica alcune informazioni per renderle comprensibili ai ragazzi. Effetti, dosi, tempi ed eventuali pause vanno sempre valutati con il neuropsichiatra infantile che segue vostro figlio. Per dubbi e paure (anche quelle nate da ciò che si legge online) la persona giusta a cui chiedere è lo specialista."),
          ]),
+    dict(n=4, file="libro4.txt", title="Plusdotata, io?", cover_lines=["Plusdotata,", "io?"],
+         subtitle="Noemi e la scelta della scuola superiore", age="Dagli 11 anni", palette=("#5B6CFF", "#FFD36E", "#4B5BD6", "#FFE14D"),
+         accent="#4B5BD6", font=11.2, lh=1.65, out="4 - Plusdotata, io",
+         dedica="A chi ha in mano un consiglio orientativo<br>che non gli somiglia.<br><br>E a chi gli insegna a chiedersi<br>non «ce la faccio?»,<br>ma «cosa mi serve per farcela?».",
+         back="Terza media: è il momento di scegliere la scuola superiore. Noemi visita gli open day e si innamora di tre istituti tecnici: Informatica, Meccatronica, Trasporti e Logistica. Ma davanti a ognuno c'è lo stesso guardiano: la matematica. Il consiglio orientativo le propone un corso professionale di tre anni, «più facile». Poi la rivalutazione per le superiori porta una sorpresa: ADHD e plusdotazione, quoziente intellettivo 129. Peccato che le frazioni restino lì, antipatiche come sempre. Come si sceglie una scuola quando il talento e le lacune stanno nello stesso cervello?",
+         grandi=[
+             ("La doppia eccezionalità", "Plusdotazione e ADHD possono coesistere: si parla di doppia eccezionalità (in inglese twice exceptional). Le due condizioni tendono a mascherarsi a vicenda: l'intelligenza compensa le difficoltà attentive, e l'ADHD fa sembrare i risultati scolastici «nella media». Molti di questi ragazzi vengono riconosciuti tardi, spesso alle medie o alle superiori."),
+             ("Il profilo conta più del numero", "Nei ragazzi con ADHD il quoziente intellettivo totale può sottostimare il potenziale, perché memoria di lavoro e velocità di elaborazione abbassano la media. Per questo lo specialista legge il profilo nel suo insieme (ad esempio gli indici di comprensione verbale e di ragionamento visuopercettivo) e non si ferma alla soglia di un singolo punteggio."),
+             ("Aggiornare la certificazione", "Al passaggio tra medie e superiori è utile aggiornare la valutazione specialistica, così la nuova scuola riceve un quadro attuale. Anche per gli studenti ad alto potenziale intellettivo la scuola può predisporre un Piano Didattico Personalizzato (nota MIUR n. 562 del 3 aprile 2019), da affiancare a quello per l'ADHD."),
+             ("Il consiglio orientativo e gli open day", "Il consiglio orientativo non è vincolante: la scelta spetta allo studente e alla famiglia. Agli open day vale la pena chiedere del referente per l'inclusione, di come viene applicato il PDP, di sportelli e corsi di recupero, della possibilità di cambiare indirizzo nel biennio, e di parlare con studenti con un profilo simile. Un percorso professionale è un'ottima strada quando nasce da un interesse, non quando serve solo a evitare una materia."),
+             ("Le lacune si recuperano", "Le lacune accumulate negli anni (spesso in matematica) non dicono nulla sulle capacità di ragionamento. Si recuperano un passo alla volta, con metodi concreti e multisensoriali, tutor che conoscono l'ADHD, corsi estivi di raccordo e strumenti compensativi previsti dal PDP (formulari, calcolatrice, tempi aggiuntivi, verifiche programmate)."),
+         ]),
 ]
 
 
@@ -191,7 +203,7 @@ def cover_html(b, back=False):
 .serie span {{ display:inline-block; margin: 0 2mm; padding: 1.5mm 4mm; border-radius: 10mm; background: rgba(255,255,255,.6); }}
 .serie span.on {{ background:#3B2A4A; color:#fff; }}
 </style></head><body><div class="b"><div class="card"><h3>{html.escape(b['title'])}</h3>{html.escape(b['back'])}</div>
-<div class="serie">LE STORIE DI NOEMI<br><br>{''.join('<span class="%s">%d</span>' % ('on' if i == b['n'] else '', i) for i in (1, 2, 3))}</div></div></body></html>"""
+<div class="serie">LE STORIE DI NOEMI<br><br>{''.join('<span class="%s">%d</span>' % ('on' if i == b['n'] else '', i) for i in (1, 2, 3, 4))}</div></div></body></html>"""
 
 
 RENDER_JS = r"""

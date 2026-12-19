@@ -1,0 +1,793 @@
+## Il labirinto delle scuole {ill=fiera}
+
+Se avete letto *Ho l'ADHD! E allora?*, sapete già com'è andata la mia terza media: l'inchiesta sulle cose belle, il Club dei Cervelli Turbo, la decisione del farmaco, l'esame con la cravatta a pinguini.
+
+Ma c'è una parte di quell'anno che non vi ho raccontato. L'ho tenuta da parte perché era troppo grande per stare in un capitolo solo. Era grande come un labirinto.
+
+È la storia di come ho scelto la scuola superiore.
+
+Sembra una cosa semplice, vero? Scegli una scuola, ti iscrivi, fine. Invece, per me, è stata la scelta più difficile della mia vita. Più difficile che scegliere il gusto del gelato (e io ci metto venti minuti, chiedete a mio padre). E dentro questa storia c'è un numero che non mi aspettavo, un nemico che conoscevo benissimo e una cassetta degli attrezzi che aspettava me da tanti anni.
+
+Cominciamo dall'inizio.
+
+***
+
+A settembre di terza media, la prof Valli è entrata in classe con una pila di fogli colorati e ha detto:
+
+— Ragazzi, quest'anno avete un compito importantissimo. Più importante di tutte le verifiche. Dovete scegliere la vostra scuola superiore.
+
+Nella classe è sceso un silenzio strano. Poi è partito il caos.
+
+— Io faccio il classico, come mia sorella!
+— Io lo scientifico, voglio fare medicina.
+— Io l'alberghiero, voglio fare lo chef.
+— Io ragioneria, cioè, si chiama in un altro modo adesso, ma insomma quella.
+
+Tutti sapevano. Tutti. Martina sapeva dalla quinta elementare. Leo sapeva da quando aveva tre anni (informatica, ovviamente, per fare i videogiochi). Perfino Camilla, che cambia idea su tutto, aveva deciso: liceo linguistico, perché vuole vivere in Giappone.
+
+E io?
+
+Io avevo in testa tutto e niente. Mi piacevano i fumetti. I robot. Gli animali degli abissi. Lo spazio. Smontare le cose per vedere come sono fatte dentro (rimontarle, un po' meno). Le storie. I motori. Disegnare. Capire come funziona il mondo.
+
+Il mio cervello, come sempre, voleva tutto insieme. Ma una scuola si sceglie una sola.
+
+***
+
+A ottobre c'è stato il Salone dell'Orientamento, nella palestra grande della città. C'erano tutte le scuole della provincia, ognuna con il suo banchetto, i suoi cartelloni, i suoi depliant lucidi, i professori sorridenti e gli studenti con la felpa della scuola che ti fermavano per raccontarti quanto era bella.
+
+Per un cervello come il mio, era il luna park più grande mai costruito.
+
+Sono entrata e la mia farfalla è impazzita. Di qua un banchetto con un braccio robotico che afferrava le palline. Di là uno con un simulatore di volo. Più avanti una scuola di grafica con le stampe 3D, poi un istituto agrario con una gallina vera (una gallina! in palestra!), poi i licei con le provette colorate e i libri di filosofia.
+
+Ho preso un depliant da ogni banchetto. Tutti. Alla fine ne avevo quarantasette. Mi scivolavano dalle braccia mentre camminavo, e ogni tanto ne cadeva uno, e io mi chinavo a raccoglierlo, e ne cadevano altri due.
+
+Leo mi ha trovata seduta per terra in mezzo alla palestra, circondata da un mare di carta colorata.
+
+— Noemi. Cosa stai facendo?
+
+— Sto scegliendo.
+
+— Hai preso anche quello della scuola di parrucchieri?
+
+— Era carino il depliant.
+
+Leo si è seduto vicino a me. Ha preso un depliant a caso e l'ha guardato.
+
+— Sai qual è il tuo problema? — ha detto. — Che a te piace tutto. E quando ti piace tutto, è come se non ti piacesse niente, perché non riesci a scegliere.
+
+Odio quando Leo ha ragione.
+
+***
+
+Quella sera, sul letto, ho sparpagliato i quarantasette depliant e ho fatto una cosa da ingegnere, come mi ha insegnato il papà: li ho divisi in tre mucchi.
+
+Il mucchio del *no, decisamente no* (dodici depliant, tra cui quello della gallina, con tutto il rispetto per la gallina).
+
+Il mucchio del *boh* (ventotto depliant).
+
+E il mucchio del *forse sì*. Che alla fine conteneva solo tre depliant. Li ho guardati a lungo.
+
+Il primo era di un istituto tecnico, indirizzo **Informatica e Telecomunicazioni**. Sulla copertina c'erano dei ragazzi davanti a uno schermo pieno di codice colorato, e un robottino.
+
+Il secondo era di un istituto tecnico, indirizzo **Meccanica, Meccatronica ed Energia**. Sulla copertina c'era un braccio robotico arancione e una ragazza con gli occhiali di protezione che sorrideva.
+
+Il terzo era di un istituto tecnico, indirizzo **Trasporti e Logistica**. Sulla copertina c'erano una nave, un aereo e un camion, e la scritta: *Muovi il mondo*.
+
+Tre scuole. Tutte e tre mi facevano battere il cuore.
+
+Poi ho aperto i depliant e ho letto l'elenco delle materie.
+
+E in tutti e tre, in mezzo alle parole belle come *robotica*, *programmazione*, *navigazione*, c'era sempre lei. Grande, in grassetto, con tante ore alla settimana.
+
+**Matematica.**
+
+## Informatica: il robottino e la lavagna {ill=informatica}
+
+La prima scuola che sono andata a vedere è stata quella di Informatica. Era un sabato di novembre, c'era l'open day, e con me c'erano la mamma e Leo (che ovviamente ci andava per iscriversi, non per curiosare).
+
+La scuola era grande, moderna, con i corridoi pieni di cartelloni di progetti degli studenti: app, siti, videogiochi, un sistema per annaffiare le piante da solo. Un ragazzo di quarta ci ha fatto da guida. Si chiamava Matteo e aveva i capelli blu.
+
+— Questo è il laboratorio di sistemi, — ha detto, aprendo una porta. — Qui imparate come funzionano le reti, i computer dentro, i server.
+
+Dentro c'erano file di computer e un armadio pieno di lucine verdi che lampeggiavano. Sembrava l'astronave di Capitan Turbo.
+
+— E questo, — ha continuato Matteo, — è il laboratorio di robotica. Volete provare?
+
+***
+
+C'erano dei piccoli robot con le ruote, tipo delle macchinine, collegati ai computer. Sul monitor c'era un programma con dei blocchi colorati da trascinare, come i mattoncini. *Vai avanti di 10. Gira a destra. Se vedi un ostacolo, fermati.*
+
+Mi sono seduta davanti al computer e il mondo è scomparso.
+
+Iperfocus. Lo conoscete ormai.
+
+In dieci minuti avevo programmato il robottino per fare un percorso a forma di stella. In venti, gli avevo fatto evitare gli ostacoli. In trenta, lo avevo programmato per fare un balletto, girando su sé stesso e accendendo le lucine a tempo.
+
+Quando ho alzato la testa, intorno a me c'era un capannello di gente. Matteo, due prof, altri ragazzi di terza media con i loro genitori.
+
+— Ma l'hai già fatto altre volte? — mi ha chiesto una prof con gli occhiali rossi.
+
+— No, è la prima volta.
+
+— Hai un talento, sai? Hai capito la logica subito. Hai pensato al problema in un modo che non mi aspettavo.
+
+Io ero felicissima. Mi sentivo leggera come un palloncino.
+
+***
+
+Poi siamo andati nell'aula magna per la presentazione. Il preside ha spiegato come funzionava la scuola, i laboratori, gli stage nelle aziende. E poi ha mostrato una slide con il quadro orario.
+
+*Matematica: 4 ore a settimana nel biennio.*
+*Al terzo anno si aggiunge "Complementi di matematica".*
+
+— L'informatica, — ha detto il preside, — è fatta di logica e di matematica. Gli algoritmi sono matematica. Chi ha difficoltà con la matematica deve sapere che qui dovrà lavorarci molto.
+
+Il palloncino si è sgonfiato. *Pfffff.*
+
+Io con la matematica avevo un rapporto complicato. Anzi, non era un rapporto. Era una guerra. Una guerra che durava da quando avevo sei anni e mezzo e la tabellina del sette mi era passata davanti come un treno, e io guardavo dall'altra parte.
+
+Non era che non capissi. Quando la prof spiegava un problema, spesso capivo il ragionamento prima degli altri. Vedevo la soluzione, come una luce in fondo a un tunnel. Ma poi dovevo fare i calcoli, i passaggi, le frazioni, le equazioni con tutti i segni giusti, e lì inciampavo. Dimenticavo un meno. Saltavo un passaggio. Sbagliavo sette per otto (cinquantasei, mangio un biscotto, lo so, ma sotto pressione il biscotto scappa).
+
+E poi c'erano i buchi. I buchi nel formaggio. Le cose che non avevo mai imparato davvero, alle elementari, mentre la farfalla volava. Le frazioni, per esempio. Le frazioni erano un buco enorme. Un cratere.
+
+***
+
+All'uscita, Leo era raggiante.
+
+— Hai visto il laboratorio di robotica? Hai visto i server? Ci vengo di sicuro. E tu? Hai fatto un figurone con il robottino!
+
+— Sì, — ho detto. — Ma hai sentito il preside? Quattro ore di matematica.
+
+— E allora? Ti aiuto io.
+
+— Leo, tu sei bravo in matematica. Per te è facile. Per me è come scalare una montagna in infradito.
+
+La mamma, in macchina, non ha detto niente per un po'. Poi ha detto:
+
+— Ti ho vista con quel robot, Noe. Eri felice. Non ti vedevo così a scuola da tanto tempo.
+
+— Lo so.
+
+— E allora?
+
+— E allora non basta essere felici, mamma. Bisogna anche essere capaci.
+
+Quella frase mi è uscita dalla bocca e mi ha fatto male, come quando ti mordi la lingua. Perché non sapevo da dove veniva. O forse sì. Veniva da tutte le volte che qualcuno mi aveva detto *può ma non si applica*, *è troppo per te*, *non ce la fai*. Era una frase che non era mia. Ma a forza di sentirla, era diventata un po' mia.
+
+## Meccatronica: l'odore dell'officina {ill=meccatronica}
+
+La seconda scuola l'ho visitata con il papà.
+
+Il papà, come sapete, fa l'ingegnere. Quando ha visto il depliant di Meccatronica, gli si sono illuminati gli occhi dietro gli occhiali, ma ha fatto finta di niente. Credo che non volesse influenzarmi. Però la mattina dell'open day si era vestito come per un matrimonio.
+
+L'istituto era vecchio, con i muri di mattoni rossi e un cortile enorme. Ma dentro c'erano dei laboratori che sembravano usciti da un film di fantascienza.
+
+Appena siamo entrati nell'officina, ho sentito un odore. Odore di metallo, di olio, di trucioli, di macchine calde.
+
+E mi sono fermata.
+
+Perché quell'odore lo conoscevo. Era l'odore delle foto del nonno Gino. Cioè, le foto non hanno odore, ovviamente. Ma la nonna Pina mi aveva raccontato tante volte dell'officina del nonno, di come tornava a casa con le mani nere di grasso e quell'odore addosso, e di come lei lo sgridava perché si sedeva sul divano buono con la tuta da lavoro. Io quell'odore me l'ero immaginato così tante volte che, quando l'ho sentito davvero, l'ho riconosciuto.
+
+— Tutto bene, Noe? — ha chiesto il papà.
+
+— Sì. È solo che... qui c'è il nonno.
+
+Il papà mi ha guardata, e per un attimo ha avuto gli occhi lucidi.
+
+***
+
+Ci ha accolti una ragazza di quinta. Si chiamava Asia, aveva i capelli rasati da un lato, gli occhiali di protezione sulla testa e la tuta blu della scuola con il nome ricamato. Era l'unica ragazza della sua classe.
+
+— Benvenuti in meccatronica! — ha detto. — Meccatronica vuol dire meccanica più elettronica più informatica. Cioè: costruiamo le macchine, gli diamo i muscoli con i motori e il cervello con i programmi.
+
+Ci ha portati davanti a un braccio robotico arancione, alto più di me. Ha premuto un pulsante sul tablet e il braccio si è mosso. Ha preso un pezzo di metallo da un nastro trasportatore, l'ha girato, l'ha messo in una macchina che l'ha forato, poi l'ha ripreso e l'ha appoggiato in una scatola. Tutto da solo. Preciso, elegante, come un ballerino.
+
+— L'abbiamo programmato noi, — ha detto Asia. — Io e i miei compagni. È il nostro progetto per l'esame.
+
+Io guardavo il braccio come si guarda un drago. Con la bocca aperta.
+
+***
+
+Poi ci hanno fatto vedere il laboratorio di disegno tecnico, dove si progettano i pezzi al computer, in 3D, girandoli da tutte le parti. E lì è successa una cosa.
+
+Il prof di disegno ha dato a ogni ragazzo di terza media un foglio con un pezzo meccanico disegnato in prospettiva, e ha chiesto: *come sarebbe visto dall'alto? Disegnatelo.*
+
+Per gli altri era difficilissimo. Li vedevo girare il foglio, strizzare gli occhi, cancellare.
+
+Per me no. Io il pezzo lo vedevo nella testa. Lo giravo come se lo tenessi in mano. Lo guardavo dall'alto, dal basso, di lato. È una cosa che faccio da sempre, con i fumetti: immagino le scene da tutte le angolazioni prima di disegnarle.
+
+Ho disegnato la vista dall'alto in due minuti. Poi, visto che avevo tempo, anche quella di lato e quella da sotto.
+
+Il prof si è chinato sul mio foglio. Ha alzato le sopracciglia.
+
+— Chi ti ha insegnato le proiezioni ortogonali?
+
+— Le cosa?
+
+Ha riso.
+
+— Hai una visione spaziale fuori dal comune, ragazzina. Molti miei studenti di terza ci mettono mesi a fare questo.
+
+***
+
+Poi, come nella scuola di informatica, è arrivata la presentazione. E il quadro orario.
+
+*Matematica: 4 ore. Fisica. Scienze e tecnologie applicate. Tecnologie e tecniche di rappresentazione grafica. Al triennio: Meccanica, macchine ed energia. Sistemi e automazione. Complementi di matematica.*
+
+— La meccanica, — ha detto la prof di matematica dell'istituto, una signora gentile con la voce bassa, — si fonda sulla matematica e sulla fisica. Calcoliamo forze, velocità, resistenze. Servono le basi: frazioni, equazioni, proporzioni, un po' di trigonometria.
+
+Frazioni. Il cratere.
+
+Sul pullman del ritorno (cioè, in macchina con il papà, ma nella mia testa era un pullman, lungo e pieno di pensieri), sono rimasta zitta. Il papà mi guardava ogni tanto dallo specchietto.
+
+— Ti è piaciuta?
+
+— Tantissimo.
+
+— Ma?
+
+— Ma la matematica, papà. Hai sentito? Le frazioni. Le equazioni. Io non le so fare. E tu lo sai, ci abbiamo provato mille volte.
+
+Il papà ha stretto il volante. Mi ricordavo bene le serate di quando ero piccola, io e lui con le mani nei capelli, *devi scrivere tutti i passaggi!*, *ma il risultato è giusto!*. Credo che se le ricordasse anche lui.
+
+— Ci abbiamo provato nel modo sbagliato, — ha detto alla fine. — Nel mio modo. Non nel tuo.
+
+— E qual è il mio modo?
+
+Il papà non ha risposto. Ma ho visto che ci stava pensando. Con la faccia da ingegnere davanti a un ponte che non sta in piedi.
+
+## Trasporti e Logistica: il ponte di comando {ill=simulatore}
+
+La terza scuola, Trasporti e Logistica, era la più lontana: un'ora di treno. Ci sono andata con la mamma e con Samuele, che anche lui era indeciso su tutto e aveva bisogno di compagnia.
+
+Quella scuola era stranissima e bellissima. Nel cortile c'era un vero aereo, un piccolo aereo da turismo appoggiato per terra, su cui gli studenti facevano le esercitazioni. E dentro c'erano i simulatori.
+
+Il simulatore di volo, con la cabina di pilotaggio vera e gli schermi tutto intorno. E il simulatore di navigazione: una stanza intera trasformata nel ponte di comando di una nave, con il timone, i radar, le carte nautiche e, al posto delle finestre, degli schermi giganteschi che mostravano il mare.
+
+— Chi vuole provare a portare una nave in porto? — ha chiesto l'istruttore, un signore con la divisa blu e i baffi bianchi, che sembrava un capitano vero (e lo era stato, ho scoperto dopo).
+
+La mia mano si è alzata prima che il cervello lo decidesse. Come sempre.
+
+***
+
+Mi sono messa al timone. Sugli schermi c'era il mare al tramonto, arancione e viola, e in fondo le luci di un porto. Intorno alla mia nave c'erano altre barche, una boa, un traghetto che usciva dal porto.
+
+— Devi entrare in porto senza toccare niente, — ha detto il capitano. — Attenta al traghetto. E al vento, che ti spinge a sinistra.
+
+E sapete cosa? Il mio cervello turbo, quello che vede tutto insieme, lì era perfetto.
+
+Vedevo il traghetto. Vedevo la boa. Vedevo il radar, che lampeggiava. Vedevo il vento, nell'indicatore in alto. Vedevo un gabbiano sullo schermo, che non serviva a niente, ma lo vedevo lo stesso. Tenevo d'occhio dieci cose contemporaneamente, senza fatica. Era come la gita col pullman rotto: quando c'è il caos, io sono a casa.
+
+Ho girato il timone. Ho rallentato. Ho aspettato che il traghetto passasse. Ho corretto per il vento. E ho portato la nave dentro il porto, dritta dritta, fino alla banchina.
+
+Silenzio. Poi Samuele ha cominciato ad applaudire, e dietro di lui tutti gli altri.
+
+Il capitano si è lisciato i baffi.
+
+— Signorina, — ha detto. — In trent'anni di mare ho visto marinai esperti fare peggio. Lei ha quello che noi chiamiamo *occhio da ponte*. Vede tutto quello che succede intorno.
+
+Io ho sorriso. Pensavo al signor Ottavio della fattoria, tanti anni prima, e all'agnellino Pepe. *Signorina, lei ha gli occhi di un falco.*
+
+***
+
+Poi, ovviamente, è arrivata la presentazione.
+
+— La conduzione del mezzo navale e aereo, — ha spiegato il capitano, — richiede di calcolare rotte, distanze, velocità, consumi. Si usano la trigonometria, il calcolo, la fisica. In plancia c'è l'elettronica che aiuta, certo. Ma il comandante deve saper fare i calcoli anche se l'elettronica si spegne.
+
+Ecco. Di nuovo.
+
+Sul treno del ritorno, guardavo fuori dal finestrino. Samuele dormiva con il cappuccio della felpa tirato fin sul naso. La mamma leggeva i depliant.
+
+Io facevo la lista nella testa.
+
+Informatica: mi piace tantissimo. Matematica.
+Meccatronica: mi piace tantissimo. C'è il nonno. Matematica.
+Trasporti e Logistica: mi piace tantissimo. Ho l'occhio da ponte. Matematica.
+
+Tre porte bellissime. E davanti a ognuna, lo stesso guardiano. Grosso, severo, con le braccia incrociate. Il guardiano Matematica.
+
+— Mamma, — ho detto piano. — Secondo te ce la posso fare?
+
+La mamma ha chiuso il depliant.
+
+— Secondo me la domanda è sbagliata, Noe.
+
+— Cioè?
+
+— La domanda non è *ce la posso fare?*. La domanda è *cosa mi serve per farcela?*. Sono due domande diverse. La prima ha solo due risposte, sì o no. La seconda ne ha tantissime.
+
+Ci ho pensato fino a casa. Ma quella sera, nella buca delle lettere, c'era una busta della scuola. E dentro c'era una risposta che nessuno di noi si aspettava.
+
+## Il consiglio orientativo {ill=lettera}
+
+Il consiglio orientativo è un foglio. Un foglio solo. Lo scrivono i professori delle medie, tutti insieme, e dice quale scuola superiore secondo loro è più adatta a te.
+
+Non è obbligatorio seguirlo. Questo lo sapevo. Lo sapevano tutti. Però, quando arriva, pesa come un mattone.
+
+Il mio diceva così:
+
+*Il Consiglio di Classe, considerate le difficoltà di attenzione e di organizzazione dello studio, le lacune persistenti nell'area logico-matematica e i risultati non sempre adeguati alle potenzialità, consiglia un percorso di Istruzione e Formazione Professionale di durata triennale, con conseguimento di qualifica professionale, ad esempio nel settore dei servizi di vendita o del benessere (estetica).*
+
+L'ho letto tre volte. Poi l'ho passato alla mamma.
+
+***
+
+Voglio essere chiara su una cosa, prima di andare avanti. Non c'è niente di sbagliato nel fare l'addetta alle vendite o l'estetista. Niente. Sono lavori veri, importanti, difficili. Ci vogliono pazienza, precisione, capacità di stare con le persone. Conosco ragazze che hanno scelto quei corsi perché li sognavano, e sono felicissime. La mamma di Camilla fa l'estetista e ha un centro tutto suo, con tre dipendenti, e quando ne parla le brillano gli occhi.
+
+Il problema non erano quelle scuole.
+
+Il problema era il *perché* me le avevano consigliate.
+
+Non me le avevano consigliate perché amavo vendere o fare le unghie. Io non ne avevo mai parlato. Nessuno mi aveva chiesto cosa mi piaceva. Me le avevano consigliate perché erano più corte e avevano meno matematica. Perché pensavano che fossero *più facili*. Perché, in fondo, pensavano che io non ce l'avrei fatta in un'altra scuola.
+
+Non mi avevano consigliato una strada. Mi avevano consigliato di evitarne tante altre.
+
+***
+
+La mamma ha letto il foglio. Ha stretto le labbra in quel modo che le avevo visto fare una volta sola, tanti anni prima, quando Giada non mi aveva invitata alla festa.
+
+— Non va bene, — ha detto.
+
+— Mamma, forse hanno ragione. Io in matematica ho sei. A volte cinque. Le frazioni non le so. Forse è meglio una scuola più semplice.
+
+La mamma si è girata verso di me sul divano. Mi ha preso le mani.
+
+— Noemi. Ti ricordi il signor Ottavio? Il capitano con i baffi? Il prof di disegno con le proiezioni? La prof con gli occhiali rossi e il robottino?
+
+— Sì.
+
+— Tutti e quattro, in un'ora di tempo, hanno visto in te una cosa speciale. Gente che non ti conosceva. E i tuoi professori, che ti conoscono da tre anni, vedono solo le frazioni?
+
+— Non è colpa loro. Vedono i voti.
+
+— Appunto. Vedono i voti. Non vedono te.
+
+***
+
+Quel weekend, per correttezza (la mamma dice che bisogna sempre guardare le cose prima di dire di no), siamo andate a vedere anche il centro di formazione professionale. L'open day dei corsi triennali.
+
+Ed è stato strano. Perché il posto era bello. I laboratori di estetica erano luminosissimi, con le poltrone bianche e le luci tonde. C'era un negozio-scuola dove gli studenti imparavano a sistemare la merce, a usare la cassa, a parlare con i clienti. Le prof erano gentili, gli studenti sorridevano.
+
+Una ragazza di seconda, Giorgia, mi ha fatto vedere come si fa una manicure. Era bravissima. Concentratissima. Mi ha raccontato che anche lei aveva l'ADHD, e che alle medie andava malissimo, e che qui finalmente aveva trovato il suo posto, perché si impara facendo, con le mani, e non si sta seduti sei ore.
+
+— Io qui sono rinata, — mi ha detto. — Davvero.
+
+L'ho guardata, e ho pensato: *che bello. Per lei questa è la porta giusta.*
+
+E poi ho pensato un'altra cosa, piccola ma chiarissima, come una lucina in fondo al tunnel:
+
+*Ma per me no.*
+
+Non perché fosse una scuola di serie B. Ma perché, mentre Giorgia mi parlava di unghie, la mia farfalla era volata via, fuori dalla finestra, verso il cortile della scuola accanto, dove c'era un camion con il rimorchio aperto e dei ragazzi che smontavano un motore.
+
+Il mio cuore era là. Non qui.
+
+***
+
+Quella sera ho scritto nel quaderno viola:
+
+> COSE CHE HO CAPITO OGGI:
+> 1. Non esistono scuole facili e scuole difficili. Esistono scuole giuste e scuole sbagliate per una persona.
+> 2. La scuola di Giorgia è giusta per Giorgia. Non è giusta per me.
+> 3. Se scelgo una scuola solo per scappare dalla matematica, scappo anche da tutto quello che amo.
+> 4. Però la matematica resta. E io continuo a non sapere le frazioni.
+> 5. HELP.
+
+## Di nuovo i test {ill=test}
+
+A novembre è arrivato un altro appuntamento sul calendario della cucina, cerchiato in rosso: la *rivalutazione*.
+
+Funziona così: quando passi dalle medie alle superiori, la tua certificazione va aggiornata. Gli specialisti devono rifare i test, per vedere come sei cresciuta, cosa è cambiato, quali aiuti ti servono ancora. Così la scuola nuova sa chi sta arrivando.
+
+Io non ero contenta. Per niente.
+
+— Ancora test? — ho detto alla mamma. — Li ho fatti in terza elementare. So già cosa ho. Ho l'ADHD. Fine.
+
+— Sono passati cinque anni, Noe. Sei cambiata tantissimo. La dottoressa Greta vuole vedere la Noemi di adesso.
+
+— E se la Noemi di adesso è peggio?
+
+La mamma mi ha guardata strano.
+
+— Peggio in che senso?
+
+Non ho risposto. Ma dentro di me avevo una paura precisa, che non avevo mai detto a nessuno. La paura che i test dicessero che, oltre all'ADHD, c'era un'altra cosa. Che dicessero che ero *poco intelligente*. Che quel consiglio orientativo aveva ragione. Che le frazioni non le sapevo perché il mio cervello non ce la faceva, punto.
+
+Una paura che si chiamava *stupida certificata*.
+
+***
+
+I test sono durati tre mattine. La dottoressa Greta, sempre con le scarpe gialle (sono sicura che ne ha un armadio pieno), mi ha accolta con un abbraccio.
+
+— Guarda chi c'è! La ragazza dei fumetti! Ho visto il tuo Capitan Turbo in biblioteca, sai? Bellissimo.
+
+Mi ha fatto sedere al tavolino. Non era più quello basso con le sedie colorate di quando ero piccola. Era un tavolo normale, da grandi. E i test erano diversi.
+
+Alcuni erano dei rompicapo con dei cubetti bianchi e rossi: la dottoressa mi mostrava un disegno e io dovevo ricostruirlo con i cubetti. Quelli li ho fatti velocissimi, come quando giro i pezzi meccanici nella testa.
+
+Altri erano delle serie di figure: c'era una sequenza di disegni con una regola nascosta, e io dovevo capire quale figura veniva dopo. Quelli mi piacevano tantissimo. Erano come dei gialli, dei misteri da risolvere. A volte vedevo la regola prima ancora di guardare tutte le figure, e la dottoressa mi chiedeva *come hai fatto?*, e io dicevo *boh, l'ho vista*.
+
+Poi c'erano le domande di parole. *Cosa vuol dire "coraggio"? In che cosa si somigliano una poesia e una statua?* Lì ho parlato tantissimo. Forse troppo. La dottoressa scriveva veloce veloce, e a un certo punto ha dovuto girare il foglio.
+
+***
+
+Ma c'erano anche i test difficili. Quelli che conoscevo.
+
+Ripetere sequenze di numeri al contrario. *Sette, due, nove, quattro.* Al contrario: *quattro, nove...* e poi la sequenza mi scivolava via dalla testa come sabbia tra le dita.
+
+Fare dei calcoli a mente, veloci, con il cronometro.
+
+Cercare dei simboli in delle righe lunghissime e barrarli, il più in fretta possibile, senza sbagliare. Dopo un minuto la mia farfalla era già partita, e io barravo i simboli sbagliati, o saltavo una riga intera.
+
+Alla fine della terza mattina ero stanchissima. Come dopo una corsa.
+
+— Allora? — ho chiesto alla dottoressa, mentre mi rimettevo il giubbotto. — Sono stupida?
+
+Lei ha smesso di sistemare i fogli. Mi ha guardata con un'espressione che non le avevo mai visto. Non era preoccupata. Era quasi divertita. E un po' commossa.
+
+— Noemi, — ha detto. — Ci vediamo tra due settimane, con mamma e papà. Ho una cosa da raccontarvi. Ma ti posso dire già adesso che *stupida* è proprio l'ultima parola che userei.
+
+Non sono riuscita a dormire per due settimane.
+
+## Centoventinove {ill=numero}
+
+Il giorno della restituzione eravamo tutti e tre nello studio della dottoressa Greta. Come quel giorno di tanti anni prima, quando mi aveva disegnato il razzo con i freni del monopattino. Solo che adesso io ero alta quasi come la mamma, e mi sedevo su una sedia normale.
+
+La dottoressa aveva davanti un fascicolo spesso. Lo ha aperto, ha guardato i miei genitori, poi me.
+
+— Allora. I test confermano l'ADHD. Su questo nessuna sorpresa. L'attenzione, la memoria di lavoro, la velocità con cui elabori le informazioni sotto pressione: sono ancora le tue aree più faticose. Lo sapevamo.
+
+Ha girato una pagina.
+
+— Ma c'è un'altra cosa. Una cosa che a otto anni non si vedeva bene, perché l'ADHD la copriva come una nuvola copre il sole.
+
+Il papà si è sporto in avanti sulla sedia.
+
+— Il quoziente intellettivo totale di Noemi è centoventinove.
+
+***
+
+Nessuno ha detto niente. Io ho guardato la mamma. La mamma ha guardato il papà. Il papà ha guardato la dottoressa.
+
+— Centoventinove, — ha ripetuto il papà. — Cioè...
+
+— Cioè molto, molto sopra la media, — ha detto la dottoressa. — La media è cento. Centoventinove è un punteggio che raggiungono, più o meno, tre ragazzi su cento. Ma il numero totale, nel caso di Noemi, racconta solo metà della storia.
+
+Ha preso un foglio e ha disegnato un grafico. Delle colonne, alcune altissime, altre basse.
+
+— Vedete? Questo è il ragionamento con le parole: altissimo. Questo è il ragionamento visivo e spaziale, la capacità di vedere le forme, girarle, capire le regole nascoste: altissimo, ancora di più. Queste due colonne, da sole, sono nella zona della plusdotazione piena.
+
+Poi ha indicato le colonne basse.
+
+— Queste invece sono la memoria di lavoro e la velocità di elaborazione. Sono più basse. Non sono un problema di intelligenza: sono proprio le aree dove l'ADHD fa più fatica. E siccome il numero totale è una media di tutto, queste colonne basse tirano giù il totale. Senza l'ADHD, probabilmente il numero sarebbe ancora più alto.
+
+Ha appoggiato la penna.
+
+— Noemi è quella che noi chiamiamo una ragazza *plusdotata con ADHD*. A volte si dice *doppia eccezionalità*. Due cose speciali nello stesso cervello: un'intelligenza molto alta e un'attenzione che fa fatica. Che a volte si aiutano. E a volte si nascondono a vicenda.
+
+***
+
+Io sono rimasta immobile. Il che, per me, è un evento rarissimo.
+
+Plusdotata. Io.
+
+Io, quella delle nuvolette sul cartellone. Quella di *può ma non si applica*. Quella del cinque in storia dopo tre giorni di studio. Quella della tabellina del sette. Quella del consiglio orientativo con la scuola *più facile*.
+
+Plusdotata.
+
+E poi, invece della gioia, è arrivata un'altra cosa. Una cosa calda e rossa che saliva dalla pancia.
+
+Rabbia.
+
+— Allora perché? — ho detto, e la mia voce era più forte di quanto volessi. — Se sono così intelligente, perché ho sei in matematica? Perché non so le frazioni? Perché i prof mi mandano in una scuola di tre anni? Perché per tutta la vita mi hanno trattata da stupida, se non lo sono?
+
+La mamma ha allungato una mano verso di me. Io l'ho scansata. Non ero arrabbiata con lei. Ero arrabbiata con tutto.
+
+***
+
+La dottoressa Greta non si è spaventata. Non si spaventa mai.
+
+— Hai ragione a essere arrabbiata, — ha detto. — È una reazione normalissima. Ti spiego perché succede.
+
+Ha disegnato di nuovo. Questa volta un iceberg.
+
+— Quando un ragazzo ha la plusdotazione e l'ADHD insieme, succede una cosa strana. La plusdotazione aiuta a compensare l'ADHD: con la tua intelligenza riesci a cavartela anche quando ti perdi metà della lezione. Arrivi alla risposta per intuizione, salti i passaggi, capisci al volo. Così l'ADHD si vede meno.
+
+Ha indicato la punta dell'iceberg.
+
+— Ma l'ADHD, a sua volta, nasconde la plusdotazione. Perché i tuoi risultati a scuola non rispecchiano quanto capisci davvero. Ti distrai, perdi i pezzi, fai errori di calcolo, dimentichi i compiti. E così gli insegnanti vedono una ragazza *nella media*, o *un po' sotto*. Vedono la punta dell'iceberg. Non vedono tutto il resto, sott'acqua.
+
+— Quindi nessuno se n'è accorto perché le due cose si nascondevano a vicenda?
+
+— Esatto. Succede tantissimo. Molti ragazzi come te vengono scoperti tardi. Alcuni non vengono scoperti mai.
+
+***
+
+Poi è successa una cosa che non dimenticherò.
+
+Il papà, il mio papà ingegnere con le camicie stirate, si è tolto gli occhiali. E si è messo a piangere. In silenzio, con le spalle che tremavano.
+
+— Papà?
+
+— Scusa, — ha detto, asciugandosi gli occhi con il dorso della mano. — Scusa, Noe. È che... io ti dicevo che dovevi scrivere tutti i passaggi. Mi arrabbiavo perché arrivavi al risultato senza sapere come. E tu ci arrivavi davvero. Ci arrivavi perché vedevi la soluzione. E io pensavo che stessi tirando a indovinare.
+
+Si è rimesso gli occhiali.
+
+— Ti ho sempre detto che eri come me. Non è vero. Sei molto più di me.
+
+La rabbia si è sciolta. Tutta insieme, come un ghiacciolo dimenticato al sole. Mi sono alzata e ho abbracciato il papà, e poi è arrivata anche la mamma, e siamo rimasti lì, tutti e tre abbracciati, nello studio della dottoressa Greta, che faceva finta di sistemare dei fogli sulla scrivania e intanto si soffiava il naso.
+
+***
+
+Prima di andare via, la dottoressa ci ha detto un'ultima cosa.
+
+— Una diagnosi di plusdotazione non è una medaglia, — ha detto. — E non risolve niente da sola. Le lacune in matematica ci sono ancora. L'ADHD c'è ancora. Ma adesso sappiamo una cosa importante: che il problema di Noemi non è *capire*. Il problema è *arrivare* a quello che capisce. E questo cambia tutto. Cambia il tipo di aiuto. E cambia il tipo di scuola che si può immaginare.
+
+Poi si è girata verso di me.
+
+— E anche per la plusdotazione la scuola può fare un piano personalizzato, come il PDP. Esiste una nota del Ministero apposta, per gli studenti ad alto potenziale. Nella relazione lo scrivo chiaro. Così la scuola nuova saprà chi sta arrivando. Tutta intera.
+
+Quella sera, nel quaderno viola, ho scritto un numero solo. Grande, a tutta pagina.
+
+> 129
+
+E sotto, piccolo:
+
+> (e un problema di matematica)
+
+## Il nemico chiamato matematica {ill=robot}
+
+Sapere di essere plusdotata è stato bellissimo per circa tre giorni.
+
+Il quarto giorno c'era la verifica di matematica. Sulle frazioni.
+
+Ho preso cinque e mezzo.
+
+***
+
+Ecco la cosa che nessuno ti dice, quando scopri di avere un quoziente intellettivo alto: che il giorno dopo le frazioni sono ancora lì. Uguali. Antipatiche. Con i loro numeratori e denominatori che si mescolano nella mia testa come i calzini in lavatrice.
+
+La diagnosi non aveva riempito i buchi nel formaggio. Aveva solo spiegato perché c'erano.
+
+E la cosa peggiore era che adesso, quando sbagliavo, mi sentivo ancora più in colpa. Prima pensavo: *sono negata, non posso farci niente*. Adesso pensavo: *sono plusdotata, quindi dovrei saperlo fare. Se non ci riesco, è colpa mia.*
+
+L'ho detto a Samuele, al Club dei Cervelli Turbo.
+
+— È peggio di prima, — ho detto. — Prima almeno avevo una scusa.
+
+Samuele ha fatto la sua risata da clacson.
+
+— Non era una scusa prima e non è una colpa adesso. Hai dei buchi. I buchi si riempiono. Fine.
+
+— Facile a dirsi.
+
+— Mai detto che fosse facile. Ho detto che si riempiono.
+
+Kevin, che fino a quel momento stava disegnando un ragno sul quaderno di Samuele, ha alzato la testa.
+
+— Mio cugino è plusdotato, — ha detto. — Ha lo stesso problema. Dice che il suo cervello è un grattacielo costruito senza alcuni piani in basso. In alto c'è il panorama. Ma ogni tanto devi scendere a costruire il pezzo che manca, se no il grattacielo traballa.
+
+Lo abbiamo guardato tutti e due. Kevin, ve l'ho già detto, a volte dice cose da filosofo.
+
+***
+
+Quella sera il papà è tornato dal lavoro con una scatola sotto il braccio. Una scatola di cartone, con dentro dei cavi colorati, una piccola scheda elettronica verde, due motorini, quattro ruote e un sensore che sembrava una faccina con due occhi tondi.
+
+— Cos'è?
+
+— È un kit per costruire un robottino, — ha detto il papà. — Ci ho pensato per giorni, da quando la dottoressa ha detto che il tuo problema non è capire, ma arrivare. Ho capito una cosa: io ti ho sempre spiegato la matematica partendo dalle regole. Prima la regola, poi l'esercizio. Come si fa con me. Ma tu funzioni al contrario. Tu prima vedi il problema, poi capisci la regola. E allora proviamo al contrario.
+
+Abbiamo sgombrato il tavolo della cucina. Abbiamo cominciato a montare il robot.
+
+E dopo mezz'ora, senza che me ne accorgessi, stavo facendo matematica.
+
+***
+
+Il robot aveva delle ruote. Per farlo andare avanti di un metro, dovevo sapere quanti giri dovevano fare le ruote. E per saperlo dovevo misurare la circonferenza della ruota. E per misurare la circonferenza c'era pi greco, tre virgola quattordici, che avevo sempre trovato una cosa inutile e invece improvvisamente era la chiave di tutto.
+
+Poi il papà mi ha chiesto di far girare il robot di un quarto di giro. Un quarto. *Un quarto*. Una frazione! E se volevo che girasse di tre quarti? E di mezzo? E di due terzi?
+
+Il robot girava sul tavolo, e io vedevo le frazioni. Non scritte sul quaderno, con i numeri sopra e sotto la riga. Le vedevo muoversi. Un quarto era il robot che guardava la finestra. Due quarti era il robot che guardava il frigorifero, che era la stessa cosa di un mezzo. Lo vedevo. Era ovvio. Perché nessuno me l'aveva mai fatto vedere così?
+
+— Papà, — ho detto, con il robot in mano. — Due quarti è uguale a un mezzo.
+
+— Sì.
+
+— Ma è *ovvio*!
+
+— Sì.
+
+— E perché a scuola sembrava così difficile?
+
+Il papà si è tolto gli occhiali e li ha puliti sulla maglia, come fa la prof di matematica quando si arrabbia. Ma lui non era arrabbiato. Sorrideva.
+
+— Perché a scuola te le facevano vedere ferme. E il tuo cervello, Noe, capisce le cose che si muovono.
+
+***
+
+Non è stato tutto magico, ovviamente. Il robottino non ha risolto in una sera otto anni di buchi. Le equazioni restavano un incubo. I calcoli a mano li sbagliavo ancora, perché la mia farfalla volava via a metà e saltavo un segno. La velocità restava un problema: capivo, ma ci mettevo troppo a scrivere i passaggi, e nelle verifiche il tempo finiva sempre prima di me.
+
+Però avevo scoperto una cosa enorme. Che la matematica non era un muro. Era una lingua. E io quella lingua potevo impararla, se qualcuno me la parlava nel modo giusto.
+
+Con la mamma e il papà abbiamo fatto un piano. Un piano da ingegneri, scritto sul manuale giallo delle cose belle (che ormai era diventato anche il manuale delle cose da fare).
+
+> PIANO "GRATTACIELO" (per costruire i piani che mancano):
+> 1. Due volte a settimana, matematica con il papà e il robot. Prima il problema, poi la regola.
+> 2. Una volta a settimana, ripetizioni con Giulia (la sorella di Samuele, che fa ingegneria all'università e ha anche lei l'ADHD, quindi capisce).
+> 3. In estate, prima delle superiori, un corso di recupero per sistemare le basi: frazioni, equazioni, proporzioni. Un buco alla volta.
+> 4. Alle superiori, nel PDP: formulari, calcolatrice quando serve, più tempo nelle verifiche, verifiche programmate, possibilità di recuperare all'orale.
+> 5. Non vergognarsi di chiedere. Mai.
+> 6. Ricordarsi che un cinque e mezzo in frazioni non cancella un centoventinove. E un centoventinove non cancella il bisogno di studiare le frazioni.
+
+L'ultimo punto l'ho scritto io. Il papà l'ha letto e ha detto che era la frase più intelligente di tutto il piano.
+
+## Le domande giuste {ill=domande}
+
+A dicembre c'erano gli ultimi open day. E io ho deciso di rifarli tutti e tre. Ma questa volta in un modo diverso.
+
+La prima volta ero andata a guardare. Avevo guardato i laboratori, i robot, i simulatori, e avevo ascoltato il preside parlare delle ore di matematica, e mi ero spaventata.
+
+Questa volta sarei andata a fare domande.
+
+Mi ero ricordata della frase della mamma sul treno: *la domanda non è "ce la posso fare?", ma "cosa mi serve per farcela?"*. Così, sul quaderno viola, ho scritto una lista. La lista delle domande giuste.
+
+> DOMANDE DA FARE A OGNI SCUOLA:
+> 1. C'è un professore che si occupa degli studenti con ADHD, DSA, plusdotazione? (Si chiama referente per l'inclusione, me l'ha detto la dottoressa Greta.)
+> 2. Come funziona il PDP qui? Lo rispettano davvero tutti i prof?
+> 3. C'è uno sportello di matematica? Corsi di recupero? Tutor?
+> 4. Nei primi due anni, le materie sono uguali in tutti gli indirizzi? Si può cambiare idea?
+> 5. Ci sono studenti con l'ADHD che ce l'hanno fatta? Posso parlare con uno di loro?
+> 6. Quanta pratica c'è? Quanti laboratori? Si impara anche facendo?
+> 7. (Domanda segreta, da fare a me stessa:) In quale scuola la mia farfalla resta ferma da sola, senza che io debba tenerla?
+
+***
+
+All'istituto di Informatica, la referente per l'inclusione era la prof con gli occhiali rossi, quella del robottino. Si ricordava di me.
+
+— La ragazza del balletto dei robot! — ha detto. — Speravo che tornassi.
+
+Le ho fatto le mie domande, una dopo l'altra, leggendo dal quaderno. Lei ha risposto a tutte. Mi ha spiegato che nella loro scuola c'erano quasi trenta studenti con un PDP, che c'era uno sportello di matematica il martedì pomeriggio, che nel biennio le materie erano le stesse per tutti gli indirizzi tecnologici, e che chi aveva un profilo come il mio spesso andava benissimo nelle materie di indirizzo e faticava nelle materie di base.
+
+— La matematica la dovrai lavorare, — ha detto. — Non ti racconto bugie. Ma non sarai sola. E un ragazzo che ragiona come te, in programmazione, vale oro.
+
+All'istituto di Trasporti e Logistica, il capitano con i baffi mi ha presentato un ragazzo di quarta con l'ADHD, Davide, che voleva fare il pilota. Mi ha detto che le prime due superiori erano state durissime, che aveva avuto il debito in matematica in prima, e che poi, quando la matematica era diventata rotte e calcoli di volo, cose vere, aveva cominciato a capirla.
+
+— Quando la matematica serve a qualcosa che ti piace, — mi ha detto, — il cervello la prende in un altro modo.
+
+***
+
+E poi sono tornata a Meccatronica.
+
+La referente per l'inclusione era la prof di matematica con la voce bassa. Quella che al primo open day aveva parlato di frazioni ed equazioni e mi aveva fatto venire il mal di pancia.
+
+Mi ha ascoltata leggere le mie domande, e alla fine ha sorriso.
+
+— Sai che nessun ragazzo di terza media mi ha mai fatto queste domande? Di solito le fanno i genitori. Tu hai già capito la cosa più importante: che la scuola giusta non è quella dove non fai fatica. È quella dove ti aiutano a farla.
+
+Poi mi ha detto che sapeva cos'era la doppia eccezionalità. Che aveva avuto altri due studenti come me. Che uno adesso studiava ingegneria al Politecnico.
+
+— Le lacune in matematica non mi spaventano, — ha detto. — Le lacune si colmano. Quello che non si insegna è la visione spaziale, la curiosità, la voglia di capire come funzionano le cose. Quelle tu le hai già. Il resto lo costruiamo.
+
+E poi è arrivata Asia. La ragazza di quinta con i capelli rasati da un lato e gli occhiali di protezione sulla testa. Quella del braccio robotico.
+
+— Ehi, sei quella delle proiezioni ortogonali! Il prof di disegno ne parla ancora!
+
+Mi ha portata in officina. C'erano dei ragazzi di prima che lavoravano al tornio, con le tute blu, concentratissimi. E Asia mi ha detto una cosa, a bassa voce, come un segreto.
+
+— Sai, anch'io ho la dislessia. In prima volevo mollare. Matematica e italiano erano un disastro. Poi sono arrivata qui, in officina, e ho capito che le mie mani capivano prima della mia testa. Adesso ho otto in sistemi e sette in matematica. E a settembre vado a lavorare in un'azienda che fa robot per gli ospedali.
+
+Mi ha messo in mano un pezzo di metallo, un ingranaggio piccolo e lucido.
+
+— L'ho fatto io, al tornio, in seconda. Tienilo. Portafortuna.
+
+***
+
+Quel giorno, all'uscita, ho fatto a me stessa la domanda segreta. La numero sette.
+
+*In quale scuola la mia farfalla resta ferma da sola?*
+
+Ho ripensato al laboratorio di informatica, con il robottino e il codice colorato. Al ponte di comando, con il mare al tramonto. All'officina di meccatronica, con l'odore di olio e di metallo, e il braccio arancione che ballava.
+
+In tutti e tre i posti, la farfalla era rimasta ferma. In tutti e tre, ero stata felice.
+
+Ma in uno solo avevo sentito una cosa in più. Una cosa che non sapevo spiegare. Come quando torni a casa dopo un viaggio, apri la porta e senti l'odore della tua casa.
+
+Ho stretto in mano l'ingranaggio di Asia, nella tasca del giubbotto, per tutta la strada del ritorno.
+
+## La cassetta degli attrezzi {ill=attrezzi}
+
+A gennaio arrivano le iscrizioni. Si fanno online, su una piattaforma del Ministero, e si può indicare una scuola come prima scelta e altre due come seconda e terza, nel caso nella prima non ci sia posto.
+
+La sera prima di compilare la domanda, abbiamo fatto il consiglio di famiglia. Al tavolo della cucina, con la cioccolata calda. Biscotto, con il muso tutto bianco, dormiva sotto il tavolo, come sempre.
+
+Io avevo preparato tutto. Tre fogli, uno per ogni scuola. Su ogni foglio, cosa mi piaceva, cosa mi faceva paura, che aiuti c'erano.
+
+— Allora, — ha detto il papà. — Hai deciso?
+
+Io ho guardato i tre fogli.
+
+— Quasi, — ho detto. — Mi manca una cosa. Domani posso andare dalla nonna, prima di compilare?
+
+***
+
+La nonna Pina mi aspettava in giardino, seduta sulla panchina di pietra sotto l'albero di fichi. Era gennaio, l'albero era spoglio e faceva freddo, ma la nonna aveva il cappotto buono e una coperta sulle ginocchia. Vicino a lei, sulla panchina, c'era una cassetta di legno. Vecchia, graffiata, con una maniglia di metallo arrugginita.
+
+— Siediti, — ha detto.
+
+Mi sono seduta. La nonna ha appoggiato una mano sulla cassetta.
+
+— Questa era del nonno Gino, — ha detto. — È la sua cassetta degli attrezzi. Quella che si portava in officina tutti i giorni, per quarant'anni. Quando è morto, l'ho messa in soffitta. Non l'ho mai data a nessuno. Né a tuo padre, né a tuo zio. Aspettavo.
+
+— Aspettavi cosa?
+
+— Aspettavo la persona giusta.
+
+***
+
+Ha aperto la cassetta. Dentro c'erano cacciaviti di tutte le misure, chiavi inglesi, pinze, un metro di legno pieghevole, un martellino. Tutto consumato dall'uso, lucido nei punti dove le dita del nonno avevano stretto per anni. E in fondo, sotto gli attrezzi, un quaderno con la copertina nera.
+
+La nonna me l'ha dato. L'ho aperto.
+
+Dentro c'erano dei disegni. Disegni tecnici, fatti a matita, con il righello. Case. Ponti. Una specie di macchina con delle ruote dentate. Ogni disegno era preciso, pulito, bellissimo. Con le misure scritte di fianco, in una calligrafia storta e affaticata, come la mia quando ero piccola.
+
+— Li faceva la sera, — ha detto la nonna. — Dopo l'officina. Te l'ho detto, voleva fare il geometra. Progettare le cose. Ma a scuola non ci riusciva a stare, e nessuno ha mai capito perché. Lo hanno mandato a lavorare a undici anni. E lui per tutta la vita, la sera, ha disegnato le cose che avrebbe voluto progettare.
+
+Ho sfogliato le pagine. In una c'era un braccio meccanico. Un braccio con le articolazioni, come quello di Asia. Disegnato a matita, chissà quanti anni prima.
+
+Mi sono venute le lacrime agli occhi.
+
+— Nonna. Lui... lui era come me. Anche lui era...
+
+— Plusdotato, si dice adesso? — ha detto la nonna, e ha sorriso. — Io non lo so, Noemi. Ai tempi suoi non c'erano i test, non c'erano le dottoresse con le scarpe gialle. C'erano solo le bacchettate e la parola *somaro*. Ma io lo guardavo disegnare, la sera, e sapevo che quella testa valeva oro. E nessuno gli ha mai dato la possibilità di dimostrarlo.
+
+Ha chiuso la mia mano intorno a un cacciavite. Il più vecchio. Con il manico di legno consumato.
+
+— Tu quella possibilità ce l'hai. Non sprecarla per paura di una frazione.
+
+***
+
+Il giorno dopo, al tavolo della cucina, con la mamma e il papà vicino a me, ho aperto il computer e ho compilato la domanda di iscrizione.
+
+Nella casella della prima scelta ho scritto:
+
+*Istituto Tecnico, settore Tecnologico, indirizzo Meccanica, Meccatronica ed Energia.*
+
+Come seconda scelta, Informatica e Telecomunicazioni. Come terza, Trasporti e Logistica. Perché la vita, ho imparato, non va mai dritta come un binario, e avere più strade aperte non è indecisione. È saggezza. (Questa l'ha detta la nonna.)
+
+Poi, prima di premere *Invia*, mi sono fermata. Il papà mi ha guardata.
+
+— Dubbi?
+
+— No, — ho detto. — Volevo solo ricordarmi questo momento.
+
+E ho premuto *Invia*.
+
+***
+
+La mamma mi ha abbracciata. Il papà ha fatto finta di avere qualcosa nell'occhio, come sempre. Biscotto si è svegliato e ha abbaiato, una volta sola, come per dire: *finalmente*.
+
+Quella sera, ho aperto il quaderno viola all'ultima pagina libera e ho scritto quello che avevo capito. Lo scrivo anche qui, per chi sta leggendo e magari è in terza media, e ha un labirinto davanti, e ha paura.
+
+> COME HO SCELTO LA MIA SCUOLA (ISTRUZIONI PER CERVELLI TURBO):
+> 1. Non chiederti "dove faccio meno fatica?". Chiediti "dove la fatica ha un senso?".
+> 2. Guarda dove la tua farfalla resta ferma da sola. Lì c'è qualcosa.
+> 3. Le lacune si colmano. Un buco alla volta. Il talento, invece, non si inventa: o c'è, o non c'è. Se c'è, non buttarlo.
+> 4. Vai agli open day con le domande giuste. Cerca il referente per l'inclusione. Chiedi del PDP, degli sportelli, dei tutor. Chiedi di parlare con studenti come te.
+> 5. Il consiglio orientativo è un consiglio. Ascoltalo, pensaci. Ma la scelta è tua e della tua famiglia.
+> 6. Nessuna scuola è "facile" o "difficile". Ci sono scuole giuste e scuole sbagliate. Per te.
+> 7. Avere l'ADHD non vuol dire non poter fare una scuola difficile. Essere plusdotati non vuol dire non dover studiare. Vuol dire solo che ti serve la tua strada.
+> 8. Porta con te qualcosa di chi ti vuole bene. Un cacciavite, un ingranaggio, un biglietto. Nei giorni difficili aiuta.
+
+***
+
+Mancavano ancora mesi alla fine della terza. C'era l'esame, il corso di recupero estivo, le frazioni da sistemare una per una, il robottino del papà da finire (adesso aveva anche un braccio, e prendeva le caramelle dalla ciotola).
+
+Ma io non avevo più paura del labirinto. Perché avevo capito che non era un labirinto. Era una mappa. E io avevo finalmente imparato a leggerla.
+
+Nel mio zaino nuovo, quello per le superiori, ho già messo due cose. Un ingranaggio piccolo e lucido. E un cacciavite con il manico di legno consumato.
+
+Ho l'ADHD. Sono plusdotata. Ho dei buchi in matematica.
+
+E ho scelto.
+
+*Fine.*
