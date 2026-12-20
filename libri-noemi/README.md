@@ -30,3 +30,17 @@ Caratteri: Lexend (alta leggibilità), Fredoka e Patrick Hand – licenza SIL Op
 - Su KDP: + Crea → eBook Kindle. Manoscritto: il file `.epub`; copertina: "Carica un file di copertina che hai già pronto" con il `.jpg`.
 - Dichiarare anche qui i contenuti generati con l'IA, come per il cartaceo.
 - Il file pesa circa 2 MB: con la royalty del 70% Amazon trattiene un piccolo costo di consegna in base al peso.
+
+## Edizione integrale con copertina rigida
+
+`make_integrale.py` unisce i 5 libri in un unico volume, *Le storie di Noemi – Dalla prima elementare al diploma*:
+
+```
+NODE_PATH=$(npm root -g) python3 make_integrale.py
+```
+
+- I testi dei singoli libri non cambiano. I `RACCORDI` nello script riscrivono solo la fine di ogni libro e l'inizio del successivo, così la storia scorre senza «Continua...», «Fine.» e «Se avete letto...».
+- La storia è divisa in 5 parti, ognuna con la sua illustrazione di copertina come apertura, e i capitoli sono numerati da 1 a 50. Le note «Per i grandi» stanno tutte alla fine.
+- Il formato è 6 × 9 pollici (15,24 × 22,86 cm), perché l'A5 non è disponibile per la copertina rigida. Gli interni sono a colori premium, senza abbondanza.
+- La copertina rigida ha 15 mm di risvolto, 10 mm di cerniera e un dorso pari a pagine × 0,0572 mm + 4,8 mm. Prima di caricarla, confronta le misure con il modello KDP.
+- I file prodotti sono in `kdp/`: `Le storie di Noemi - edizione integrale - interni copertina rigida.pdf` e `... - copertina rigida.pdf`. I ritratti della copertina sono in `immagini/integrale/`.
