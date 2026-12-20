@@ -43,5 +43,6 @@ NODE_PATH=$(npm root -g) python3 make_integrale.py
 - La storia è divisa in 5 parti, ognuna con la sua illustrazione di copertina come apertura, e i capitoli sono numerati da 1 a 50. Le note «Per i grandi» stanno tutte alla fine.
 - Il formato è 6 × 9 pollici (15,24 × 22,86 cm), perché l'A5 non è disponibile per la copertina rigida. Gli interni sono a colori premium, senza abbondanza.
 - La copertina rigida ha 15 mm di risvolto, 10 mm di cerniera e un dorso pari a pagine × 0,0572 mm + 4,8 mm. Prima di caricarla, confronta le misure con il modello KDP.
+- Crea anche il PDF da leggere o stampare in `pdf/`: `... (A5 libro).pdf`, con copertina, interni impaginati in A5 e quarta, e la versione A4 con due pagine per foglio.
 - I file prodotti sono in `kdp/`: `Le storie di Noemi - edizione integrale - interni copertina rigida.pdf` e `... - copertina rigida.pdf`. I ritratti della copertina sono in `immagini/integrale/`.
 - `make_integrale_epub.py`, da lanciare dopo `make_integrale.py`, crea l'eBook Kindle dell'edizione integrale: `kdp/... - Kindle.epub`, con indice diviso per parti. La copertina `... - copertina Kindle.jpg` è il fronte della copertina rigida, 1800 × 2700 px. Le immagini sono più leggere che nei libri singoli, per contenere la tariffa di consegna Kindle.

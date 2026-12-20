@@ -84,7 +84,13 @@ def testi():
     return {n: parse(t) for n, t in libri.items()}
 
 
-def interior_html(parti, nums=None):
+# formati: pagina (mm), margini, altezza delle pagine centrate, foto delle aperture (mm)
+FORMATI = {"6x9": dict(w=TW, h=TH, m="18mm 18mm 22mm 18mm", alt=186, foto=(84, 118)),
+           "A5": dict(w=148, h=210, m="17mm 16mm 19mm 16mm", alt=172, foto=(72, 101))}
+
+
+def interior_html(parti, nums=None, fmt="6x9"):
+    F = FORMATI[fmt]
     toc, corpo, k = "", "", 0
     for p, b in enumerate(BOOKS):
         n = b["n"]
@@ -108,7 +114,7 @@ def interior_html(parti, nums=None):
     pal = "\n".join(f".p{b['n']} {{ --acc: {b['accent']}; }}" for b in BOOKS)
     return f"""<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><style>
 {font_faces()}
-@page {{ size: {TW}mm {TH}mm; margin: 18mm 18mm 22mm 18mm; }}
+@page {{ size: {F['w']}mm {F['h']}mm; margin: {F['m']}; }}
 * {{ box-sizing: border-box; }}
 html {{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
 body {{ --acc: #9B5DE5; margin: 0; font-synthesis: none; font-family: 'Lexend', 'Simboli', sans-serif; font-weight: 330; font-size: 10.6pt; line-height: 1.56;
@@ -116,7 +122,7 @@ body {{ --acc: #9B5DE5; margin: 0; font-synthesis: none; font-family: 'Lexend', 
 {pal}
 p {{ margin: 0 0 .55em; text-align: left; orphans: 2; widows: 2; }}
 em {{ font-style: italic; }}
-.pagina {{ height: 186mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; page-break-after: always; }}
+.pagina {{ height: {F['alt']}mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; page-break-after: always; }}
 .frontespizio .serie {{ font-family: 'Fredoka', 'Simboli'; font-weight: 600; letter-spacing: .18em; font-size: 9pt; color: #9B5DE5; text-transform: uppercase; }}
 .frontespizio h1 {{ font-family: 'Fredoka', 'Simboli'; font-weight: 700; font-size: 34pt; line-height: 1.1; margin: 8mm 0 4mm; color: #3B2A4A; }}
 .frontespizio .sub {{ font-family: 'Fredoka', 'Simboli'; font-weight: 400; font-size: 14pt; color: #6B5B7B; }}
@@ -135,7 +141,7 @@ em {{ font-style: italic; }}
 .indice .d {{ flex: 1; border-bottom: 1.5px dotted #C8BED3; margin: 0 2mm; transform: translateY(-1mm); }}
 .indice .p {{ font-family: 'Fredoka', 'Simboli'; font-weight: 600; color: #6B5B7B; }}
 .apertura {{ page-break-before: always; page-break-after: always; text-align: center; }}
-.apertura .foto img {{ display: block; width: 84mm; height: 118mm; object-fit: cover; margin: 6mm auto 9mm; border-radius: 5mm; box-shadow: 0 2mm 5mm rgba(59,42,74,.22); }}
+.apertura .foto img {{ display: block; width: {F['foto'][0]}mm; height: {F['foto'][1]}mm; object-fit: cover; margin: 6mm auto 9mm; border-radius: 5mm; box-shadow: 0 2mm 5mm rgba(59,42,74,.22); }}
 .apertura .lab {{ font-family: 'Fredoka', 'Simboli'; font-weight: 600; font-size: 11pt; letter-spacing: .25em; text-transform: uppercase; color: var(--acc); }}
 .apertura h1 {{ font-family: 'Fredoka', 'Simboli'; font-weight: 700; font-size: 26pt; line-height: 1.12; color: #3B2A4A; margin: 3mm 0 3mm; }}
 .apertura .sub {{ font-family: 'Fredoka', 'Simboli'; font-weight: 400; font-size: 12.5pt; color: #6B5B7B; }}
@@ -243,17 +249,61 @@ def copertina_html(pagine):
 </div></body></html>""", dorso, W, H
 
 
-def main():
-    parti = testi()
-    assert sum(len(c) for c in parti.values()) == 50
-    h, pdf = BUILD / "integrale_int.html", BUILD / "integrale_int.pdf"
-    h.write_text(interior_html(parti), encoding="utf-8")
+def interni(parti, fmt):
+    """Impagina gli interni in due passaggi (il secondo scrive i numeri di pagina nell'indice)."""
+    h, pdf = BUILD / f"integrale_int_{fmt}.html", BUILD / f"integrale_int_{fmt}.pdf"
+    h.write_text(interior_html(parti, fmt=fmt), encoding="utf-8")
     render([dict(html=str(h), pdf=str(pdf), footer=True)])
     nums, _ = trova_pagine(pdf)
-    h.write_text(interior_html(parti, nums), encoding="utf-8")
+    h.write_text(interior_html(parti, nums, fmt), encoding="utf-8")
     render([dict(html=str(h), pdf=str(pdf), footer=True)])
     nums2, n = trova_pagine(pdf)
     assert nums2 == nums, "l'indice ha spostato le pagine"
+    return pdf, nums, n
+
+
+def pannello_a5(cop_pdf, x0, dorso_w, cop_w, dst):
+    """Ritaglia un pannello (retro o fronte) della copertina rigida e lo adatta all'A5 come pagina PDF."""
+    from PIL import Image
+    import subprocess
+    png = BUILD / "integrale_cop_raster"
+    if not png.with_suffix(".png").exists() or png.with_suffix(".png").stat().st_mtime < cop_pdf.stat().st_mtime:
+        subprocess.run(["pdftoppm", "-png", "-r", "300", "-singlefile", str(cop_pdf), str(png)], check=True)
+    im = Image.open(png.with_suffix(".png")).convert("RGB")
+    px = im.width / cop_w
+    h5 = TW * 210 / 148  # stessa proporzione dell'A5: si tolgono pochi mm sopra e sotto
+    y0 = RISVOLTO + 3 + (TH - h5) / 2
+    im = im.crop((round(x0 * px), round(y0 * px), round((x0 + TW) * px), round((y0 + h5) * px))).resize((1748, 2480), Image.LANCZOS)
+    im.save(dst, "PDF", resolution=300)
+
+
+def a5(parti, cop_pdf, dorso, W):
+    """PDF A5 da leggere o stampare (copertina, interni, quarta) e versione A4 con due pagine per foglio."""
+    from build import OUT as PDFDIR, two_up
+    pdf, nums, n = interni(parti, "A5")
+    fronte, retro = BUILD / "integrale_a5_fronte.pdf", BUILD / "integrale_a5_retro.pdf"
+    pannello_a5(cop_pdf, RISVOLTO + TW + CERNIERA + dorso, dorso, W, fronte)
+    pannello_a5(cop_pdf, RISVOLTO, dorso, W, retro)
+    w = PdfWriter()
+    for part in (fronte, pdf):
+        for pg in PdfReader(str(part)).pages:
+            w.add_page(pg)
+    if (n + 2) % 2:
+        w.add_blank_page()
+    w.add_page(PdfReader(str(retro)).pages[0])
+    w.add_metadata({"/Title": f"{TITOLO} - {SOTTOTITOLO}", "/Author": AUTORE})
+    w.compress_identical_objects()
+    dst = PDFDIR / f"{OUT} (A5 libro).pdf"
+    with open(dst, "wb") as f:
+        w.write(f)
+    two_up(dst, PDFDIR / f"{OUT} (stampa A4, 2 pagine per foglio).pdf")
+    print(f"  A5: {len(PdfReader(str(dst)).pages)} pagine, parti a pag. {nums['parti']}")
+
+
+def main():
+    parti = testi()
+    assert sum(len(c) for c in parti.values()) == 50
+    pdf, nums, n = interni(parti, "6x9")
     KDP.mkdir(exist_ok=True)
     w = PdfWriter()
     for pg in PdfReader(str(pdf)).pages:
@@ -276,6 +326,7 @@ def main():
         w.write(f)
     print(f"{TITOLO}: {pagine} pagine 6x9, parti a pag. {nums['parti']}, per i grandi a pag. {nums['grandi']}")
     print(f"  copertina rigida: dorso {dorso} mm, file {W:.1f} x {H:.1f} mm")
+    a5(parti, KDP / f"{OUT} - copertina rigida.pdf", dorso, W)
 
 
 if __name__ == "__main__":
