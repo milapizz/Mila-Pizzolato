@@ -9,6 +9,7 @@ sistemano la fine di ogni libro e l'inizio del successivo. Formato 6 x 9 pollici
 """
 import datetime
 import html
+import re
 
 from pypdf import PdfReader, PdfWriter
 
@@ -28,6 +29,14 @@ RACCORDI = [
     # nella storia unica non si parla di "libri"
     (2, "Ma non sarebbe vero. E questo libro è vero.", "Ma non sarebbe vero. E questa storia è vera."),
     (5, "Il PDP, se non avete letto gli altri libri, è il Piano", "Il PDP, ve lo ricordate, è il Piano"),
+    # la scelta della scuola si annunciava alla fine del libro 3 con le stesse parole con cui comincia la parte quarta
+    (3, "Ma come ho scelto la mia scuola, e quanto è stato difficile, è un'altra storia. Una storia con dentro un numero che non mi aspettavo, "
+        "un nemico che conoscevo benissimo e una vecchia cassetta degli attrezzi.\n\nVe la racconterò un'altra volta.",
+        "Ma come ho scelto la mia scuola, e quanto è stato difficile, ve lo racconto tra poco."),
+    # il nonno è andato a lavorare a undici anni (libri 3 e 4): il libro 5 diceva quindici
+    (5, "il suo primo giorno di officina, aveva quindici anni? Uno meno di te, quasi.",
+        "il suo primo giorno di officina, aveva undici anni? Tre meno di te."),
+    (5, "invece è andato a lavorare a quindici anni.", "invece è andato a lavorare a undici anni."),
     # 1 -> 2: niente "Continua", e il libro 2 riparte dal giorno cerchiato sul calendario
     (1, "\n\n*Continua...*", ""),
     (2, "Il posto della neuropsichiatria non era come me lo immaginavo.",
@@ -79,11 +88,25 @@ RETRO = ("Noemi ha sei anni e tre quarti e nella sua testa c'è un luna park con
 RETRO2 = "Tutta la storia di Noemi, dalla prima elementare al diploma, in un unico volume."
 
 
+# nella storia unica due personaggi diversi non possono avere lo stesso nome: (libro, nome, nuovo nome, quante volte)
+RINOMINE = [
+    (1, "Sofia", "Emma", 1),        # compagna delle elementari; Sofia è l'amica delle superiori
+    (1, "Giulia", "Elisa", 1),      # compagna delle elementari; Giulia è la tutor
+    (2, "Giulia", "Elisa", 1),
+    (5, "Pietro", "Lorenzo", 7),    # compagno del progetto di quinta; Pietro è il compagno delle elementari
+    (4, "Davide", "Marco", 1),      # il ragazzo di Trasporti e Logistica; Davide è il papà
+    (5, "Davide", "Marco", 1),
+]
+
+
 def testi():
     libri = {b["n"]: (ROOT / "testi" / b["file"]).read_text(encoding="utf-8") for b in BOOKS}
     for n, vecchio, nuovo in RACCORDI:
         assert libri[n].count(vecchio) == 1, (n, vecchio[:60])
         libri[n] = libri[n].replace(vecchio, nuovo)
+    for n, vecchio, nuovo, volte in RINOMINE:
+        libri[n], quante = re.subn(r"\b%s\b" % vecchio, nuovo, libri[n])
+        assert quante == volte, (n, vecchio, quante)
     return {n: parse(t) for n, t in libri.items()}
 
 
