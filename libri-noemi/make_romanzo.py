@@ -114,10 +114,10 @@ def font_faces():
 
 # versione da leggere sul cellulare: pagina stretta e lunga come uno schermo (7,2 x 14,8 cm), carattere che resta leggibile
 TEL_W, TEL_H = 72, 148
-TEL_CSS = f"""@page {{ size: {TEL_W}mm {TEL_H}mm; margin: 7mm 5.5mm 10mm 5.5mm; }}
+TEL_CSS = f"""@page {{ size: {TEL_W}mm {TEL_H}mm; margin: 7mm 5.5mm 14mm 5.5mm; }}
 @page :left {{ margin-left: 5.5mm; margin-right: 5.5mm; }}
 @page :right {{ margin-left: 5.5mm; margin-right: 5.5mm; }}
-body {{ font-size: 10pt; line-height: 1.42; }}
+body {{ font-size: 9pt; line-height: 1.42; }}
 p {{ text-indent: 1em; }}
 .pagina, .finale {{ height: 126mm; }}
 .frontespizio h1 {{ font-size: 17pt; }} .frontespizio .sub {{ font-size: 10pt; }}
