@@ -184,18 +184,39 @@ def trova_pagine(pdf):
 
 # Oggetti della storia, disegnati in SVG attorno a (0,0) in circa 10 x 10 mm, da appendere alla ruota panoramica
 Y, P, T, L, O, W, R, C, B = "#FFE14D", "#FF8FB1", "#5EEAD4", "#C4B5FD", "#FFB86B", "#FFF3C4", "#FF6B6B", "#9A6A4A", "#2A1B5C"
-def prepara_copertina(dorso):
+# copertina rigida KDP: risvolto di 15 mm, cerniera di 10 mm, dorso = pagine x spessore carta + 4,8 mm di cartone.
+# Le misure esatte vanno confrontate con il modello KDP.
+RISVOLTO, CERNIERA, CARTONE_DORSO = 15.0, 10.0, 4.8
+
+
+def geometria(pagine, rigida=False):
+    """Misure della copertina in mm. L: inizio del retro visibile, SX e D: inizio e larghezza del dorso,
+    FX: inizio del fronte visibile, Y0 e YB: distanza del libro finito dal bordo alto e dal bordo basso del file."""
+    if rigida:
+        D = round(pagine * SPESSORE + CARTONE_DORSO, 2)
+        L, SX = RISVOLTO, RISVOLTO + TW + CERNIERA / 2
+        g = dict(W=2 * RISVOLTO + 2 * (TW + CERNIERA / 2) + D, H=TH + 6 + 2 * RISVOLTO, L=L, SX=SX, D=D, FX=SX + D + CERNIERA / 2,
+                 Y0=RISVOLTO + 3, YB=RISVOLTO + 3, bar_x=SX - CERNIERA / 2 - 8 - BARCODE_W, bar_y=RISVOLTO + 3 + 19)
+    else:
+        D = round(pagine * SPESSORE, 2)
+        g = dict(W=2 * (TW + BLEED) + D, H=TH + 2 * BLEED, L=BLEED, SX=BLEED + TW, D=D, FX=BLEED + TW + D, Y0=BLEED, YB=BLEED,
+                 bar_x=BLEED + TW - BARCODE_GAP - BARCODE_W, bar_y=BLEED + BARCODE_GAP)
+    g["rigida"] = rigida
+    return g
+
+
+def prepara_copertina(g):
     """Copertina intera (retro + dorso + fronte) dal disegno panoramico di Nano Banana (copertina_originale.png).
     Noemi e la ruota stanno sul fronte, il cielo a sinistra sul retro; sopra il disegno si allunga il cielo stellato
-    per fare posto al titolo. Il risultato, ingrandito per la stampa, è immagini/romanzo/copertina.jpg."""
+    per fare posto al titolo. Il risultato, ingrandito per la stampa, è immagini/romanzo/copertina.jpg
+    (copertina_rigida.jpg per la copertina rigida)."""
     import random
     from PIL import Image, ImageDraw, ImageFilter
     cart = ROOT / "immagini" / "romanzo"
     im = Image.open(cart / "copertina_originale.png").convert("RGB")
-    W, H = 2 * (TW + BLEED) + dorso, TH + 2 * BLEED
-    xf = BLEED + TW + dorso
+    W, H = g["W"], g["H"]
     k = 142.0 / 700  # mm per pixel del disegno: il fronte va dalla farfalla alla ruota
-    x0 = round(640 - (xf + 1) / k)  # il pixel 640 (la farfalla) cade 1 mm dopo l'inizio del fronte
+    x0 = round(640 - (g["FX"] + 1) / k)  # il pixel 640 (la farfalla) cade 1 mm dopo l'inizio del fronte
     larg, alt = round(W / k), round(H / k)
     if x0 < 0:  # a sinistra il disegno non basta: si allunga a specchio (cielo, colline ed erba)
         esteso = Image.new("RGB", (im.width - x0, im.height))
@@ -203,8 +224,15 @@ def prepara_copertina(dorso):
         esteso.paste(im, (-x0, 0))
         im, x0 = esteso, 0
     disegno = im.crop((x0, 0, x0 + larg, im.height))
+    # il fondo del disegno cade sul fondo del libro finito; sotto (nel risvolto) l'erba continua a specchio
+    sotto = round((g["YB"] - BLEED) / k)
+    if sotto:
+        esteso = Image.new("RGB", (larg, im.height + sotto))
+        esteso.paste(disegno, (0, 0))
+        esteso.paste(disegno.crop((0, im.height - sotto, larg, im.height)).transpose(Image.FLIP_TOP_BOTTOM), (0, im.height))
+        disegno = esteso
     tela = Image.new("RGB", (larg, alt))
-    sopra = alt - im.height
+    sopra = alt - disegno.height
     # il cielo che si allunga verso l'alto: i colori della prima riga del disegno, che si scuriscono salendo
     riga = disegno.crop((0, 0, larg, 12)).resize((larg, 1), Image.BOX).filter(ImageFilter.GaussianBlur(25))
     notte = (9, 11, 32)
@@ -226,57 +254,56 @@ def prepara_copertina(dorso):
     d = ImageDraw.Draw(tela)
     for _ in range(round(larg * sopra / 900)):
         x, y = rnd.uniform(0, larg), rnd.uniform(0, sopra + 20)
-        if (BLEED + 8) / k < x < (BLEED + TW - 8) / k and y > (BLEED + 15) / k:
+        if (g["L"] + 8) / k < x < (g["L"] + TW - 8) / k and y > (g["Y0"] + 12) / k:
             continue  # niente stelle dietro al testo del retro
         r = rnd.choice([0.35, 0.45, 0.6, 0.8])
         v = rnd.randint(150, 255)
         d.ellipse((x - r, y - r, x + r, y + r), fill=(v, v, min(255, v + 10)))
     grande = tela.resize((round(W / 25.4 * 300), round(H / 25.4 * 300)), Image.LANCZOS)
     grande = grande.filter(ImageFilter.UnsharpMask(radius=2, percent=55, threshold=2))
-    grande.save(cart / "copertina.jpg", quality=92)
-    return sopra * k  # altezza in mm del cielo aggiunto sopra il disegno
+    dst = cart / ("copertina_rigida.jpg" if g["rigida"] else "copertina.jpg")
+    grande.save(dst, quality=92)
+    return dst
 
 
-def copertina_html(pagine):
-    """Copertina flessibile KDP: retro + dorso + fronte con abbondanza di 3,175 mm."""
-    dorso = round(pagine * SPESSORE, 2)
-    W, H = 2 * (TW + BLEED) + dorso, TH + 2 * BLEED
-    xf = BLEED + TW + dorso  # inizio del fronte
-    cart = ROOT / "immagini" / "romanzo"
-    prepara_copertina(dorso)
+def copertina_html(pagine, rigida=False):
+    """Copertina KDP: retro + dorso + fronte, flessibile (abbondanza di 3,175 mm) o rigida (risvolti e cerniere)."""
+    g = geometria(pagine, rigida)
+    W, H, L, SX, D, FX, Y0, YB = (g[x] for x in ("W", "H", "L", "SX", "D", "FX", "Y0", "YB"))
+    fondo = prepara_copertina(g)
     titolo = TITOLO.replace("luna park ", "luna park<br>")
     return f"""<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><style>{font_faces()}
 @page {{ size: {W}mm {H}mm; margin: 0; }} html,body {{ margin:0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
 .c {{ position:relative; width:{W}mm; height:{H}mm; overflow:hidden; background:#1C1C3A; }}
-.fondo {{ position:absolute; left:0; top:0; width:{W}mm; height:{H}mm; background:url('file://{cart}/copertina.jpg') 0 0/100% 100%; }}
-.velo {{ position:absolute; left:{xf}mm; width:{W - xf}mm; }}
-.v1 {{ top:0; height:{BLEED + 44}mm; background:linear-gradient(180deg, rgba(10,12,34,.55), rgba(10,12,34,0)); }}
-.v2 {{ bottom:0; height:{BLEED + 42}mm; background:linear-gradient(0deg, rgba(8,10,20,.82), rgba(8,10,20,.45) 55%, rgba(8,10,20,0)); }}
-.t {{ position:absolute; left:{xf}mm; width:{TW}mm; top:{BLEED + 17}mm; text-align:center; font-family:'Caladea', serif; font-weight:700;
+.fondo {{ position:absolute; left:0; top:0; width:{W}mm; height:{H}mm; background:url('file://{fondo}') 0 0/100% 100%; }}
+.velo {{ position:absolute; left:{SX + D}mm; width:{W - SX - D}mm; }}
+.v1 {{ top:0; height:{Y0 + 44}mm; background:linear-gradient(180deg, rgba(10,12,34,.55), rgba(10,12,34,0)); }}
+.v2 {{ bottom:0; height:{YB + 42}mm; background:linear-gradient(0deg, rgba(8,10,20,.82), rgba(8,10,20,.82) {100 * (YB - BLEED) / (YB + 42):.0f}%, rgba(8,10,20,.45) 60%, rgba(8,10,20,0)); }}
+.t {{ position:absolute; left:{FX}mm; width:{TW}mm; top:{Y0 + 17}mm; text-align:center; font-family:'Caladea', serif; font-weight:700;
       font-size:27pt; line-height:1.06; letter-spacing:.01em; color:#FFF4DC; text-shadow: 0 .4mm 2.2mm rgba(10,10,40,.85); }}
-.st {{ position:absolute; left:{xf + 10}mm; width:{TW - 20}mm; bottom:{BLEED + 23}mm; text-align:center; font-family:'Caladea', serif; font-style:italic;
+.st {{ position:absolute; left:{FX + 10}mm; width:{TW - 20}mm; bottom:{YB + 23}mm; text-align:center; font-family:'Caladea', serif; font-style:italic;
        font-size:11pt; line-height:1.3; color:#FFF4DC; text-shadow: 0 .3mm 1.5mm rgba(0,0,0,.9); }}
-.autf {{ position:absolute; left:{xf}mm; width:{TW}mm; bottom:{BLEED + 10}mm; text-align:center; font-family:'Caladea', serif; font-size:13pt;
+.autf {{ position:absolute; left:{FX}mm; width:{TW}mm; bottom:{YB + 10}mm; text-align:center; font-family:'Caladea', serif; font-size:13pt;
         letter-spacing:.24em; text-transform:uppercase; color:#fff; text-shadow: 0 .3mm 1.5mm rgba(0,0,0,.9); }}
-.dorso {{ position:absolute; left:{BLEED + TW}mm; top:0; width:{dorso}mm; height:{H}mm; background:rgba(5,6,18,.5); }}
+.dorso {{ position:absolute; left:{SX}mm; top:0; width:{D}mm; height:{H}mm; background:rgba(5,6,18,.5); }}
 .dorso .v {{ position:absolute; left:50%; top:50%; width:{TH - 30}mm; transform: translate(-50%,-50%) rotate(90deg); display:flex; justify-content:space-between;
             align-items:center; white-space:nowrap; color:#fff; }}
-.dorso .v b {{ font-family:'Caladea', serif; font-weight:700; font-size:{min(12.5, dorso * 1.45):.1f}pt; color:#FFF4DC; letter-spacing:.03em; }}
-.dorso .v i {{ font-family:'Caladea', serif; font-style:normal; font-size:{min(9, dorso * 1.05):.1f}pt; letter-spacing:.12em; text-transform:uppercase; }}
-.card {{ position:absolute; left:{BLEED + 14}mm; width:{TW - 28}mm; top:{BLEED + 22}mm; color:#F6EEFF; font-family:'Caladea', serif; font-size:10.8pt; line-height:1.5; }}
+.dorso .v b {{ font-family:'Caladea', serif; font-weight:700; font-size:{min(12.5, D * 1.45):.1f}pt; color:#FFF4DC; letter-spacing:.03em; }}
+.dorso .v i {{ font-family:'Caladea', serif; font-style:normal; font-size:{min(9, D * 1.05):.1f}pt; letter-spacing:.12em; text-transform:uppercase; }}
+.card {{ position:absolute; left:{L + 14}mm; width:{TW - 28}mm; top:{Y0 + 22}mm; color:#F6EEFF; font-family:'Caladea', serif; font-size:10.8pt; line-height:1.5; }}
 .card .cit {{ font-style:italic; font-size:14pt; line-height:1.35; color:#F2D79B; margin:0 0 5mm; text-align:left; }}
 .card p {{ margin:0 0 3mm; text-align:justify; }}
 .card .forte {{ font-style:italic; color:#F2D79B; }}
-.autore {{ position:absolute; left:{BLEED + 10}mm; bottom:{BLEED + BARCODE_GAP + 2}mm; font-family:'Caladea', serif; font-size:10pt; letter-spacing:.15em;
+.autore {{ position:absolute; left:{L + 10}mm; bottom:{g["bar_y"] + 2}mm; font-family:'Caladea', serif; font-size:10pt; letter-spacing:.15em;
           text-transform:uppercase; color:#fff; }}
-.barcode {{ position:absolute; left:{BLEED + TW - BARCODE_GAP - BARCODE_W}mm; bottom:{BLEED + BARCODE_GAP}mm; width:{BARCODE_W}mm; height:{BARCODE_H}mm; background:#fff; }}
+.barcode {{ position:absolute; left:{g["bar_x"]}mm; bottom:{g["bar_y"]}mm; width:{BARCODE_W}mm; height:{BARCODE_H}mm; background:#fff; }}
 </style></head><body><div class="c"><div class="fondo"></div><div class="velo v1"></div><div class="velo v2"></div>
 <div class="card"><p class="cit">«Mi chiamo Noemi, ho sei anni e tre quarti, e la mia testa è un luna park.»</p><p>{html.escape(RETRO)}</p><p class="forte">{html.escape(RETRO2)}</p></div>
 <div class="autore">{html.escape(AUTORE)}</div><div class="barcode"></div>
 <div class="dorso"><div class="v"><b>{TITOLO}</b><i>{html.escape(AUTORE)}</i></div></div>
 <div class="t">{titolo}</div><div class="st">{SOTTOTITOLO}</div>
 <div class="autf">{html.escape(AUTORE)}</div>
-</div></body></html>""", dorso, W, H
+</div></body></html>""", D, W, H
 
 
 def main():
@@ -335,6 +362,17 @@ def main():
     two_up(libro, PDFDIR / f"{OUT} (stampa A4, 2 pagine per foglio).pdf")
     print(f"{TITOLO} (romanzo): {pagine} pagine {TW}x{TH} mm, parti a pag. {nums['parti']}, per i grandi a pag. {nums['grandi']}")
     print(f"  copertina: dorso {dorso} mm, file {W:.2f} x {H:.2f} mm")
+    # copertina rigida: stessi interni, copertina con risvolti, cerniere e dorso con il cartone
+    cop, dorso, W, H = copertina_html(pagine, rigida=True)
+    ch, cp = BUILD / "romanzo_cop_rigida.html", BUILD / "romanzo_cop_rigida.pdf"
+    ch.write_text(cop, encoding="utf-8")
+    render([dict(html=str(ch), pdf=str(cp))])
+    w = PdfWriter()
+    w.add_page(PdfReader(str(cp)).pages[0])
+    w.add_metadata({"/Title": TITOLO, "/Author": AUTORE})
+    with open(KDP / f"{OUT} - copertina rigida KDP.pdf", "wb") as f:
+        w.write(f)
+    print(f"  copertina rigida: dorso {dorso} mm, file {W:.2f} x {H:.2f} mm")
 
 
 if __name__ == "__main__":
