@@ -118,7 +118,8 @@ TEL_CSS = f"""@page {{ size: {TEL_W}mm {TEL_H}mm; margin: 7mm 5.5mm 14mm 5.5mm; 
 @page :left {{ margin-left: 5.5mm; margin-right: 5.5mm; }}
 @page :right {{ margin-left: 5.5mm; margin-right: 5.5mm; }}
 body {{ font-size: 9pt; line-height: 1.42; }}
-p {{ text-indent: 1em; }}
+p {{ text-indent: 1em; text-align: left; }}
+body {{ hyphens: manual; -webkit-hyphens: manual; }}
 .pagina, .finale {{ height: 126mm; }}
 .frontespizio h1 {{ font-size: 17pt; }} .frontespizio .sub {{ font-size: 10pt; }}
 .frontespizio .aut {{ margin-top: 10mm; font-size: 10pt; }} .frontespizio .gen {{ margin-top: 16mm; font-size: 8.5pt; }}
