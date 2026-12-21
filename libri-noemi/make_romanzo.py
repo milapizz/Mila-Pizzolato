@@ -362,6 +362,9 @@ NOMI_CELLULARE = [
     ("Matteo", "Simone", 3),   # il ragazzo dell'open day di Informatica, per lasciare il nome al papà
     ("Davide", "Matteo", 4),   # il papà
     ("Irene", "Elide", 23),    # l'amica delle superiori
+    ("Pepe tremava tutto", "Daisy tremava tutta", 1),
+    ("Pepe", "Daisy", 5),      # l'agnellino della fattoria
+    ("Bucefalo", "Pepe", 3),   # il gatto della nonna
 ]
 
 
