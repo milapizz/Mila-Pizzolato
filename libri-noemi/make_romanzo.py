@@ -369,8 +369,8 @@ NOMI_CELLULARE = [
 ]
 
 
-def cellulare(parti):
-    """PDF da leggere sul cellulare: copertina (il fronte, come per il Kindle) e testo con l'indice aggiornato."""
+def nomi_amici(parti):
+    """I capitoli con i nomi della versione per amici e parenti (PDF per cellulare ed EPUB)."""
     parti = {n: [dict(c) for c in caps] for n, caps in parti.items()}
     for vecchio, nuovo, volte in NOMI_CELLULARE:
         quante = 0
@@ -380,6 +380,13 @@ def cellulare(parti):
                     c[campo], k = re.subn(r"\b%s\b" % vecchio, nuovo, c[campo])
                     quante += k
         assert quante == volte, (vecchio, quante)
+    return parti
+
+
+def cellulare(parti):
+    """PDF da leggere sul cellulare: copertina (il fronte, come per il Kindle) e testo con l'indice aggiornato.
+    Salva anche il fronte della copertina in BUILD/romanzo_tel_fronte.jpg, che usa l'EPUB per amici e parenti."""
+    parti = nomi_amici(parti)
     h, pdf = BUILD / "romanzo_tel.html", BUILD / "romanzo_tel.pdf"
     nums = None
     for _ in range(4):

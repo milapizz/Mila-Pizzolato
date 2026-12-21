@@ -16,10 +16,10 @@ import zipfile
 from PIL import Image
 from pypdf import PdfReader
 
-from build import AUTORE, BOOKS, BUILD, KDP, ROOT, inline
+from build import AUTORE, BOOKS, BUILD, KDP, ROOT, OUT as PDFDIR, inline
 from make_epub import small_jpg, xhtml
 from make_integrale import PARTI, testi
-from make_romanzo import ANNO, BLEED, DEDICA, OUT, PROLOGO, PROLOGO_TITOLO, RETRO, RETRO2, SOTTOTITOLO, SPESSORE, TH, TITOLO, TW, corpo_html, dialoghi
+from make_romanzo import ANNO, BLEED, DEDICA, OUT, nomi_amici, PROLOGO, PROLOGO_TITOLO, RETRO, RETRO2, SOTTOTITOLO, SPESSORE, TH, TITOLO, TW, corpo_html, dialoghi
 
 CSS = """@font-face { font-family: "Patrick Hand"; src: url(fonts/PatrickHand.ttf); }
 body { margin: 0 3%; line-height: 1.5; }
@@ -60,6 +60,11 @@ h2 { text-align: center; font-size: 1.5em; line-height: 1.2; margin: 0.3em 0 1.5
 """
 
 
+AMICI_CSS = """p { text-align: left; }
+.titolo .aut { font-size: 0.75em; color: #666; }
+"""
+
+
 def copertina_jpg():
     """Fronte della copertina KDP, senza abbondanza, come JPG 1800 px di larghezza."""
     pagine = len(PdfReader(str(KDP / f"{OUT} - interni KDP.pdf")).pages)
@@ -77,10 +82,21 @@ def copertina_jpg():
     return dst
 
 
-def main():
-    parti = testi()
-    cover = copertina_jpg()
-    ident = "urn:uuid:%s" % uuid.uuid5(uuid.NAMESPACE_URL, "le-storie-di-noemi/romanzo")
+def copertina_amici():
+    """Fronte della copertina con il nome dell'autrice piccolo, preparato da make_romanzo.cellulare()."""
+    im = Image.open(BUILD / "romanzo_tel_fronte.jpg").convert("RGB")
+    im = im.resize((1800, round(1800 * im.height / im.width)), Image.LANCZOS)
+    dst = BUILD / "romanzo_amici_copertina.jpg"
+    im.save(dst, "JPEG", quality=92)
+    return dst
+
+
+def main(amici=False):
+    """amici=True: la versione per amici e parenti, con i nomi del PDF per cellulare, il nome dell'autrice piccolo
+    in copertina e il testo allineato a sinistra."""
+    parti = nomi_amici(testi()) if amici else testi()
+    cover = copertina_amici() if amici else copertina_jpg()
+    ident = "urn:uuid:%s" % uuid.uuid5(uuid.NAMESPACE_URL, "le-storie-di-noemi/romanzo" + ("-amici" if amici else ""))
     modified = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     T = html.escape
     files, spine, toc = {}, [], []  # toc: (livello, href, titolo)
@@ -94,7 +110,7 @@ def main():
     def testo(s):  # i simboli decorativi non ci sono in tutti i Kindle
         return s.replace('<div class="stacco">✦</div>', '<p class="stacco">* * *</p>')
 
-    add("style.css", CSS, "text/css", "css")
+    add("style.css", CSS + (AMICI_CSS if amici else ""), "text/css", "css")
     add("fonts/PatrickHand.ttf", (ROOT / "fonts/PatrickHand.ttf").read_bytes(), "font/ttf", "f1")
     add("images/copertina.jpg", small_jpg(cover, 1600, 88), "image/jpeg", "cover-image", "cover-image")
     add("text/titolo.xhtml", xhtml(TITOLO, f"""<section class="titolo" epub:type="titlepage"><h1>{TITOLO}</h1>
@@ -204,7 +220,7 @@ def main():
 </spine>
 </package>
 """
-    out = KDP / f"{OUT} - Kindle.epub"
+    out = PDFDIR / f"{OUT} (eBook per amici e parenti).epub" if amici else KDP / f"{OUT} - Kindle.epub"
     with zipfile.ZipFile(out, "w") as z:
         z.writestr(zipfile.ZipInfo("mimetype"), "application/epub+zip", compress_type=zipfile.ZIP_STORED)
         z.writestr("META-INF/container.xml", """<?xml version="1.0" encoding="utf-8"?>
@@ -219,3 +235,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    main(amici=True)
