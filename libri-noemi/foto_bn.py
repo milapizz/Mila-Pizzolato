@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Foto in bianco e nero per le pagine delle parti del romanzo, ricavate dalle illustrazioni dei capitoli.
+"""Foto in bianco e nero provvisorie per le pagine delle parti del romanzo, ricavate dalle illustrazioni dei capitoli.
 
+Non serve più: le pagine delle parti usano i disegni anime in immagini/romanzo/. Lanciarlo li sovrascrive.
 Uso: python3 foto_bn.py   (scrive immagini/romanzo/parteN.jpg)
 """
 import random
