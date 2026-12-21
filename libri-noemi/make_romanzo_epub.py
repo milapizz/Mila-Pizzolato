@@ -92,9 +92,8 @@ def copertina_amici():
 
 
 def main(amici=False):
-    """amici=True: la versione per amici e parenti, con i nomi del PDF per cellulare, il nome dell'autrice piccolo
-    in copertina e il testo allineato a sinistra."""
-    parti = nomi_amici(testi()) if amici else testi()
+    """amici=True: la versione per amici e parenti, con il nome dell'autrice piccolo in copertina e il testo allineato a sinistra."""
+    parti = nomi_amici(testi())
     cover = copertina_amici() if amici else copertina_jpg()
     ident = "urn:uuid:%s" % uuid.uuid5(uuid.NAMESPACE_URL, "le-storie-di-noemi/romanzo" + ("-amici" if amici else ""))
     modified = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")

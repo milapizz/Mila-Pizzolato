@@ -356,7 +356,8 @@ def copertina_html(pagine, rigida=False, autore_piccolo=False):
 </div></body></html>""", D, W, H
 
 
-# solo nella versione per cellulare, su richiesta dell'autrice: (nome nel testo, nome nuovo, quante volte)
+# i nomi scelti dall'autrice per il romanzo (in tutti i formati; l'edizione integrale e i 5 libri restano con i nomi dei testi):
+# (nome nel testo, nome nuovo, quante volte)
 NOMI_CELLULARE = [
     ("Anna", "Glenda", 17),    # la maestra supplente
     ("Elena", "Mila", 1),      # la mamma
@@ -370,7 +371,7 @@ NOMI_CELLULARE = [
 
 
 def nomi_amici(parti):
-    """I capitoli con i nomi della versione per amici e parenti (PDF per cellulare ed EPUB)."""
+    """I capitoli con i nomi scelti dall'autrice per il romanzo."""
     parti = {n: [dict(c) for c in caps] for n, caps in parti.items()}
     for vecchio, nuovo, volte in NOMI_CELLULARE:
         quante = 0
@@ -459,7 +460,8 @@ def interni_kdp(parti, tag, dst):
 
 
 def main():
-    parti = testi()
+    originali = testi()
+    parti = nomi_amici(originali)  # il romanzo usa i nomi scelti dall'autrice in tutti i formati
     interni = KDP / f"{OUT} - interni KDP.pdf"
     pagine, nums = interni_kdp(parti, "romanzo_int", interni)
     cop, dorso, W, H = copertina_html(pagine)
@@ -487,13 +489,11 @@ def main():
     with open(libro, "wb") as f:
         w.write(f)
     two_up(libro, PDFDIR / f"{OUT} (stampa A4, 2 pagine per foglio).pdf")
-    cellulare(parti)
+    cellulare(originali)
     print(f"{TITOLO} (romanzo): {pagine} pagine {TW}x{TH} mm, parti a pag. {nums['parti']}, per i grandi a pag. {nums['grandi']}")
     print(f"  copertina: dorso {dorso} mm, file {W:.2f} x {H:.2f} mm")
-    # copertina rigida: i nomi della versione per amici e parenti, copertina con risvolti, cerniere e dorso con il cartone
-    pagine_r, nums_r = interni_kdp(nomi_amici(parti), "romanzo_int_rigida", KDP / f"{OUT} - interni copertina rigida KDP.pdf")
-    print(f"  interni copertina rigida (nomi per amici e parenti): {pagine_r} pagine, parti a pag. {nums_r['parti']}")
-    cop, dorso, W, H = copertina_html(pagine_r, rigida=True)
+    # copertina rigida: stessi interni, copertina con risvolti, cerniere e dorso con il cartone
+    cop, dorso, W, H = copertina_html(pagine, rigida=True)
     ch, cp = BUILD / "romanzo_cop_rigida.html", BUILD / "romanzo_cop_rigida.pdf"
     ch.write_text(cop, encoding="utf-8")
     render([dict(html=str(ch), pdf=str(cp))])
