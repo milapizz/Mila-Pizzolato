@@ -179,23 +179,57 @@ def trova_pagine(pdf):
 
 # Oggetti della storia, disegnati in SVG attorno a (0,0) in circa 10 x 10 mm, da appendere alla ruota panoramica
 Y, P, T, L, O, W, R, C, B = "#FFE14D", "#FF8FB1", "#5EEAD4", "#C4B5FD", "#FFB86B", "#FFF3C4", "#FF6B6B", "#9A6A4A", "#2A1B5C"
-def prepara_copertina():
-    """Dal disegno di Nano Banana (copertina_originale.png): toglie il simbolo in basso a destra, ingrandisce per la stampa
-    e prepara lo sfondo sfocato per retro e dorso."""
+def prepara_copertina(dorso):
+    """Copertina intera (retro + dorso + fronte) dal disegno panoramico di Nano Banana (copertina_originale.png).
+    Noemi e la ruota stanno sul fronte, il cielo a sinistra sul retro; sopra il disegno si allunga il cielo stellato
+    per fare posto al titolo. Il risultato, ingrandito per la stampa, è immagini/romanzo/copertina.jpg."""
+    import random
     from PIL import Image, ImageDraw, ImageFilter
     cart = ROOT / "immagini" / "romanzo"
     im = Image.open(cart / "copertina_originale.png").convert("RGB")
-    # il simbolo a stella in basso a destra (centro circa 712,1128) si copre con l'erba presa poco più a sinistra
-    cx, cy, rr = 712, 1128, 31
-    toppa = im.crop((cx - 72 - rr, cy - rr, cx - 72 + rr, cy + rr))
-    maschera = Image.new("L", toppa.size, 0)
-    ImageDraw.Draw(maschera).ellipse((6, 6, 2 * rr - 6, 2 * rr - 6), fill=255)
-    im.paste(toppa, (cx - rr, cy - rr), maschera.filter(ImageFilter.GaussianBlur(4)))
-    grande = im.resize((im.width * 21 // 10, im.height * 21 // 10), Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=1.6, percent=60, threshold=2))
-    grande.save(cart / "copertina.jpg", quality=93)
-    sfondo = im.transpose(Image.FLIP_LEFT_RIGHT).filter(ImageFilter.GaussianBlur(30))
-    sfondo = Image.blend(sfondo, Image.new("RGB", sfondo.size, (14, 14, 34)), 0.5)
-    sfondo.save(cart / "copertina_retro.jpg", quality=90)
+    W, H = 2 * (TW + BLEED) + dorso, TH + 2 * BLEED
+    xf = BLEED + TW + dorso
+    k = 142.0 / 700  # mm per pixel del disegno: il fronte va dalla farfalla alla ruota
+    x0 = round(640 - (xf + 1) / k)  # il pixel 640 (la farfalla) cade 1 mm dopo l'inizio del fronte
+    larg, alt = round(W / k), round(H / k)
+    if x0 < 0:  # a sinistra il disegno non basta: si allunga a specchio (cielo, colline ed erba)
+        esteso = Image.new("RGB", (im.width - x0, im.height))
+        esteso.paste(im.crop((0, 0, -x0, im.height)).transpose(Image.FLIP_LEFT_RIGHT), (0, 0))
+        esteso.paste(im, (-x0, 0))
+        im, x0 = esteso, 0
+    disegno = im.crop((x0, 0, x0 + larg, im.height))
+    tela = Image.new("RGB", (larg, alt))
+    sopra = alt - im.height
+    # il cielo che si allunga verso l'alto: i colori della prima riga del disegno, che si scuriscono salendo
+    riga = disegno.crop((0, 0, larg, 12)).resize((larg, 1), Image.BOX).filter(ImageFilter.GaussianBlur(25))
+    notte = (9, 11, 32)
+    px = tela.load()
+    rr = riga.load()
+    for y in range(sopra + 40):
+        f = min(1, y / (sopra + 40)) ** 1.4
+        for x in range(larg):
+            c = rr[x, 0]
+            px[x, y] = tuple(round(n + (cc - n) * f) for n, cc in zip(notte, c))
+    # il disegno sotto, con 40 pixel di sfumatura sull'attacco
+    maschera = Image.new("L", disegno.size, 255)
+    d = ImageDraw.Draw(maschera)
+    for y in range(40):
+        d.line((0, y, larg, y), fill=round(255 * y / 40))
+    tela.paste(disegno, (0, sopra), maschera)
+    # stelle nel cielo nuovo
+    rnd = random.Random(7)
+    d = ImageDraw.Draw(tela)
+    for _ in range(round(larg * sopra / 900)):
+        x, y = rnd.uniform(0, larg), rnd.uniform(0, sopra + 20)
+        if (BLEED + 8) / k < x < (BLEED + TW - 8) / k and y > (BLEED + 15) / k:
+            continue  # niente stelle dietro al testo del retro
+        r = rnd.choice([0.35, 0.45, 0.6, 0.8])
+        v = rnd.randint(150, 255)
+        d.ellipse((x - r, y - r, x + r, y + r), fill=(v, v, min(255, v + 10)))
+    grande = tela.resize((round(W / 25.4 * 300), round(H / 25.4 * 300)), Image.LANCZOS)
+    grande = grande.filter(ImageFilter.UnsharpMask(radius=2, percent=55, threshold=2))
+    grande.save(cart / "copertina.jpg", quality=92)
+    return sopra * k  # altezza in mm del cielo aggiunto sopra il disegno
 
 
 def copertina_html(pagine):
@@ -204,22 +238,22 @@ def copertina_html(pagine):
     W, H = 2 * (TW + BLEED) + dorso, TH + 2 * BLEED
     xf = BLEED + TW + dorso  # inizio del fronte
     cart = ROOT / "immagini" / "romanzo"
+    prepara_copertina(dorso)
     titolo = TITOLO.replace("luna park ", "luna park<br>")
     return f"""<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><style>{font_faces()}
 @page {{ size: {W}mm {H}mm; margin: 0; }} html,body {{ margin:0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
 .c {{ position:relative; width:{W}mm; height:{H}mm; overflow:hidden; background:#1C1C3A; }}
-.retro {{ position:absolute; left:0; top:0; width:{xf}mm; height:{H}mm; background:url('file://{cart}/copertina_retro.jpg') center/cover; }}
-.fronte {{ position:absolute; left:{xf}mm; top:0; width:{W - xf}mm; height:{H}mm; background:url('file://{cart}/copertina.jpg') 35% 50%/cover; }}
+.fondo {{ position:absolute; left:0; top:0; width:{W}mm; height:{H}mm; background:url('file://{cart}/copertina.jpg') 0 0/100% 100%; }}
 .velo {{ position:absolute; left:{xf}mm; width:{W - xf}mm; }}
 .v1 {{ top:0; height:{BLEED + 44}mm; background:linear-gradient(180deg, rgba(10,12,34,.55), rgba(10,12,34,0)); }}
 .v2 {{ bottom:0; height:{BLEED + 42}mm; background:linear-gradient(0deg, rgba(8,10,20,.82), rgba(8,10,20,.45) 55%, rgba(8,10,20,0)); }}
-.t {{ position:absolute; left:{xf}mm; width:{TW}mm; top:{BLEED + 5.5}mm; text-align:center; font-family:'Caladea', serif; font-weight:700;
+.t {{ position:absolute; left:{xf}mm; width:{TW}mm; top:{BLEED + 17}mm; text-align:center; font-family:'Caladea', serif; font-weight:700;
       font-size:27pt; line-height:1.06; letter-spacing:.01em; color:#FFF4DC; text-shadow: 0 .4mm 2.2mm rgba(10,10,40,.85); }}
 .st {{ position:absolute; left:{xf + 10}mm; width:{TW - 20}mm; bottom:{BLEED + 23}mm; text-align:center; font-family:'Caladea', serif; font-style:italic;
        font-size:11pt; line-height:1.3; color:#FFF4DC; text-shadow: 0 .3mm 1.5mm rgba(0,0,0,.9); }}
 .autf {{ position:absolute; left:{xf}mm; width:{TW}mm; bottom:{BLEED + 10}mm; text-align:center; font-family:'Caladea', serif; font-size:13pt;
         letter-spacing:.24em; text-transform:uppercase; color:#fff; text-shadow: 0 .3mm 1.5mm rgba(0,0,0,.9); }}
-.dorso {{ position:absolute; left:{BLEED + TW}mm; top:0; width:{dorso}mm; height:{H}mm; background:rgba(5,6,18,.35); }}
+.dorso {{ position:absolute; left:{BLEED + TW}mm; top:0; width:{dorso}mm; height:{H}mm; background:rgba(5,6,18,.5); }}
 .dorso .v {{ position:absolute; left:50%; top:50%; width:{TH - 30}mm; transform: translate(-50%,-50%) rotate(90deg); display:flex; justify-content:space-between;
             align-items:center; white-space:nowrap; color:#fff; }}
 .dorso .v b {{ font-family:'Caladea', serif; font-weight:700; font-size:{min(12.5, dorso * 1.45):.1f}pt; color:#FFF4DC; letter-spacing:.03em; }}
@@ -231,7 +265,7 @@ def copertina_html(pagine):
 .autore {{ position:absolute; left:{BLEED + 10}mm; bottom:{BLEED + BARCODE_GAP + 2}mm; font-family:'Caladea', serif; font-size:10pt; letter-spacing:.15em;
           text-transform:uppercase; color:#fff; }}
 .barcode {{ position:absolute; left:{BLEED + TW - BARCODE_GAP - BARCODE_W}mm; bottom:{BLEED + BARCODE_GAP}mm; width:{BARCODE_W}mm; height:{BARCODE_H}mm; background:#fff; }}
-</style></head><body><div class="c"><div class="retro"></div><div class="fronte"></div><div class="velo v1"></div><div class="velo v2"></div>
+</style></head><body><div class="c"><div class="fondo"></div><div class="velo v1"></div><div class="velo v2"></div>
 <div class="card"><p class="cit">«Mi chiamo Noemi, ho sei anni e tre quarti, e la mia testa è un luna park.»</p><p>{html.escape(RETRO)}</p><p class="forte">{html.escape(RETRO2)}</p></div>
 <div class="autore">{html.escape(AUTORE)}</div><div class="barcode"></div>
 <div class="dorso"><div class="v"><b>{TITOLO}</b><i>{html.escape(AUTORE)}</i></div></div>
@@ -269,8 +303,6 @@ def main():
     with open(interni, "wb") as f:
         w.write(f)
     pagine = n + n % 2
-    if not (ROOT / "immagini" / "romanzo" / "copertina.jpg").exists():
-        prepara_copertina()
     cop, dorso, W, H = copertina_html(pagine)
     ch, cp = BUILD / "romanzo_cop.html", BUILD / "romanzo_cop.pdf"
     ch.write_text(cop, encoding="utf-8")
