@@ -97,7 +97,7 @@ def interior_html(parti, nums=None, vuote=()):
         if p in vuote:  # pagina bianca: l'apertura della parte cade sempre a destra
             corpo += '<div class="vuota"></div>'
         corpo += (f'<section class="apertura"><div class="lab">{PARTI[p]}</div><h1>{html.escape(b["title"])}</h1>'
-                  f'<div class="foto"><img src="file://{img}"></div></section>')
+                  f'<div class="foto"><img src="file://{img}"></div><p class="ded">{b["dedica"]}</p></section>')
         for c in parti[n]:
             k += 1
             toc += ('<li><span class="n">%d.</span><span class="t">%s</span><span class="d"></span><span class="p">%s</span></li>'
@@ -140,6 +140,7 @@ em {{ font-style: italic; }}
 .apertura .lab {{ font-size: 11pt; letter-spacing: .35em; text-transform: uppercase; }}
 .apertura h1 {{ font-weight: 700; font-size: 21pt; line-height: 1.15; margin: 4mm 0 12mm; }}
 .apertura .foto {{ display: inline-block; background: #fff; padding: 3mm 3mm 11mm; border: .3mm solid #999; transform: rotate(-2deg); }}
+.apertura .ded {{ text-align: center; text-indent: 0; font-style: italic; font-size: 10.5pt; line-height: 1.55; margin: 13mm 6mm 0; }}
 .apertura .foto img {{ display: block; width: 88mm; height: 58.7mm; object-fit: cover; }}
 .cap {{ page-break-before: always; }}
 .finale {{ page-break-before: always; height: 178mm; display: flex; align-items: center; justify-content: center; }}
