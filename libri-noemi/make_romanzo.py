@@ -20,8 +20,10 @@ from make_integrale import PARTI, testi
 TITOLO = "Il luna park nella mia testa"
 SOTTOTITOLO = "La storia di Noemi, dalla prima elementare al diploma"
 OUT = "Il luna park nella mia testa - romanzo"
-# la prima riga della dedica dell'integrale è già la dedica della parte terza
-DEDICA = "A tutte le mamme e i papà<br>che hanno imparato a conoscere i loro figli<br>da capo."
+# la dedica del romanzo è per Noemi, la figlia dell'autrice
+DEDICA = ("A Noemi, la mia.<br><br>"
+          "Per tutte le volte che il mondo vedeva solo quattro lettere<br>e io vedevo te.<br><br>"
+          "Il tuo luna park è la cosa più bella che conosco.<br><br>Mamma")
 ANNO = datetime.date.today().year
 TW, TH = 139.7, 215.9
 BLEED = 3.175
