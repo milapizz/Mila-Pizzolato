@@ -25,6 +25,9 @@ PARTI = ["Parte prima", "Parte seconda", "Parte terza", "Parte quarta", "Parte q
 
 # (libro, testo originale, testo nell'edizione integrale): ogni originale deve comparire una volta sola
 RACCORDI = [
+    # nella storia unica non si parla di "libri"
+    (2, "Ma non sarebbe vero. E questo libro è vero.", "Ma non sarebbe vero. E questa storia è vera."),
+    (5, "Il PDP, se non avete letto gli altri libri, è il Piano", "Il PDP, ve lo ricordate, è il Piano"),
     # 1 -> 2: niente "Continua", e il libro 2 riparte dal giorno cerchiato sul calendario
     (1, "\n\n*Continua...*", ""),
     (2, "Il posto della neuropsichiatria non era come me lo immaginavo.",

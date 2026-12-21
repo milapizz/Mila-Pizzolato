@@ -31,6 +31,26 @@ SPESSORE = 0.0635  # carta crema, bianco e nero (0,0025" a pagina)
 BARCODE_W, BARCODE_H, BARCODE_GAP = 50.8, 30.48, 6.35
 MM = 72 / 25.4
 
+# pagina d'apertura del romanzo: parla la Noemi diciottenne, prima di lasciare la parola alla bambina della parte prima
+PROLOGO_TITOLO = "Prima di cominciare"
+PROLOGO = """Adesso è settembre, e sto riempiendo gli scatoloni per l'università.
+
+In fondo all'armadio, sotto le scarpe da ginnastica che non mi entrano più, c'era il mio quaderno segreto. Quello con il lucchetto finto. Non lo aprivo da anni.
+
+L'ho aperto seduta per terra, in mezzo agli scatoloni. A una pagina, scritte grandi, con la calligrafia storta di quando avevo sei anni e tre quarti, ci sono quattro lettere: ADHD.
+
+Ho riso. Poi l'ho letto tutto, dall'inizio.
+
+Quella bambina non sapeva ancora niente. Non sapeva che il suo cervello non era rotto. Non sapeva che sarebbero arrivate una dottoressa con le scarpe gialle, un'officina che profuma di nonno, due amiche per la vita e un diploma. Non sapeva che avrebbe pianto sopra le equazioni, e che ce l'avrebbe fatta lo stesso.
+
+Io sì.
+
+Allora ho deciso di raccontarvi tutto, dall'inizio. E di lasciarla parlare con la sua voce: quella di una bambina con le codine e un luna park in testa, che salta da un pensiero all'altro e non sta mai ferma. Pagina dopo pagina crescerà. E crescerà anche la sua voce.
+
+Abbiate pazienza con lei, all'inizio. Io ne ho avuta tanta.
+
+Pronti? Le giostre sono accese."""
+
 RETRO = ("Noemi ha sei anni e tre quarti e nella sua testa c'è un luna park con tutte le giostre accese. A scuola dicono che "
          "«può, ma non si applica». Poi arrivano quattro lettere, ADHD, una dottoressa con le scarpe gialle, un razzo con i freni "
          "da monopattino da imparare a guidare, la lista delle cose belle che gli altri non vedono, una sorpresa chiamata "
@@ -93,6 +113,9 @@ def font_faces():
 
 def interior_html(parti, nums=None, vuote=()):
     toc, corpo, k = "", "", 0
+    toc += ('<li class="parte"><span class="t">%s</span><span class="d"></span><span class="p">%s</span></li>'
+            % (PROLOGO_TITOLO, nums["prologo"] if nums else ""))
+    corpo += f'<section class="cap prologo"><h2>{PROLOGO_TITOLO}</h2>{corpo_html(PROLOGO)}</section>'
     for p, b in enumerate(BOOKS):
         n = b["n"]
         toc += ('<li class="parte"><span class="t">%s · %s</span><span class="d"></span><span class="p">%s</span></li>'
@@ -147,6 +170,7 @@ em {{ font-style: italic; }}
 .apertura .ded {{ text-align: center; text-indent: 0; font-style: italic; font-size: 10.5pt; line-height: 1.55; margin: 13mm 6mm 0; }}
 .apertura .foto img {{ display: block; width: 88mm; height: 58.7mm; object-fit: cover; }}
 .cap {{ page-break-before: always; }}
+.prologo h2 {{ padding-top: 30mm; }}
 .finale {{ page-break-before: always; height: 178mm; display: flex; align-items: center; justify-content: center; }}
 .finale .foto {{ background: #fff; padding: 3mm 3mm 11mm; border: .3mm solid #999; transform: rotate(1.5deg); }}
 .finale .foto img {{ display: block; width: 96mm; height: 64mm; object-fit: cover; }}
@@ -179,11 +203,10 @@ def trova_pagine(pdf):
     cap = [next(i + 1 for i, t in enumerate(testi_p) if i > 4 and re.search(r"CAPITOLO%d(?!\d)" % k, t)) for k in range(1, 51)]
     parti = [next(i + 1 for i, t in enumerate(testi_p) if i > 4 and t.startswith(p.replace(" ", "").upper())) for p in PARTI]
     grandi = next(i + 1 for i, t in enumerate(testi_p) if i > 4 and "QUALCHEPAROLA" in t)
-    return dict(cap=cap, parti=parti, grandi=grandi), len(testi_p)
+    prologo = next(i + 1 for i, t in enumerate(testi_p) if i > 3 and t.startswith(PROLOGO_TITOLO.replace(" ", "").upper()))
+    return dict(cap=cap, parti=parti, grandi=grandi, prologo=prologo), len(testi_p)
 
 
-# Oggetti della storia, disegnati in SVG attorno a (0,0) in circa 10 x 10 mm, da appendere alla ruota panoramica
-Y, P, T, L, O, W, R, C, B = "#FFE14D", "#FF8FB1", "#5EEAD4", "#C4B5FD", "#FFB86B", "#FFF3C4", "#FF6B6B", "#9A6A4A", "#2A1B5C"
 # copertina rigida KDP: risvolto di 15 mm, cerniera di 10 mm, dorso = pagine x spessore carta + 4,8 mm di cartone.
 # Le misure esatte vanno confrontate con il modello KDP.
 RISVOLTO, CERNIERA, CARTONE_DORSO = 15.0, 10.0, 4.8

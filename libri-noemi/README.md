@@ -57,6 +57,7 @@ NODE_PATH=$(npm root -g) python3 make_romanzo.py
 
 - Titolo: *Il luna park nella mia testa*, sottotitolo *La storia di Noemi, dalla prima elementare al diploma*.
 - Il testo e i raccordi sono quelli dell'edizione integrale. I dialoghi passano dalla lineetta ai caporali « », con la funzione `dialoghi()`.
+- Prima della parte prima c'è la pagina "Prima di cominciare" (`PROLOGO` in `make_romanzo.py`): la Noemi diciottenne ritrova il quaderno segreto e lascia la parola alla bambina, così si capisce che la voce cresce con lei.
 - La storia è divisa in 5 parti da 10 capitoli. Ogni parte si apre su una pagina destra con un disegno anime in bianco e nero di Noemi, da `immagini/romanzo/parteN.jpg`, e sotto la dedica del libro corrispondente. `immagini/romanzo/finale.jpg` (l'abbraccio del diploma) chiude la storia, prima di "Per i grandi". `foto_bn.py` non serve più: rilanciarlo sovrascriverebbe i disegni.
 - Il formato è 5,5 × 8,5 pollici (13,97 × 21,59 cm), con interni in bianco e nero su carta crema, senza abbondanza e con margini a specchio. Il carattere è Caladea, in `fonts/caladea/`.
 - Copertina: il disegno panoramico di Noemi che guarda il luna park (Nano Banana, `immagini/romanzo/copertina_originale.png`). `prepara_copertina()` lo sistema su retro, dorso e fronte (Noemi e la ruota sul fronte), allunga il cielo stellato verso l'alto per il titolo e lo ingrandisce per la stampa in `copertina.jpg`. Il file si rifà a ogni build, perché dipende dalla larghezza del dorso.

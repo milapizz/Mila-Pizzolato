@@ -19,7 +19,7 @@ from pypdf import PdfReader
 from build import AUTORE, BOOKS, BUILD, KDP, ROOT, inline
 from make_epub import small_jpg, xhtml
 from make_integrale import PARTI, testi
-from make_romanzo import ANNO, BLEED, DEDICA, OUT, RETRO, RETRO2, SOTTOTITOLO, SPESSORE, TH, TITOLO, TW, corpo_html, dialoghi
+from make_romanzo import ANNO, BLEED, DEDICA, OUT, PROLOGO, PROLOGO_TITOLO, RETRO, RETRO2, SOTTOTITOLO, SPESSORE, TH, TITOLO, TW, corpo_html, dialoghi
 
 CSS = """@font-face { font-family: "Patrick Hand"; src: url(fonts/PatrickHand.ttf); }
 body { margin: 0 3%; line-height: 1.5; }
@@ -42,6 +42,7 @@ p.primo { text-indent: 0; }
 .apertura .ded { font-style: italic; margin-top: 1.5em; line-height: 1.55; }
 .finale { text-align: center; margin-top: 15%; }
 .num { text-align: center; text-indent: 0; font-size: 0.85em; letter-spacing: 0.3em; text-transform: uppercase; margin: 2em 0 0; }
+h2.prol { margin-top: 3em; }
 h2 { text-align: center; font-size: 1.5em; line-height: 1.2; margin: 0.3em 0 1.5em; font-weight: bold; }
 .stacco { text-align: center; margin: 1em 0; letter-spacing: 0.6em; }
 .nota { font-family: "Patrick Hand", cursive; font-size: 1.12em; line-height: 1.4; border-left: 3px solid #555; padding-left: 0.7em; margin: 1em 0 1em 1em; }
@@ -107,6 +108,9 @@ def main():
         X, "dedica", in_spine=True)
     spine.append("nav")
 
+    add("text/prologo.xhtml", xhtml(PROLOGO_TITOLO, f'<section epub:type="prologue"><h2 class="prol">{PROLOGO_TITOLO}</h2>\n{corpo_html(PROLOGO)}</section>'),
+        X, "prologo", in_spine=True)
+    toc.append((1, "text/prologo.xhtml", PROLOGO_TITOLO, 0))
     k = 0
     for p, b in enumerate(BOOKS):
         n = b["n"]
@@ -149,7 +153,7 @@ def main():
 </ol></nav>
 <nav epub:type="landmarks" hidden=""><ol>
 <li><a epub:type="toc" href="nav.xhtml">Indice</a></li>
-<li><a epub:type="bodymatter" href="parte1.xhtml">Inizio</a></li>
+<li><a epub:type="bodymatter" href="prologo.xhtml">Inizio</a></li>
 </ol></nav>"""), X, "nav", "nav")
 
     punti, ordine, aperto = [], 0, False
