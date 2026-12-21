@@ -112,28 +112,30 @@ def font_faces():
     return "\n".join(faces)
 
 
-# versione A6 (10,5 x 14,8 cm) da leggere sul cellulare: margini uguali sui due lati, caratteri e immagini più piccoli
-A6_W, A6_H = 105, 148
-A6_CSS = f"""@page {{ size: {A6_W}mm {A6_H}mm; margin: 10mm 9mm 13mm 9mm; }}
-@page :left {{ margin-left: 9mm; margin-right: 9mm; }}
-@page :right {{ margin-left: 9mm; margin-right: 9mm; }}
-body {{ font-size: 10pt; line-height: 1.4; }}
-.pagina, .finale {{ height: 120mm; }}
-.frontespizio h1 {{ font-size: 18pt; }} .frontespizio .sub {{ font-size: 10.5pt; }}
-.frontespizio .aut {{ margin-top: 8mm; font-size: 10.5pt; }} .frontespizio .gen {{ margin-top: 14mm; font-size: 8.5pt; }}
-.copyright {{ font-size: 7.5pt; }} .dedica {{ font-size: 10.5pt; }}
-.indice h2 {{ font-size: 14pt; margin-bottom: 4mm; }} .indice li {{ font-size: 8.5pt; }} .indice li.parte {{ font-size: 9pt; margin: 3mm 0 1.2mm; }}
-.indice .n {{ width: 6mm; }}
-.apertura {{ padding-top: 3mm; }} .apertura .lab {{ font-size: 9pt; }} .apertura h1 {{ font-size: 15pt; margin: 3mm 0 7mm; }}
-.apertura .foto {{ padding: 2mm 2mm 7mm; }} .apertura .foto img {{ width: 74mm; height: 49.3mm; }}
-.apertura .ded {{ font-size: 8.8pt; margin: 8mm 1mm 0; }}
-.finale .foto {{ padding: 2mm 2mm 7mm; }} .finale .foto img {{ width: 80mm; height: 53.3mm; }}
-.num {{ padding-top: 10mm; font-size: 8.5pt; }} h2 {{ font-size: 14pt; margin: 2mm 0 7mm; }} .prologo h2 {{ padding-top: 14mm; }}
+# versione da leggere sul cellulare: pagina stretta e lunga come uno schermo (7,2 x 14,8 cm), carattere che resta leggibile
+TEL_W, TEL_H = 72, 148
+TEL_CSS = f"""@page {{ size: {TEL_W}mm {TEL_H}mm; margin: 7mm 5.5mm 10mm 5.5mm; }}
+@page :left {{ margin-left: 5.5mm; margin-right: 5.5mm; }}
+@page :right {{ margin-left: 5.5mm; margin-right: 5.5mm; }}
+body {{ font-size: 10pt; line-height: 1.42; }}
+p {{ text-indent: 1em; }}
+.pagina, .finale {{ height: 126mm; }}
+.frontespizio h1 {{ font-size: 17pt; }} .frontespizio .sub {{ font-size: 10pt; }}
+.frontespizio .aut {{ margin-top: 10mm; font-size: 10pt; }} .frontespizio .gen {{ margin-top: 16mm; font-size: 8.5pt; }}
+.copyright {{ font-size: 7.5pt; }} .dedica {{ font-size: 10pt; }}
+.indice h2 {{ font-size: 13pt; margin-bottom: 4mm; }} .indice li {{ font-size: 8pt; }} .indice li.parte {{ font-size: 8.5pt; margin: 3mm 0 1.2mm; }}
+.indice .n {{ width: 5.5mm; }} .indice .d {{ margin: 0 1mm; }}
+.apertura {{ padding-top: 8mm; }} .apertura .lab {{ font-size: 8.5pt; letter-spacing: .25em; }} .apertura h1 {{ font-size: 14pt; margin: 3mm 0 8mm; }}
+.apertura .foto {{ padding: 1.6mm 1.6mm 6mm; }} .apertura .foto img {{ width: 54mm; height: 36mm; }}
+.apertura .ded {{ font-size: 8.8pt; margin: 9mm 0 0; }}
+.finale .foto {{ padding: 1.6mm 1.6mm 6mm; }} .finale .foto img {{ width: 56mm; height: 37.3mm; }}
+.num {{ padding-top: 12mm; font-size: 8.5pt; }} h2 {{ font-size: 13.5pt; margin: 2mm 0 7mm; }} .prologo h2 {{ padding-top: 16mm; }}
+.nota {{ margin-left: .6em; }}
 .grandi {{ font-size: 9pt; }} .grandi h4 {{ font-size: 11pt; }} .grandi h3 {{ font-size: 9.5pt; }}
 """
 
 
-def interior_html(parti, nums=None, vuote=(), a6=False):
+def interior_html(parti, nums=None, vuote=(), cellulare=False):
     toc, corpo, k = "", "", 0
     toc += ('<li class="parte"><span class="t">%s</span><span class="d"></span><span class="p">%s</span></li>'
             % (PROLOGO_TITOLO, nums["prologo"] if nums else ""))
@@ -208,7 +210,7 @@ h2 {{ font-weight: 700; font-size: 17pt; line-height: 1.2; text-align: center; m
 .grandi h4 {{ font-size: 12pt; font-weight: 700; margin: 6mm 0 1mm; letter-spacing: .04em; page-break-after: avoid; }}
 .grandi h3 {{ font-size: 10.5pt; font-weight: 700; font-style: italic; margin: 3mm 0 .8mm; page-break-after: avoid; }}
 .grandi p {{ text-indent: 0; }}
-{A6_CSS if a6 else ""}
+{TEL_CSS if cellulare else ""}
 </style></head><body>
 <div class="pagina frontespizio"><h1>{TITOLO.replace("luna park ", "luna park<br>")}</h1><div class="sub">{SOTTOTITOLO}</div><div class="aut">{html.escape(AUTORE)}</div><div class="gen">Romanzo</div></div>
 <div class="pagina copyright"><p>{TITOLO}<br>{SOTTOTITOLO}<br>Le storie di Noemi</p><p>Il romanzo raccoglie la storia dei libri {" · ".join("<i>%s</i>" % html.escape(b["title"]) for b in BOOKS)}.</p>
@@ -352,30 +354,30 @@ def copertina_html(pagine, rigida=False):
 </div></body></html>""", D, W, H
 
 
-def a6(parti):
-    """PDF A6 da leggere sul cellulare: copertina (il fronte, come per il Kindle) e testo con l'indice aggiornato."""
-    h, pdf = BUILD / "romanzo_a6.html", BUILD / "romanzo_a6.pdf"
+def cellulare(parti):
+    """PDF da leggere sul cellulare: copertina (il fronte, come per il Kindle) e testo con l'indice aggiornato."""
+    h, pdf = BUILD / "romanzo_tel.html", BUILD / "romanzo_tel.pdf"
     nums = None
     for _ in range(4):
-        h.write_text(interior_html(parti, nums, a6=True), encoding="utf-8")
+        h.write_text(interior_html(parti, nums, cellulare=True), encoding="utf-8")
         render([dict(html=str(h), pdf=str(pdf), footer=True)])
         nuovi, n = trova_pagine(pdf)
         if nuovi == nums:
             break
         nums = nuovi
     # copertina: il fronte della copertina stampata, su fondo notte
-    fronte = BUILD / "romanzo_a6_fronte.jpg"
+    fronte = BUILD / "romanzo_tel_fronte.jpg"
     from PIL import Image
     g = geometria(len(PdfReader(str(KDP / f"{OUT} - interni KDP.pdf")).pages))
-    cop = BUILD / "romanzo_a6_cop.png"
+    cop = BUILD / "romanzo_tel_cop.png"
     subprocess.run(["pdftoppm", "-png", "-r", "250", "-singlefile", "-x", str(round(g["FX"] / 25.4 * 250)), "-y", str(round(g["Y0"] / 25.4 * 250)),
                     "-W", str(round(TW / 25.4 * 250)), "-H", str(round(TH / 25.4 * 250)), str(KDP / f"{OUT} - copertina KDP.pdf"), str(cop.with_suffix(""))], check=True)
     Image.open(cop).convert("RGB").save(fronte, quality=88)
-    ch, cp = BUILD / "romanzo_a6_cop.html", BUILD / "romanzo_a6_cop.pdf"
-    ch.write_text(f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>@page {{ size: {A6_W}mm {A6_H}mm; margin: 0; }}
+    ch, cp = BUILD / "romanzo_tel_cop.html", BUILD / "romanzo_tel_cop.pdf"
+    ch.write_text(f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>@page {{ size: {TEL_W}mm {TEL_H}mm; margin: 0; }}
 html,body {{ margin:0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
-div {{ width:{A6_W}mm; height:{A6_H}mm; background:#0D0F2A; display:flex; align-items:center; justify-content:center; }}
-img {{ height:{A6_H}mm; }}</style></head><body><div><img src="file://{fronte}"></div></body></html>""", encoding="utf-8")
+div {{ width:{TEL_W}mm; height:{TEL_H}mm; background:#0D0F2A; display:flex; align-items:center; justify-content:center; }}
+img {{ width:{TEL_W}mm; }}</style></head><body><div><img src="file://{fronte}"></div></body></html>""", encoding="utf-8")
     render([dict(html=str(ch), pdf=str(cp))])
     w = PdfWriter()
     w.add_page(PdfReader(str(cp)).pages[0])
@@ -383,10 +385,10 @@ img {{ height:{A6_H}mm; }}</style></head><body><div><img src="file://{fronte}"><
         w.add_page(pg)
     w.add_metadata({"/Title": f"{TITOLO} - {SOTTOTITOLO}", "/Author": AUTORE})
     w.compress_identical_objects()
-    dst = PDFDIR / f"{OUT} (A6 per cellulare).pdf"
+    dst = PDFDIR / f"{OUT} (per cellulare).pdf"
     with open(dst, "wb") as f:
         w.write(f)
-    print(f"  A6 per cellulare: {n + 1} pagine, {dst.stat().st_size / 1e6:.1f} MB")
+    print(f"  per cellulare: {n + 1} pagine, {dst.stat().st_size / 1e6:.1f} MB")
 
 
 def main():
@@ -443,7 +445,7 @@ def main():
     with open(libro, "wb") as f:
         w.write(f)
     two_up(libro, PDFDIR / f"{OUT} (stampa A4, 2 pagine per foglio).pdf")
-    a6(parti)
+    cellulare(parti)
     print(f"{TITOLO} (romanzo): {pagine} pagine {TW}x{TH} mm, parti a pag. {nums['parti']}, per i grandi a pag. {nums['grandi']}")
     print(f"  copertina: dorso {dorso} mm, file {W:.2f} x {H:.2f} mm")
     # copertina rigida: stessi interni, copertina con risvolti, cerniere e dorso con il cartone
