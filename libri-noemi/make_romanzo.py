@@ -428,9 +428,9 @@ img {{ width:{TEL_W}mm; }}</style></head><body><div><img src="file://{fronte}"><
     print(f"  per cellulare: {n + 1} pagine, {dst.stat().st_size / 1e6:.1f} MB")
 
 
-def main():
-    parti = testi()
-    h, pdf = BUILD / "romanzo_int.html", BUILD / "romanzo_int.pdf"
+def interni_kdp(parti, tag, dst):
+    """Interni per la stampa KDP in dst, con ogni parte su una pagina destra; restituisce pagine e numeri delle pagine."""
+    h, pdf = BUILD / f"{tag}.html", BUILD / f"{tag}.pdf"
     # Chromium non rispetta break-before: right, quindi si aggiungono pagine bianche finché ogni parte inizia a destra
     nums, vuote = None, set()
     for _ in range(14):
@@ -453,10 +453,15 @@ def main():
         w.add_blank_page()
     w.add_metadata({"/Title": f"{TITOLO} - {SOTTOTITOLO}", "/Author": AUTORE})
     w.compress_identical_objects()
-    interni = KDP / f"{OUT} - interni KDP.pdf"
-    with open(interni, "wb") as f:
+    with open(dst, "wb") as f:
         w.write(f)
-    pagine = n + n % 2
+    return n + n % 2, nums
+
+
+def main():
+    parti = testi()
+    interni = KDP / f"{OUT} - interni KDP.pdf"
+    pagine, nums = interni_kdp(parti, "romanzo_int", interni)
     cop, dorso, W, H = copertina_html(pagine)
     ch, cp = BUILD / "romanzo_cop.html", BUILD / "romanzo_cop.pdf"
     ch.write_text(cop, encoding="utf-8")
@@ -485,8 +490,10 @@ def main():
     cellulare(parti)
     print(f"{TITOLO} (romanzo): {pagine} pagine {TW}x{TH} mm, parti a pag. {nums['parti']}, per i grandi a pag. {nums['grandi']}")
     print(f"  copertina: dorso {dorso} mm, file {W:.2f} x {H:.2f} mm")
-    # copertina rigida: stessi interni, copertina con risvolti, cerniere e dorso con il cartone
-    cop, dorso, W, H = copertina_html(pagine, rigida=True)
+    # copertina rigida: i nomi della versione per amici e parenti, copertina con risvolti, cerniere e dorso con il cartone
+    pagine_r, nums_r = interni_kdp(nomi_amici(parti), "romanzo_int_rigida", KDP / f"{OUT} - interni copertina rigida KDP.pdf")
+    print(f"  interni copertina rigida (nomi per amici e parenti): {pagine_r} pagine, parti a pag. {nums_r['parti']}")
+    cop, dorso, W, H = copertina_html(pagine_r, rigida=True)
     ch, cp = BUILD / "romanzo_cop_rigida.html", BUILD / "romanzo_cop_rigida.pdf"
     ch.write_text(cop, encoding="utf-8")
     render([dict(html=str(ch), pdf=str(cp))])
