@@ -46,3 +46,16 @@ NODE_PATH=$(npm root -g) python3 make_integrale.py
 - Crea anche il PDF da leggere o stampare in `pdf/`: `... (A5 libro).pdf`, con copertina, interni impaginati in A5 e quarta, e la versione A4 con due pagine per foglio.
 - I file prodotti sono in `kdp/`: `Le storie di Noemi - edizione integrale - interni copertina rigida.pdf` e `... - copertina rigida.pdf`. I ritratti della copertina sono in `immagini/integrale/`.
 - `make_integrale_epub.py`, da lanciare dopo `make_integrale.py`, crea l'eBook Kindle dell'edizione integrale: `kdp/... - Kindle.epub`, con indice diviso per parti. La copertina `... - copertina Kindle.jpg` è il fronte della copertina rigida, 1800 × 2700 px. Le immagini sono più leggere che nei libri singoli, per contenere la tariffa di consegna Kindle.
+
+## Edizione romanzo (bianco e nero)
+
+`make_romanzo.py` crea la stessa storia integrale in versione romanzo, solo testo, per una copertina flessibile economica:
+
+```
+python3 foto_bn.py && NODE_PATH=$(npm root -g) python3 make_romanzo.py
+```
+
+- Il testo e i raccordi sono quelli dell'edizione integrale. I dialoghi passano dalla lineetta ai caporali « », con la funzione `dialoghi()`.
+- La storia è divisa in 5 parti da 10 capitoli. Ogni parte si apre su una pagina destra, con una foto in bianco e nero di Noemi da `immagini/romanzo/parteN.jpg`, preparate da `foto_bn.py`. Per usare foto diverse, per esempio in stile anime, basta sostituire quei file e rilanciare.
+- Il formato è 5,5 × 8,5 pollici (13,97 × 21,59 cm), con interni in bianco e nero su carta crema, senza abbondanza e con margini a specchio. Il carattere è Caladea, in `fonts/caladea/`.
+- I file prodotti sono in `kdp/`: `Le storie di Noemi - romanzo - interni KDP.pdf` e `... - copertina KDP.pdf`, quest'ultima con abbondanza e dorso di pagine × 0,0635 mm. In `pdf/` ci sono anche il PDF da leggere e la versione A4 con due pagine per foglio.
