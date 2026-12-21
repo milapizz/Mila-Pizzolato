@@ -355,8 +355,27 @@ def copertina_html(pagine, rigida=False):
 </div></body></html>""", D, W, H
 
 
+# solo nella versione per cellulare, su richiesta dell'autrice: (nome nel testo, nome nuovo, quante volte)
+NOMI_CELLULARE = [
+    ("Anna", "Glenda", 17),    # la maestra supplente
+    ("Elena", "Mila", 1),      # la mamma
+    ("Matteo", "Simone", 3),   # il ragazzo dell'open day di Informatica, per lasciare il nome al papà
+    ("Davide", "Matteo", 4),   # il papà
+    ("Irene", "Elide", 23),    # l'amica delle superiori
+]
+
+
 def cellulare(parti):
     """PDF da leggere sul cellulare: copertina (il fronte, come per il Kindle) e testo con l'indice aggiornato."""
+    parti = {n: [dict(c) for c in caps] for n, caps in parti.items()}
+    for vecchio, nuovo, volte in NOMI_CELLULARE:
+        quante = 0
+        for caps in parti.values():
+            for c in caps:
+                for campo in ("title", "body"):
+                    c[campo], k = re.subn(r"\b%s\b" % vecchio, nuovo, c[campo])
+                    quante += k
+        assert quante == volte, (vecchio, quante)
     h, pdf = BUILD / "romanzo_tel.html", BUILD / "romanzo_tel.pdf"
     nums = None
     for _ in range(4):
