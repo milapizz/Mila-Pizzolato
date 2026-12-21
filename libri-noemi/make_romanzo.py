@@ -122,7 +122,7 @@ p {{ text-indent: 1em; text-align: left; }}
 body {{ hyphens: manual; -webkit-hyphens: manual; }}
 .pagina, .finale {{ height: 126mm; }}
 .frontespizio h1 {{ font-size: 17pt; }} .frontespizio .sub {{ font-size: 10pt; }}
-.frontespizio .aut {{ margin-top: 10mm; font-size: 10pt; }} .frontespizio .gen {{ margin-top: 16mm; font-size: 8.5pt; }}
+.frontespizio .aut {{ margin-top: 10mm; font-size: 7.5pt; letter-spacing: .1em; color: #666; }} .frontespizio .gen {{ margin-top: 16mm; font-size: 8.5pt; }}
 .copyright {{ font-size: 7.5pt; }} .dedica {{ font-size: 10pt; }}
 .indice h2 {{ font-size: 13pt; margin-bottom: 4mm; }} .indice li {{ font-size: 8pt; }} .indice li.parte {{ font-size: 8.5pt; margin: 3mm 0 1.2mm; }}
 .indice .n {{ width: 5.5mm; }} .indice .d {{ margin: 0 1mm; }}
@@ -315,7 +315,7 @@ def prepara_copertina(g):
     return dst
 
 
-def copertina_html(pagine, rigida=False):
+def copertina_html(pagine, rigida=False, autore_piccolo=False):
     """Copertina KDP: retro + dorso + fronte, flessibile (abbondanza di 3,175 mm) o rigida (risvolti e cerniere)."""
     g = geometria(pagine, rigida)
     W, H, L, SX, D, FX, Y0, YB = (g[x] for x in ("W", "H", "L", "SX", "D", "FX", "Y0", "YB"))
@@ -334,6 +334,7 @@ def copertina_html(pagine, rigida=False):
        font-size:11pt; line-height:1.3; color:#FFF4DC; text-shadow: 0 .3mm 1.5mm rgba(0,0,0,.9); }}
 .autf {{ position:absolute; left:{FX}mm; width:{TW}mm; bottom:{YB + 10}mm; text-align:center; font-family:'Caladea', serif; font-size:13pt;
         letter-spacing:.24em; text-transform:uppercase; color:#fff; text-shadow: 0 .3mm 1.5mm rgba(0,0,0,.9); }}
+{f".autf {{{{ font-size:8.5pt; letter-spacing:.16em; color:rgba(255,255,255,.72); bottom:{YB + 11}mm; }}}}" if autore_piccolo else ""}
 .dorso {{ position:absolute; left:{SX}mm; top:0; width:{D}mm; height:{H}mm; background:rgba(5,6,18,.5); }}
 .dorso .v {{ position:absolute; left:50%; top:50%; width:{TH - 30}mm; transform: translate(-50%,-50%) rotate(90deg); display:flex; justify-content:space-between;
             align-items:center; white-space:nowrap; color:#fff; }}
@@ -391,10 +392,16 @@ def cellulare(parti):
     # copertina: il fronte della copertina stampata, su fondo notte
     fronte = BUILD / "romanzo_tel_fronte.jpg"
     from PIL import Image
-    g = geometria(len(PdfReader(str(KDP / f"{OUT} - interni KDP.pdf")).pages))
+    pagine = len(PdfReader(str(KDP / f"{OUT} - interni KDP.pdf")).pages)
+    g = geometria(pagine)
+    # la copertina, con il nome dell'autrice più piccolo e discreto
+    html_cop, *_ = copertina_html(pagine, autore_piccolo=True)
+    hc, pc = BUILD / "romanzo_tel_copertina.html", BUILD / "romanzo_tel_copertina.pdf"
+    hc.write_text(html_cop, encoding="utf-8")
+    render([dict(html=str(hc), pdf=str(pc))])
     cop = BUILD / "romanzo_tel_cop.png"
     subprocess.run(["pdftoppm", "-png", "-r", "250", "-singlefile", "-x", str(round(g["FX"] / 25.4 * 250)), "-y", str(round(g["Y0"] / 25.4 * 250)),
-                    "-W", str(round(TW / 25.4 * 250)), "-H", str(round(TH / 25.4 * 250)), str(KDP / f"{OUT} - copertina KDP.pdf"), str(cop.with_suffix(""))], check=True)
+                    "-W", str(round(TW / 25.4 * 250)), "-H", str(round(TH / 25.4 * 250)), str(pc), str(cop.with_suffix(""))], check=True)
     Image.open(cop).convert("RGB").save(fronte, quality=88)
     ch, cp = BUILD / "romanzo_tel_cop.html", BUILD / "romanzo_tel_cop.pdf"
     ch.write_text(f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>@page {{ size: {TEL_W}mm {TEL_H}mm; margin: 0; }}
