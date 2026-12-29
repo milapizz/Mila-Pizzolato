@@ -33,10 +33,6 @@ RACCORDI = [
     (3, "Ma come ho scelto la mia scuola, e quanto è stato difficile, è un'altra storia. Una storia con dentro un numero che non mi aspettavo, "
         "un nemico che conoscevo benissimo e una vecchia cassetta degli attrezzi.\n\nVe la racconterò un'altra volta.",
         "Ma come ho scelto la mia scuola, e quanto è stato difficile, ve lo racconto tra poco."),
-    # il nonno è andato a lavorare a undici anni (libri 3 e 4): il libro 5 diceva quindici
-    (5, "il suo primo giorno di officina, aveva quindici anni? Uno meno di te, quasi.",
-        "il suo primo giorno di officina, aveva undici anni? Tre meno di te."),
-    (5, "invece è andato a lavorare a quindici anni.", "invece è andato a lavorare a undici anni."),
     # 1 -> 2: niente "Continua", e il libro 2 riparte dal giorno cerchiato sul calendario
     (1, "\n\n*Continua...*", ""),
     (2, "Il posto della neuropsichiatria non era come me lo immaginavo.",

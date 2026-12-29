@@ -4,7 +4,7 @@ Uso: python3 make_amici.py [numeri dei libri]   (dopo build.py, di cui usa grafi
 
 Per ogni libro crea pdf/"N - titolo (per amici e parenti).pdf": copertina, interni A5 e quarta.
 I nomi sono quelli di NOMI_CELLULARE in make_romanzo.py; si correggono anche le omonimie
-tra i libri (RINOMINE di make_integrale.py) e l'età del nonno nel libro 5.
+tra i libri (RINOMINE di make_integrale.py).
 I file per KDP e i PDF dei libri pubblicati restano con i nomi originali.
 """
 import re
@@ -13,19 +13,11 @@ import sys
 from pypdf import PdfReader, PdfWriter
 
 from build import BOOKS, BUILD, OUT, AUTORE, parse, interior_html, cover_html, render, find_pages
-from make_integrale import RINOMINE, RACCORDI
+from make_integrale import RINOMINE
 from make_romanzo import NOMI_CELLULARE
-
-# l'età del nonno nel libro 5 era sbagliata (nei libri 3 e 4 ha undici anni)
-CORREZIONI = [r for r in RACCORDI if r[0] == 5 and "anni" in r[1]]
-
 
 def testi_amici():
     testi = {b["n"]: (OUT.parent / "testi" / b["file"]).read_text(encoding="utf-8") for b in BOOKS}
-    assert len(CORREZIONI) == 2
-    for n, vecchio, nuovo in CORREZIONI:
-        assert testi[n].count(vecchio) == 1, (n, vecchio[:60])
-        testi[n] = testi[n].replace(vecchio, nuovo)
     for n, vecchio, nuovo, volte in RINOMINE:
         testi[n], quante = re.subn(r"\b%s\b" % vecchio, nuovo, testi[n])
         assert quante == volte, (n, vecchio, quante)
